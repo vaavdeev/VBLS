@@ -8,7 +8,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VBLS — Periodic Table of Living Structures</title>
+<title>VBLS — Table of Living Structures</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vbls_table.css">
 <style>/* inline overrides only */
@@ -23,7 +23,7 @@
       Table of Living Structures
       <span class="mmin-badge">𝓜<sub>min</sub></span>
     </div>
-    <div class="header-sub">VBLS · Viability Boundaries of Living Systems · Classification by γ criterion and memory type η<sub>abs</sub></div>
+    <div class="header-sub">VBLS · Viability Boundaries of Living Systems · A map by own inflow γ and memory type η<sub>abs</sub>; the marker color shows the position relative to 𝓜<sub>min</sub></div>
   </div>
   <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
     <span class="theme-icon" id="themeIcon">☀</span>
@@ -45,9 +45,13 @@
   <div class="legend-item">
     <div class="legend-dot" style="background:transparent;border:1.5px dashed rgba(130,200,130,0.6);border-radius:2px"></div>◈ predicted by theory
   </div>
-  <div class="legend-item"><span class="retro-badge" style="margin-left:0">retrospect.</span> was (𝒮), entered dormancy</div>
-  <div class="legend-item"><span class="prosp-badge" style="margin-left:0">prospect.</span> not yet became (𝒮)</div>
+  <div class="legend-item"><span class="retro-badge" style="margin-left:0">retrospect.</span> was a full-fledged (𝒮), entered dormancy</div>
+  <div class="legend-item"><span class="prosp-badge" style="margin-left:0">prospect.</span> has not yet become (𝒮)</div>
+  <span class="legend-sep">·</span>
+  <div class="legend-item">skiabiont · a system whose start lies below 𝓜<sub>min</sub> (§11.9)</div>
+  <div class="legend-item">metaxy · the borderland of systems and states that are neither an actively living system nor non-living matter, skiabionts included (§11.9)</div>
 </div>
+<div class="legend" id="mmin-legend"></div>
 
 <!-- ══ TABLE ══ -->
 <div class="table-wrapper">
@@ -57,9 +61,9 @@
     <div class="super-empty"></div>
     <div class="super-header">
       <div class="super-header-label">Horizontal axis</div>
-      <div class="super-header-desc">Own inflow γ = η<sub>0</sub>Φ<sub>in</sub><sup>(aut)</sup> / F<sub>diss</sub>(E<sub>0</sub>); γ = 1 is a stationary start. Position relative to the dissipative viability boundary 𝓜<sub>min</sub> is set by Barrier I (R<sub>bal</sub> vs R*) and given in each species card</div>
+      <div class="super-header-desc">Own inflow γ = η<sub>0</sub>Φ<sub>in</sub><sup>(aut)</sup> / F<sub>diss</sub>(E<sub>0</sub>); γ = 1 is a stationary start. Position relative to the dissipative viability boundary 𝓜<sub>min</sub> is set by Barrier I (R<sub>bal</sub> vs R*), given in each species card and shown by the marker color</div>
       <div class="super-arrow">
-        <span class="super-arrow-label-left">autonomous life</span>
+        <span class="super-arrow-label-left">autonomous</span>
         <div class="super-arrow-line"></div>
         <span class="super-arrow-label-right">host-dependent →</span>
       </div>
@@ -114,39 +118,78 @@ function toggleTheme() {
 // ══════════════════════════════════════════════════════
 //  DATA
 // ══════════════════════════════════════════════════════
-const COL_COLORS = ['','#00e5ff','#1de9b6','#ffd600','#ff6d00','#f44336','#ce93d8','#78909c'];
+const COL_COLORS = ['#9a9994','#00e5ff','#1de9b6','#ffd600','#ff6d00','#f44336','#ce93d8','#78909c'];  // index 0: objects off the grid
 const COL_CHIPS  = ['','chip-s1','chip-s2','chip-s3','chip-s4','chip-s5','chip-s6','chip-s7'];
+
+// ══════════════════════════════════════════════════════
+//  POSITION RELATIVE TO 𝓜min — the third attribute (App. C.1), shown by the marker color.
+//  Categories follow the "Status" column of App. B.2 and Table 15.3; the hues are those of
+//  the scheme in App. B.11, lightened for the dark theme.
+// ══════════════════════════════════════════════════════
+const MMIN = {
+  above:     { label: 'above 𝓜<sub>min</sub>', css: 'background:#2fa37f' },
+  near:      { label: 'near 𝓜<sub>min</sub> (estimate or accepted reference point)', css: 'background:#d9952e' },
+  below:     { label: 'below 𝓜<sub>min</sub> (skiabiont)', css: 'background:#d0603f' },
+  organelle: { label: 'organelle: below 𝓜<sub>min</sub> as an autonomous system', css: 'background:#9a9994' },
+  rest:      { label: 'anabiosis: a boundary regime of class (𝒮) (§12.2, §15.3.3)', css: 'border:2px solid #2fa37f' },
+  undet:     { label: 'position not determined', css: 'border:2px dashed #9a9994' },
+  outside:   { label: 'outside (𝒮): variables undefined', css: 'background:#ffffff;border:2px solid #9a9994' },
+};
+function mminCat(o) {
+  const s = o.status || '';
+  if (s.includes('Retrospective') || s.includes('Prospective')) return 'rest';
+  if (s.includes('Organelle')) return 'organelle';
+  if (s.includes('utside')) return 'outside';
+  if (s.includes('Below')) return 'below';
+  if (s.includes('Near 𝓜min')) return 'near';
+  if (s.includes('Above 𝓜min')) return 'above';
+  return 'undet';
+}
+function mminMark(cat) {
+  const m = MMIN[cat];
+  const title = m.label.replace(/<[^>]+>/g, '');
+  return `<span class="mmin-mark" title="${title}" style="display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;box-sizing:border-box;${m.css}"></span>`;
+}
+function mminMarks(organisms) {
+  return [...new Set(organisms.map(mminCat))].map(mminMark).join('');
+}
+function buildMminLegend() {
+  const el = document.getElementById('mmin-legend');
+  if (!el) return;
+  el.innerHTML = `<div class="legend-item" style="font-style:italic">marker color · position relative to 𝓜<sub>min</sub> (Barrier I)</div>` +
+    Object.keys(MMIN).map(k => `<div class="legend-item">${mminMark(k)}${MMIN[k].label}</div>`).join('');
+}
 
 const ROWS = [
   { title: "FULL MEMORY",      cond: "α > 0\nα·Σ̄·τ_div ≳ 1",  desc: "Damage history accumulates and degrades η_abs" },
   { title: "FROZEN",           cond: "α·Σ̄·τ_div ≪ 1\nMech A: short τ_div · Mech B: small α_bact",  desc: "Memory effect suppressed — kinematically (fast eukaryotes) or parametrically (prokaryotes); the trace is still recorded, α > 0" },
   { title: "BORROWED",         cond: "η₀ provisioned\nby the host's inflow", desc: "The initial provision of memory and the reserve attractor (R_bal^eff) run on another system's resources; the trace is recorded permanently, α(own) > 0" },
   { title: "NO MEMORY",        cond: "α ≈ 0",                 desc: "Integral memory mechanism not realized · no known organisms" },
-  { title: "ANABIOSIS / OUT",  cond: "Φ_in → 0\noutside (𝒮)", desc: "Dynamics frozen or variables E,R,η undefined" },
+  { title: "ANABIOSIS",  cond: "Φ_in → 0\nwith F_diss^eff → 0", desc: "Dynamics halted at rest — a boundary regime of class (𝒮) (§12.2); objects outside (𝒮) sit in this row only by the layout of the grid (column VII)" },
 ];
 
 const GROUPS = {
-  "1-1": { name: "Eukaryotes with full memory",           desc: "Multicellular · α > 0 · α·Σ̄·τ_div ≳ 1 (τ_div — the life of an individual, §15.1.1.2)", hint: "ℬ scale (relative) →" },
+  "1-1": { name: "Eukaryotes with full memory",           desc: "Multicellular · α > 0 · α·Σ̄·τ_div ≳ 1 (τ_div — the life of an individual, §15.1.1.2)", hint: "ℬ scale →" },
   "1-2": { name: "Radiation-conditional boundary",       desc: "Cladosporium on the ISS: the living-start boundary depends on the radiation field (App. B.4.4)" },
-  "2-1": { name: "Prokaryotes with frozen memory",        desc: "γ ≫ 1 · frozen via Mechanism B (α_bact ≪ α_euk)" },
+  "2-1": { name: "Prokaryotes with frozen memory",        desc: "γ ≫ 1 · frozen; assigned to Mechanism B by the assumption α_bact ≪ α_euk" },
   "2-2": { name: "Minimal genomes near 𝓜min (estimates)", desc: "SAR11 (free-living oligotroph) · M. genitalium (natural minimum among organisms grown in pure culture)" },
-  "2-3": { name: "𝓜min — reference point",              desc: "τ_div ≈ τ_regen · taken at the boundary (§11.10)" },
-  "3-4": { name: "Parasites with borrowed memory",          desc: "α(own) > 0, memory provisioned by the host · R_bal(own) < R* · R_bal(eff) > R*" },
-  "3-5": { name: "Hyper-reduced endosymbionts",           desc: "Genome < 200 genes · ρ ≈ 0 · type 3" },
-  "4-6": { name: "Organelles",                            desc: "γ(own) = 0 · cell subsystems" },
-  "4-7": { name: "Pre-biological models",    desc: "Compartment present, own repair absent (Barrier I not satisfied) · inside the coordinates, below 𝓜min (§15.4) · γ not determined" },
-  "5-1": { name: "Retrospective anabiants",               desc: "Were (𝒮) · entered dormancy · Φ_in → 0 · only ν₀" },
-  "5-3": { name: "Prospective anabiants",                 desc: "Not yet (𝒮) · parameters ready · awaiting Φ_in" },
+  "2-3": { name: "Reference point near 𝓜min",              desc: "τ_div ≈ τ_regen · taken near the boundary (§11.10)" },
+  "3-4": { name: "Parasites with borrowed memory",          desc: "α(own) > 0, memory provisioned by the host · R_bal(own) < R* · R_bal(eff) > R* · zone of skiabiosis with a host (App. C.4.3)" },
+  "3-5": { name: "Hyper-reduced endosymbionts",           desc: "Genome < 200 genes · ρ ≈ 0 · type 3 · zone of skiabiosis with a host (App. C.4.3)" },
+  "4-6": { name: "Organelles",                            desc: "γ(own) = 0 · below 𝓜min as an autonomous system (§11.9)" },
+  "offgrid": { name: "Pre-biological models", desc: "Compartment present, own restoration of the reserve too slow (Barrier I not satisfied, Table 15.3) · inside the coordinates, below 𝓜min (§15.4) · own inflow γ not estimated, so the object has no column and is shown under the table" },
+  "5-1": { name: "Retrospective anabionts",               desc: "Were full-fledged (𝒮) · entered dormancy · Φ_in → 0 with F_diss^eff → 0 · only the wear ν₀" },
+  "5-3": { name: "Prospective anabionts",                 desc: "Not yet (𝒮) · parameters ready · awaiting Φ_in" },
   "5-7": { name: "Sub-biological agents",                 desc: "Viruses, viroids, prions · E,R,η undefined · outside (𝒮)" },
 };
 
 const CELLS = {
   "1-1": [
-  // ─── masses from AnAge · log_B = (5/4)·log₁₀(M/M_human): the relative ℬ depends on mass alone; absolute ℬ of multicellular organisms is not determined (monograph, App. C.9.2) ───
+  // ─── masses from AnAge · log_B = (5/4)·log₁₀(M/M_human): ℬ/ℬ_human on Kleiber's line χ = 3/4 (App. C.9.1); the measured metabolism shifts each species off it (App. C.9.2); absolute ℬ of multicellular organisms is not determined (monograph, App. C.9.2) ───
   {name:"Lesser horseshoe bat", italic:true, order:"Chiroptera", mass_g:4.6, log_B:-5.23,
    genes:"~20 000", gamma:"≫ 1", D:"≫ R*", B_hbar:"not determined (multicellular) · ℬ/ℬ_human ≈ 10⁻⁵·²", tau:"≫ 1", phi:"not determined (multicellular)",
    memory:"Full", status:"Above 𝓜min",
-   note:"Rhinolophus hipposideros. Chiroptera — biological anomaly: flight reduces effective predation mortality, systematically increasing T_max at small M. The ℬ scale depends on mass alone, so on it the species lies on the trend like every other."},
+   note:"Rhinolophus hipposideros. Chiroptera — biological anomaly: flight reduces effective predation mortality, systematically increasing T_max at small M. On Kleiber's line ℬ depends on mass alone, so there the species lies on the trend like every other."},
   {name:"Western barbastelle", italic:true, order:"Chiroptera", mass_g:10.2, log_B:-4.79,
    genes:"~20 000", gamma:"≫ 1", D:"≫ R*", B_hbar:"not determined (multicellular) · ℬ/ℬ_human ≈ 10⁻⁴·⁸", tau:"≫ 1", phi:"not determined (multicellular)",
    memory:"Full", status:"Above 𝓜min",
@@ -198,7 +241,7 @@ const CELLS = {
   {name:"Bonobo", italic:true, order:"Primates", mass_g:39925.0, log_B:-0.31,
    genes:"~20 000", gamma:"≫ 1", D:"≫ R*", B_hbar:"not determined (multicellular) · ℬ/ℬ_human ≈ 10⁻⁰·³", tau:"≫ 1", phi:"not determined (multicellular)",
    memory:"Full", status:"Above 𝓜min",
-   note:"Pan paniscus. T_max ≈ 50 years at M = 40 kg. Nearest living relative of humans. ℬ 0.3 orders below humans — the difference comes only from M^{5/4}."},
+   note:"Pan paniscus. T_max ≈ 50 years at M = 40 kg. Nearest living relative of humans. On Kleiber's line ℬ is 0.3 orders below the human value: the difference comes only from M^{5/4}."},
   {name:"Human", italic:false, order:"Primates", mass_g:70000.0, log_B:0.00,
    genes:"~21 000", gamma:"≫ 1", D:"≫ R*", B_hbar:"not determined (multicellular) · reference point: ℬ/ℬ_human = 1", tau:"≫ 1", phi:"not determined (multicellular)",
    memory:"Full", status:"Above 𝓜min",
@@ -248,8 +291,8 @@ const CELLS = {
    memory:"Full", status:"Above 𝓜min",
    note:"Balaenoptera musculus. M = 136 t — largest animal in Earth's history. ℬ ≈ 10^4.1 × human — the maximum on the ℬ scale for Mammalia."},
   // ─── Outside Mammalia scale ───
-  {name:"Tardigrade (active)", italic:true, order:"Tardigrada", mass_g:0.001, log_B:null,
-   genes:"~20 000", gamma:"≫ 1", D:"≫ R*", B_hbar:"— (β not calib., non-Mammalia eukaryote)", tau:"≫ 1", phi:"not determined (multicellular)",
+  {name:"Tardigrade (active)", italic:true, order:"Tardigrada", mass_g:0.000001, log_B:null,
+   genes:"~20 000", gamma:"≫ 1", D:"≫ R*", B_hbar:"— (β not calib., non-Mammalia eukaryote)", tau:"≫ 1", phi:"~10⁻¹⁰ W",
    memory:"Full", status:"Above 𝓜min",
    note:"Milnesium tardigradum. Invertebrate — Mammalia allometry inapplicable; the absolute ℬ of multicellular organisms is not determined. Two modes: active (full memory, γ≫1) and cryptobiosis (Φ_in→0, (𝒮) equations frozen). Σ does not reset during freezing."}
   ],
@@ -257,51 +300,51 @@ const CELLS = {
     name:"Cladosporium sp. (ISS)", italic:true,
     genes:"—", gamma:"≳ 1 (rad.)", D:"not determined", B_hbar:"—", tau:"—", phi:"~10⁻¹⁴ W (chemical)",
     memory:"Full", status:"Conditional boundary",
-    note:"Radiation adds no energy: its direct contribution is five orders below the chemical Φ_in (App. B.4.4). The only organism whose living-start boundary depends on the ISS radiation field: via melanin, radiation lowers σ₀^eff (Barrier II) and raises η_abs (the inflow condition). Full eukaryotic memory (α>0, not frozen) — moved here from R2 (frozen), where it had been grouped with SAR11 despite its own data already reading 'Active'."
+    note:"Radiation adds no energy: its direct contribution is five orders below the chemical Φ_in (App. B.4.4). An example of an organism whose living-start boundary depends on the radiation field: via melanin, radiation lowers σ₀^eff (Barrier II) and raises η₀ (the inflow condition). Full eukaryotic memory (α>0, not frozen) — moved here from R2 (frozen), where it had been grouped with SAR11 despite its own data already reading 'Active'."
   }],
   "1-3":{ predicted:true, col:3,
-    name:"Organism with full memory at 𝓜min",
-    desc:"Theory predicts: an organism is possible with full memory (α·Σ̄·τ_div ≳ 1) and simultaneously γ ≈ 1. Requires a developed regulatory memory block at a minimal incoming flux (App. C.5.1).",
+    name:"Organism with full memory at a stationary start",
+    desc:"The theory does not forbid an organism with full memory (α·Σ̄·τ_div ≳ 1) and simultaneously γ ≈ 1. It requires a developed regulatory memory block with an own inflow that has no margin above a stationary start (App. C.5.1).",
     verify:"Chemostat with JCVI-syn3.0 at gradual addition of regulatory genes — searching for γ ≈ 1 with full memory, α·Σ̄·τ_div ≳ 1.",
     status:"Predicted · not found"
   },
-  "1-4":"F","1-5":"F","1-6":"F","1-7":"F",
+  "1-4":"F","1-5":"F","1-6":"F","1-7":"NA",
 
   "2-1": [{
     name:"Deinococcus radiodurans", italic:true,
     genes:"~3 200", gamma:"≫ 1", D:"≫ R*", B_hbar:"~10²¹", tau:"≫ 1", phi:"~2×10⁻¹³ W",
-    memory:"Frozen", status:"Above 𝓜min",
-    note:"Repair record: 1.5×10⁶ rad. Resistance through record export of damage, not insensitivity to it; restoration of the reserve stays within (C4), ρ ≲ ν₀. Presumably a large Barrier I margin (no measured repair parameters)."
+    memory:"Frozen (Mech. B)", status:"Above 𝓜min",
+    note:"Growing cultures withstand doses of up to 5000 Gy with no measurable loss of viability. Resistance comes from efficient protein protection together with efficient DNA repair (App. B.3.2). In VBLS terms repair enters the export, and restoration of the reserve stays within (C4), ρ ≲ ν₀. Presumably a large Barrier I margin (no measured repair parameters)."
   },{
     name:"Escherichia coli", italic:true,
-    genes:"4 377", gamma:"≫ 1", D:"≫ R*", B_hbar:"~10²¹", tau:"≫ 1†", phi:"~10⁻¹² W",
+    genes:"~4 300", gamma:"≫ 1", D:"≫ R*", B_hbar:"~10²¹", tau:"≫ 1†", phi:"~10⁻¹² W",
     memory:"Frozen (Mech. B)", status:"Above 𝓜min",
-    note:"† τ_div/τ_regen ≫ 1, R_bal(own) ≫ R*. Memory is frozen via Mechanism B: α_bact > 0 but small, so η_abs declines negligibly over a division cycle. The lineage persists through the asymmetric reset of Σ₀ at division; the old-pole cell ages and dies (App. B.3.3)."
+    note:"† τ_div/τ_regen ≫ 1, R_bal(own) ≫ R*. Memory is frozen and assigned to Mechanism B by the assumption α_bact ≪ α_euk; over a division cycle η_abs declines negligibly even at α_euk. The lineage persists through the asymmetric reset of Σ₀ at division; the old-pole cell ages (App. B.3.3)."
   },{
     name:"E. coli ΔmutS (mutator)", italic:true,
     genes:"~4 300", gamma:"≫ 1", D:"> R*", B_hbar:"~10²¹", tau:"≫ 1", phi:"~10⁻¹² W",
     memory:"Frozen (Mech. B)", status:"Above 𝓜min",
-    note:"Mismatch-repair mutator. Loss of error correction raises σ₀ (§11.7), not α: the mutator stays in the frozen-memory row. Row R4 (α ≈ 0) has no known organisms (App. C.4.4)."
+    note:"Mismatch-repair mutator. Loss of error correction lowers the export of damage (§11.7) and does not set α to zero: the mutator stays in the frozen-memory row. Row R4 (α ≈ 0) has no known organisms (App. C.4.4)."
   }],
   "2-2": [{
     name:"SAR11 / Pelagibacter ubique", italic:true,
-    genes:"~1 354", gamma:"≳ 1", D:"≈ R* (est.)", B_hbar:"~10²¹", tau:"≳ 1", phi:"~10⁻¹⁵ W",
+    genes:"~1 354", gamma:"≳ 1", D:"≈ R*", B_hbar:"~10²¹", tau:"≳ 1", phi:"~5×10⁻¹⁶ W (est.)",
     memory:"Frozen", status:"Near 𝓜min",
-    note:"Most abundant organism on Earth (~10²⁸ cells). Evolutionary analogue of JCVI-syn3.0: estimated near R_bal ≈ R*; no measured repair parameters (§11.7)."
+    note:"Accounts for 26% of the ribosomal RNA genes identified in sea water; among the smallest free-living cells (App. B.4.1). One of the smallest free-living genomes, with complete pathways for all 20 amino acids and no pseudogenes. Placed by the catalog near R_bal ≈ R*; no measured repair parameters (§11.7)."
   },{
     name:"Mycoplasma genitalium", italic:true,
     genes:"525", gamma:"1.1–1.3", D:"> R*, small", B_hbar:"~10²¹", tau:"~1.2 (est.)", phi:"~10⁻¹⁶ W",
     memory:"Frozen (Mech. B)", status:"Near 𝓜min",
-    note:"Natural minimum among organisms grown in pure culture (App. B.4.3). γ(own) 1.1–1.3 and τ_div/τ_regen ≈ 1.2 are estimates, the latter without an independent calculation of ν_info. As a prokaryote it has frozen memory via Mechanism B, like syn3.0; τ_div/τ_regen is an informational indicator and does not set the memory regime (§15.3.2)."
+    note:"Natural minimum among organisms grown in pure culture (App. B.4.3). γ(own) 1.1–1.3 and τ_div/τ_regen ≈ 1.2 are estimates, the latter without an independent calculation of ν_info. As a prokaryote it has frozen memory, assigned to Mechanism B by the assumption of a small α, like syn3.0; τ_div/τ_regen is an informational indicator and does not set the memory regime (§15.3.2)."
   }],
   "2-3": [{
     name:"JCVI-syn3.0", italic:false, star:true,
     genes:"473", gamma:"≈ 1.0", D:"≈ R*", B_hbar:"~2×10²¹ (architecture scale, §14.4; living starts 6×10¹⁷–2×10²⁰)", tau:"1.00 ★", phi:"~10⁻¹⁵ W",
-    memory:"Frozen", status:"AT 𝓜min",
-    note:"τ_div = τ_regen (§13.3, eq. 13.7). The equality is exact by construction: ν_info for syn3.0 is computed as I/τ_div, so τ_regen = I/ν_info = τ_div — it fixes the boundary condition, it does not independently test it. syn3.0 is the reference point taken to lie at 𝓜min (§11.10); its position is not checked by measured parameters (§11.7)."
+    memory:"Frozen", status:"Near 𝓜min · reference point",
+    note:"τ_div = τ_regen (§13.3, eq. 13.7). The equality is exact by construction: ν_info for syn3.0 is computed as I/τ_div, so τ_regen = I/ν_info = τ_div — it fixes the boundary condition, it does not independently test it. syn3.0 is the reference point taken to lie near 𝓜min (§11.10); its position is not checked by measured parameters (§11.7)."
   }],
   "2-4":null,
-  "2-5":"F","2-6":"F","2-7":"F",
+  "2-5":"F","2-6":"F","2-7":"NA",
 
   "3-1":null,
   "3-2":{ predicted:true, col:2,
@@ -310,66 +353,61 @@ const CELLS = {
     verify:"Co-culture of SAR11 with metabolite donor at gradually reduced Φ_in(aut). Criterion: facultative dependence at R_bal(own) ≈ R*.",
     status:"Predicted · not found"
   },
-  "3-3":{ predicted:true, col:3,
-    name:"Obligate parasite exactly at 𝓜min",
-    desc:"Parasite with R_bal(eff) ≈ R* and borrowed memory (η₀ provisioned by the host). τ_div/τ_regen(eff) ≈ 1. The N. equitans + Ignicoccus system at minimal substrate would be sensitive to substrate fluctuations (App. C.6).",
-    verify:"Chemostat N. equitans + Ignicoccus hospitalis at gradually reduced host substrate. Criterion: τ_div(eff) ≈ τ_regen.",
-    status:"Predicted · not found"
-  },
+  "3-3":null,
   "3-4": [{
     name:"Encephalitozoon cuniculi", italic:true,
     genes:"~2 000", gamma:"~0.2", D:"< R*", B_hbar:"—", tau:"—", phi:"~5×10⁻¹⁶ W (est.)",
-    memory:"Borrowed", status:"Below · eukaryote!",
-    note:"The only known eukaryote below 𝓜min. Mitochondria loss → Φ_in drops: with γ(own) < 1 weakened restoration lowers the effective reserve attractor (App. C.2.1), and the own repair parameters place the parasite below 𝓜min — a matter of dynamics, not taxonomy. Retains its own memory mechanism (α(own) > 0), powered by the host (App. B.6.3)."
+    memory:"Borrowed", status:"Below · eukaryote, type 2 · skiabiont with a host",
+    note:"An example of a eukaryote assigned below 𝓜min. Mitochondria loss → Φ_in drops: with γ(own) < 1 weakened restoration lowers the effective reserve attractor (App. C.2.1), and the own repair parameters place the parasite below 𝓜min — a matter of dynamics, not taxonomy. Retains its own memory mechanism (α(own) > 0), powered by the host (App. B.6.3)."
   },{
     name:"Rickettsia prowazekii", italic:true,
-    genes:"~834", gamma:"~0.3", D:"< R*", B_hbar:"—", tau:"—", phi:"≈ 0 (own)",
-    memory:"Borrowed", status:"Below · type 2",
-    note:"Evolutionary ancestor of mitochondria. ATP via ADP/ATP translocase from host. Own memory mechanism (α(own) > 0) provisioned by the host. Outside the cell it dies within hours; VBLS gives no numerical estimate, since γ_in is not calibrated (App. B.6.1)."
+    genes:"~834", gamma:"~0.3", D:"< R*", B_hbar:"—", tau:"—", phi:"~5×10⁻¹⁷ W (own, est.)",
+    memory:"Borrowed", status:"Below · type 2 · skiabiont with a host",
+    note:"A relative of mitochondria. Respires as mitochondria do, but lacks anaerobic glycolysis genes and many amino-acid and nucleoside synthesis genes (App. B.6.1). ATP via ADP/ATP translocase from host. Own memory mechanism (α(own) > 0) provisioned by the host. Outside the cell it dies within hours; VBLS gives no numerical estimate, since γ_in is not calibrated (App. B.6.1)."
   },{
     name:"Chlamydia trachomatis", italic:true,
     genes:"~895", gamma:"≈ 0", D:"≪ R*", B_hbar:"—", tau:"—", phi:"≈ 0 (own)",
-    memory:"Borrowed", status:"Below · type 2",
-    note:"Complete loss of ATP synthesis. Two-stage cycle: EB (dormant form) → RB (active only inside cell). 'Parasitic launch' through barrier III. Own memory mechanism (α(own) > 0) provisioned by the host (App. B.6.2)."
+    memory:"Borrowed", status:"Below · type 2 · skiabiont with a host",
+    note:"Two-stage cycle: EB (extracellular infectious form) → RB (dividing form, only inside the cell). 'Parasitic launch' through barrier III. Own memory mechanism (α(own) > 0) provisioned by the host (App. B.6.2)."
   },{
     name:"Nanoarchaeum equitans", italic:true,
     genes:"536", gamma:"0.10", D:"< R*", B_hbar:"—", tau:"—", phi:"~5×10⁻¹⁸ W",
-    memory:"Borrowed", status:"Below · type 2",
+    memory:"Borrowed", status:"Below · type 2 · skiabiont with a host",
     note:"Obligate archaeal parasite of Ignicoccus hospitalis; cannot be cultured outside the host. Own memory mechanism (α(own) > 0) provisioned by the host. Lifetime alone is not estimated (App. B.6.4)."
   },{
     name:"Mycoplasma pneumoniae", italic:true,
     genes:"~689", gamma:"~0.2–0.4", D:"< R*", B_hbar:"—", tau:"—", phi:"~5×10⁻¹⁷ W (est.)",
-    memory:"Borrowed", status:"Below · type 2",
+    memory:"Borrowed", status:"Below · type 2 · skiabiont with a host",
     note:"Obligate lung parasite. No amino acid synthesis, no TCA cycle. R_bal(own) < R*; labelled 'Borrowed' like the other obligate parasites of the catalog. Intermediate niche between M. genitalium and N. equitans."
   }],
   "3-5": [{
     name:"Tremblaya princeps", italic:true,
     genes:"~120", gamma:"≈ 0.05", D:"≪ R*", B_hbar:"—", tau:"—", phi:"≈ 0",
-    memory:"Borrowed", status:"Below · type 3",
+    memory:"Borrowed", status:"Below · type 3 · skiabiont with a host",
     note:"Contains Moranella endobia inside (~400 genes). Three-level hierarchy: own restoration plus the subsidies of the two other levels keep R_bal(eff) > R* (App. B.7.1, eq. B.10.8). Viability as a collective property."
   },{
     name:"Carsonella ruddii", italic:true,
     genes:"182", gamma:"≈ 0.03", D:"≪ R*", B_hbar:"—", tau:"—", phi:"≈ 0",
-    memory:"Borrowed", status:"Below · type 3",
-    note:"Almost all DNA-repair genes lost (ρ ≈ 0). Genome degrades at record rate. Only the host's subsidy keeps R_bal(eff) > R* (eq. 15.10)."
+    memory:"Borrowed", status:"Below · type 3 · skiabiont with a host",
+    note:"All nucleotide-metabolism genes lost; five genes of DNA replication, recombination and repair remain (ρ ≈ 0, App. B.7.2). Only the host's subsidy keeps R_bal(eff) > R* (eq. 15.10)."
   },{
     name:"Hodgkinia cicadicola", italic:true,
     genes:"169", gamma:"≈ 0.03", D:"≪ R*", B_hbar:"—", tau:"—", phi:"≈ 0",
-    memory:"Borrowed", status:"Below · type 3",
+    memory:"Borrowed", status:"Below · type 3 · skiabiont with a host",
     note:"Genome fragmented across multiple lineages: collective viability without a single complete genome; R_bal(eff) > R* holds for the ensemble with the host's subsidy (App. B.7.3)."
   },{
     name:"Nasuia deltocephalinicola", italic:true,
     genes:"~137", gamma:"≈ 0.02", D:"≪ R*", B_hbar:"—", tau:"—", phi:"≈ 0",
-    memory:"Borrowed", status:"Below · type 3",
-    note:"Record: smallest genome among cellular organisms by base pairs (by protein-coding genes — Tremblaya). Empirical lower limit of cellular organization on the VBLS scale."
+    memory:"Borrowed", status:"Below · type 3 · skiabiont with a host",
+    note:"Record: smallest genome among cellular organisms by base pairs (by protein-coding genes — Tremblaya). Empirical lower limit of genome size in cellular organisms."
   }],
-  "3-6":null,"3-7":null,
+  "3-6":null,"3-7":"NA",
 
   "4-1":null,
   "4-2":null,
   "4-3":{ predicted:true, col:3,
-    name:"System without integral memory at 𝓜min",
-    desc:"An organism without an integral memory mechanism (α ≈ 0) and with γ(own) ≈ 1 — living not in resource surplus but at the threshold. Unlike R1×III (deficient resource, memory working), here the resource is deficient with memory absent. While its inflow keeps the potential equilibrium above E*, such a system can die only through the R-channel, and finiteness itself is conditional (Lemma A.4); with insufficient inflow the potential crosses E* (Section 11.4.5.1). Row R4 has no known organisms; mutators belong to the frozen-memory row (App. C.4.4, C.5.5).",
+    name:"System without integral memory at a stationary start",
+    desc:"An organism without an integral memory mechanism (α ≈ 0) and with γ(own) ≈ 1 — living without a resource margin. Unlike R1×III (an inflow without margin, memory working), here the inflow has no margin and memory is absent. While its inflow keeps the potential equilibrium above E*, such a system can die only through the R-channel, and finiteness itself is conditional (Lemma A.4); with insufficient inflow the potential crosses E* (Section 11.4.5.1). Row R4 has no known organisms; mutators belong to the frozen-memory row (App. C.4.4, C.5.5).",
     verify:"A minimal-genome strain whose assimilation efficiency does not depend on the accumulated history of damage (e.g., a JCVI-syn3.0 variant), in a chemostat at gradually reduced Φ_in down to γ(own) → 1. Criterion distinguishing it from R1×III: at a constant environment the assimilation efficiency does not decline with age.",
     status:"Predicted · not found"
   },
@@ -378,68 +416,70 @@ const CELLS = {
   "4-6": [{
     name:"Mitochondrion", italic:false,
     genes:"37", gamma:"0", D:"→ 0", B_hbar:"— (own Φ_in = 0: τ_energy undefined)", tau:"—", phi:"0 (substrate from host)",
-    memory:"None", status:"Organelle",
+    memory:"None", status:"Organelle · skiabiont with a host",
     note:"Survived 2 billion years at γ(own)=0 — as a cell subsystem where γ(cell)≫1. Degradation of mtDNA reduces Φ_in(cell) → γ(cell) ↘; once γ(cell) < 1, weaker restoration (g(E) < 1) lowers the cell's reserve attractor (App. C.2.1)."
   }],
-  "4-7": [{
+  "4-7":"NA",
+  // ─── off the grid: the own inflow γ has not been estimated, so the object has no column (the γ axis, App. C.2.1); shown under the table ───
+  "offgrid": [{
     name:"Szostak protocell (vesicle + RNA)", italic:false,
-    subclass:"Class B · pre-biological models · below 𝓜min",
-    genes:"0 (no genome)", gamma:"undef.", D:"< R*", B_hbar:"—", tau:"undef.", phi:"> 0 (external)",
-    memory:"None (α = 0)", status:"Below 𝓜min · experimental model",
-    note:"Fatty acid vesicle with RNA inside (Szostak et al. 2001–2023). Barrier III (η₀ > η_crit) plausibly satisfied — RNA copied without enzymes (Adamala & Szostak, Science 2013). Passive endocytosis: vesicle captures molecules upon fusion (Zhang et al. PNAS 2023). Barrier II partial. Barrier I not satisfied: no repair (ρ < ρ_min, eq. 11.5). Closest laboratory model below 𝓜min — Barrier I is the missing condition (§15.4)."
+    subclass:"Pre-biological models · below 𝓜min",
+    genes:"0 (no genome)", gamma:"not estimated", D:"< R*", B_hbar:"—", tau:"undef.", phi:"> 0 (external)",
+    memory:"None (α = 0)", status:"Below 𝓜min · experimental model · metaxy",
+    note:"Fatty acid vesicle with RNA inside (Szostak et al. 2001–2023). Barrier III (η₀ > η_crit) plausibly satisfied — RNA copied without enzymes (Adamala & Szostak, Science 2013). Passive endocytosis: vesicle captures molecules upon fusion (Zhang et al. PNAS 2023). Barrier II partial. Barrier I not satisfied: restoration of the reserve too slow (ρ < ρ_min, eq. 11.5). Closest laboratory model below 𝓜min — Barrier I is the missing condition (§15.4)."
   }],
 
   "5-1": [{
     name:"Bacillus subtilis spores", italic:true, anab:true,
     genes:"~4 100", gamma:"≫ 1 (active)", D:"≫ R* (active)", B_hbar:"~10²¹ (active)", tau:"≫ 1 (active)", phi:"→ 0 (spores)",
-    memory:"Frozen → 0", status:"Retrospective anabiant",
-    note:"In active state far above 𝓜min. In spore: Φ_in→0, F_diss→0. Only ν₀ — spontaneous decay of R. t_dormancy ≈ 250 years (formula 12.11). Upon activation returns to (𝒮) with Σ₀ > 0 — accumulated damage does not reset."
+    memory:"Frozen → 0", status:"Retrospective anabiont · metaxy",
+    note:"In active state far above 𝓜min. In spore: Φ_in→0, F_diss→0. Only ν₀ — spontaneous wear of R. t_dormancy ≈ 250 years (formula 12.11). Upon activation resumes active life with Σ₀ > 0 — accumulated damage does not reset."
   },{
     name:"Tardigrade (cryptobiosis)", italic:true, anab:true,
     genes:"~20 000", gamma:"→ 0/0", D:"→ 0", B_hbar:"—", tau:"—", phi:"→ 0",
-    memory:"Frozen", status:"Retrospective anabiant",
-    note:"Φ_in→0 and F_diss→0 simultaneously: γ undefined. Only ν₀: spontaneous decay of R. t_dormancy ≈ 10–100 years. Σ does not reset during freezing. Upon activation — full (𝒮) with γ≫1."
+    memory:"Frozen → 0", status:"Retrospective anabiont · metaxy",
+    note:"Φ_in→0 and F_diss→0 simultaneously: γ undefined. Only ν₀: spontaneous wear of R. t_dormancy ≈ 10–100 years. Σ does not reset during freezing. Upon activation — full (𝒮) with γ≫1."
   }],
   "5-2":{ predicted:true, col:2,
-    name:"Anabiant at the 𝓜min boundary",
-    desc:"Organism emerging from anabiosis with R_bal ≈ R* and γ ≈ 1 (not γ≫1). Upon activation immediately finds itself at the boundary — 'awakening at the limit'. Predicts anomalously wide survival distribution.",
-    verify:"JCVI-syn3.0 in dried state with subsequent reactivation at minimal substrate. Criterion: wide scatter of t_B under identical conditions.",
+    name:"Anabiont at the 𝓜min boundary",
+    desc:"Organism emerging from anabiosis with R_bal ≈ R*. Upon activation it finds itself at the boundary — 'awakening at the limit'. Predicts considerable variability of survival upon activation (App. C.5.4).",
+    verify:"Not specified (App. C.5.4 gives no verification path).",
     status:"Predicted · not found"
   },
   "5-3": [{
     name:"Lotus seeds", italic:false, anab:true,
     genes:"—", gamma:"≫ 1 (potential)", D:"≫ R* (potential)", B_hbar:"—", tau:"undef.", phi:"→ 0",
-    memory:"Not activated", status:"Prospective anabiant",
-    note:"Record: ~1,300 years dormancy (Shen-Miller, 2002). All (𝒮) parameters structurally ready: ρ>0, α>0, R₀>R*, E₀>E*. But Φ_in=0, η_abs not activated. Upon water and heat, ρ > ρ_min gives R_bal > R*: the start follows from the inherited parameters. t_dormancy = (1/ν₀)·ln(R_entry/R*): ~7,000 years at the wear rate of bare DNA, about five times the observed (App. E.4)."
+    memory:"Not activated", status:"Prospective anabiont",
+    note:"Record: ~1,300 years dormancy (Shen-Miller, 2002). All (𝒮) parameters structurally ready: ρ>0, α>0, R₀>R*, E₀>E*. But Φ_in=0, η_abs not activated. Upon water and heat, ρ > ρ_min gives R_bal > R*: the start follows from the inherited parameters. t_dormancy = (1/ν₀)·ln(R_entry/R*): ~7,000 years at ν₀ of Table E.1, about five times the observed (App. E.4)."
   },{
     name:"Egg (multicellular)", italic:false, anab:true,
     genes:"—", gamma:"≫ 1 (potential)", D:"≫ R* (potential)", B_hbar:"—", tau:"undef.", phi:"→ 0",
-    memory:"Not activated", status:"Prospective anabiant",
+    memory:"Not activated", status:"Prospective anabiont",
     note:"Carries complete parameter set of future (𝒮): structural potential, mitochondria (R₀), epigenetic matrix (α). Distinction from a non-living dissipative structure: ρ > ρ_min gives R_bal > R*, so upon activation of Φ_in the living start follows from the inherited parameters, not from chance. Cannot arise independently: R₀, E₀, ρ, α received from parent (𝒮)."
   }],
   "5-4":{ predicted:true, col:4,
     name:"Obligate parasite in anabiosis",
-    desc:"Parasite (R_bal(own)<R*) in dormancy outside host. Survival time determined only by ν₀ and R reserve — independently of γ(own)<1. Chlamydia EB — partial example.",
-    verify:"Chlamydia trachomatis EB at various temperatures: t_dormancy should scale by Arrhenius law as 1/ν₀(T).",
-    status:"Predicted · partial"
+    desc:"Parasite (R_bal(own)<R*) in dormancy outside host. Survival time determined only by ν₀ and the ratio R_entry/R* — independently of γ(own)<1.",
+    verify:"A resting form of an obligate parasite at various temperatures: t_dormancy should scale by the Arrhenius law as 1/ν₀(T).",
+    status:"Predicted · not found"
   },
   "5-5":null,"5-6":null,
   "5-7": [{
     name:"Viruses (DNA/RNA)", italic:false,
-    subclass:"Class A · operators on foreign 𝓜min",
+    subclass:"Operators on host systems (App. C.4.5)",
     genes:"2–1000", gamma:"—", D:"—", B_hbar:"—", tau:"—", phi:"0",
-    memory:"—", status:"Type 5 · outside (𝒮)",
-    note:"E(t), R(t), η_abs(t) undefined. Virus acts as an operator reducing host ρ: the virus carries the cell below 𝓜min, after which the reserve crosses its threshold in finite time (§11.3, item (ii)). Moved here from R4 (No memory): R4 presupposes system (𝒮) exists with α≈0, but for viruses E,R,η_abs are not merely absent — they are undefined, exactly as for viroids and prions below."
+    memory:"—", status:"Type 5 · outside (𝒮) · metaxy",
+    note:"E(t), R(t), η_abs(t) undefined. Virus acts as an operator on the host's parameters, lowering its reserve attractor (App. B.9.1). If the virus has carried the cell below 𝓜min, the reserve crosses its threshold in finite time (§11.3, item (ii)). Moved here from R4 (No memory): R4 presupposes system (𝒮) exists with α≈0, but for viruses E,R,η_abs are not merely absent — they are undefined, exactly as for viroids and prions below."
   },{
     name:"Viroids", italic:false,
     genes:"—", gamma:"—", D:"—", B_hbar:"—", tau:"—", phi:"—",
-    memory:"—", status:"Outside (𝒮)",
+    memory:"—", status:"Outside (𝒮) · metaxy",
     note:"RNA only, 246–399 nt, no proteins. Outside (𝒮): the variables E, R, η are undefined. Outside the domain of applicability of the theory (the first layer of the demarcation, §11.9), not below 𝓜min."
   },{
     name:"Prions", italic:false,
     genes:"0", gamma:"—", D:"—", B_hbar:"—", tau:"—", phi:"—",
     memory:"—", status:"Outside (𝒮)",
-    note:"Protein PrPSc only. Conformational catalytic process, not thermodynamic. No Φ_in, no F_diss, no R."
+    note:"Protein PrPSc only. Conformational catalytic process. The variables of (𝒮) are undefined (App. B.9.3)."
   }],
 };
 
@@ -465,6 +505,11 @@ function buildGrid() {
       if (data === 'F') {
         div.className = 'cell forbidden';
         div.innerHTML = `<div class="forbidden-label"><span class="forbidden-x">×</span>expected empty</div>`;
+
+      } else if (data === 'NA') {
+        // column VII lies outside the domain of (𝒮): its cells form no classes (App. C.1)
+        div.className = 'cell empty';
+        div.innerHTML = `<div class="empty-label">not applicable</div>`;
 
       } else if (data && data.predicted) {
         div.className = `cell predicted c${data.col}`;
@@ -510,7 +555,7 @@ function renderCellFace(organisms, col, key) {
     </div>
     <div class="cell-group-desc">${g.desc}</div>
     <div class="cell-footer">
-      <span class="cell-count" style="background:${color}18;border:1px solid ${color}55;color:${color}">${n} ${noun}</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none">${mminMarks(organisms)}<span class="cell-count" style="background:${color}18;border:1px solid ${color}55;color:${color}">${n} ${noun}</span></span>
       <span class="cell-hint">${g.hint || 'list →'}</span>
     </div>`;
 }
@@ -560,7 +605,7 @@ function openSpeciesModal(organisms, col, key) {
     card.innerHTML = `
       <div class="species-card-header" onclick="toggleCard(this)">
         <span class="species-card-toggle">▶</span>
-        <span class="species-name${o.italic?' italic':''}">${o.name}${o.star?`<span class="star-badge" style="font-size:0.55rem;padding:1px 5px">★ AT 𝓜min</span>`:''}</span>
+        ${mminMark(mminCat(o))}<span class="species-name${o.italic?' italic':''}">${o.name}${o.star?`<span class="star-badge" style="font-size:0.55rem;padding:1px 5px">★ reference point</span>`:''}</span>
         <div class="species-chips">
           <span class="chip chip-gamma">γ ${o.gamma}</span>
           ${o.status.includes('Retro') ? `<span class="chip" style="background:rgba(0,229,255,0.12);color:#00e5ff;border:1px solid rgba(0,229,255,0.35)">${o.status}</span>` :
@@ -660,7 +705,7 @@ function buildBStrip(organisms, color) {
   axLbl.setAttribute('text-anchor','middle');
   axLbl.setAttribute('font-size','7.5'); axLbl.setAttribute('fill','rgba(255,255,255,0.35)');
   axLbl.setAttribute('font-family','monospace');
-  axLbl.textContent = 'log₁₀(ℬ/ℬ_human) — relative scale; absolute ℬ of multicellular organisms not determined';
+  axLbl.textContent = 'log₁₀(ℬ/ℬ_human) on Kleiber\'s line χ = 3/4, i.e. (5/4)·log₁₀(M/M_human); absolute ℬ of multicellular organisms not determined';
   svg.appendChild(axLbl);
 
   scaled.forEach(o => {
@@ -716,7 +761,7 @@ function buildBStrip(organisms, color) {
 
   const stripLbl = document.createElement('div');
   stripLbl.className = 'b-section-label';
-  stripLbl.textContent = 'ℬ relative to human  ·  26 Mammalia species';
+  stripLbl.textContent = 'ℬ relative to human on Kleiber\'s line (ℬ ∝ M^5/4)  ·  26 Mammalia species';
   stripWrap.appendChild(stripLbl);
   stripWrap.appendChild(svg);
   stripWrap.appendChild(legendSvg);
@@ -724,7 +769,7 @@ function buildBStrip(organisms, color) {
 
   const listLbl = document.createElement('div');
   listLbl.className = 'b-section-label';
-  listLbl.textContent = 'Ranked by ℬ relative to human · click row for details';
+  listLbl.textContent = 'Ranked by body mass (ℬ ∝ M^5/4 on Kleiber\'s line) · click row for details';
   wrap.appendChild(listLbl);
 
   const listWrap = document.createElement('div');
@@ -823,7 +868,26 @@ function closeModal(e) {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+// ══════════════════════════════════════════════════════
+//  OFF THE GRID — objects whose own inflow γ has not been estimated have no column (App. C.2.1);
+//  they are shown in a row under the table, with the same card
+// ══════════════════════════════════════════════════════
+function buildOffGrid() {
+  const data = CELLS['offgrid'], g = GROUPS['offgrid'], grid = document.getElementById('grid');
+  if (!data || !g || !grid) return;
+  const row = document.createElement('div');
+  row.className = 'legend';
+  row.style.cssText = 'padding:12px 0 0;border-bottom:none;cursor:pointer';
+  row.innerHTML = `<div class="legend-item" style="font-style:italic">off the grid · own inflow γ not estimated</div>` +
+    `<div class="legend-item">${mminMarks(data)}${g.name}: ${data.map(o => o.name).join(', ')}</div>` +
+    `<div class="legend-item">list →</div>`;
+  row.addEventListener('click', () => openSpeciesModal(data, 0, 'offgrid'));
+  grid.insertAdjacentElement('afterend', row);
+}
+
 buildGrid();
+buildMminLegend();
+buildOffGrid();
 </script>
 </body>
 </html>
