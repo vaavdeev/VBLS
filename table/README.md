@@ -30,7 +30,7 @@ Cells come in four kinds:
 | **R4** no memory | | | ◈ | | | mitochondrion | — |
 | **R5** anabiosis | *B. subtilis* spores, tardigrade (cryptobiosis) | ◈ | lotus seeds, egg | ◈ | | | viruses, viroids, prions |
 
-★ marks the reference point. An empty cell carries no mark. The Szostak model protocell, which Table 15.3 places below $\mathcal{M}_{min}$, is shown under the table, off the grid. Its own inflow has not been estimated, so it has no column.
+★ marks the reference point. An empty cell carries no mark. The Szostak model protocell, which the table of Section 15.4 places below $\mathcal{M}_{min}$, is shown under the table, off the grid. Its own inflow has not been estimated, so it has no column.
 
 **Rows**
 
