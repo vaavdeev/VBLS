@@ -12,12 +12,12 @@ Calibrated parameters: σ₀ = 0.0162, α = 0.030 yr⁻¹, ν₀ = 0.006, ν = 0
 | File | What it does |
 |---|---|
 | `human_lifespan.py` | Integrates the full system (S) for human parameters. Death event: R(t) = R* or E(t) = E* (whichever first). Produces the main lifecycle figure with all state variables and the R(Σ) phase portrait. |
-| `human_sensitivity.py` | Full parameter sensitivity analysis: tornado chart (each parameter ±10%/±20%/±50%), sensitivity bars (|Δt_B|/t_B at ±10%), 2D iso-lifespan heatmap, Monte Carlo (all parameters ±20% simultaneously). |
+| `human_sensitivity.py` | Full parameter sensitivity analysis: tornado chart (each parameter ±10%/±20%/±50%), sensitivity bars (|Δt_B|/t_B at ±10%), 2D iso-lifespan heatmap, Monte Carlo (all parameters ±20% simultaneously). Also prints the response to the amplitudes of Φ_in and Φ_cap (two rows of the summary table of §17.1.2). The ±10% sensitivity is the spread of t_B between −10% and +10%. |
 | `alpha_sensitivity.py` | Shows how the memory degradation rate α shapes the human trajectory. Counter-intuitive result: faster η_abs decay → slower Σ accumulation → delayed R-channel death, with an internal optimum α* ≈ 0.135 yr⁻¹. Four panels: t_B vs α; η_abs(t), Σ(t), R(t) for multiple α values. |
-| `E_channel_ceiling.py` | Console/numeric computation of the E-channel longevity ceiling under full R-channel suppression (§17.0, criterion F10): t_B ≈ 246 yr (bounded inflow) / ≈ 137 yr (human Φ_in profile with senescent decline). |
+| `E_channel_ceiling.py` | Console/numeric computation of the E-channel longevity ceiling under full R-channel suppression (§17.0, criterion F10): t_B ≈ 246 yr (inflow without age-related decline) / ≈ 137 yr (human Φ_in profile, which declines after age 60). |
 | `E_channel_ceiling_fig.py` | Generates the two-panel figure from `E_channel_ceiling.py`'s model: channel-switch vs. R-suppression factor, and E-channel ceiling vs. σ₀ (with Greenland shark / *Arctica islandica* reference lines). |
 | `g_sensitivity.py` | Appendix D.6: tests whether replacing the linear restoration-potential function g(E) with a Hill-type sigmoid (n=2, 4) changes t_B on the real human trajectory. Result: Δt_B < 0.5 yr (<0.6%), death channel unchanged. |
-| `regime_sensitivity.py` | Numeric test (not embedded as a monograph figure) cited in §9.5/§17.1.2/§19.2.5: shows that μ, λ, E* have zero local sensitivity in the R-dominant regime, but 14–21% sensitivity once the R-channel is artificially suppressed (four-fold reduction of ν₀, ν or σ₀→0.25σ₀), confirming the E-channel is not structurally unobservable. |
+| `regime_sensitivity.py` | Numeric test (not embedded as a monograph figure) cited in §9.5/§17.1.2/§19.2.5: shows that μ, λ, E* have zero local sensitivity in the R-dominant regime, but 14–21% sensitivity at ±50% once the R-channel is artificially suppressed (four-fold reduction of ν₀, ν or σ₀→0.25σ₀), confirming the E-channel is not structurally unobservable. |
 
 ## Figures
 

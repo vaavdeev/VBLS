@@ -1,7 +1,7 @@
 # Whittemore — Telomere shortening verification
 
 **Monograph section:** §17.2
-**VBLS prediction tested:** universal residual telomere fraction R* at death; T_max prediction via two death channels (R-channel and E-channel); power law T_max ~ ν*⁻ᵅ reproduced from first principles.
+**What is compared:** the lifespan computed from the telomere shortening rate at one common threshold, t_B = (1 − R*)/ν*, against T_max. The authors of the data use the same formula with a threshold of 50% of the original length; in VBLS it follows from equation (4.1) in the approximation of a linear decline of the reserve, together with the power law T_max ~ 1/ν*. The residual telomere fraction 1 − ν*·T_max is computed, not measured at death. The assignment of species to the two death channels (R-channel and E-channel) is a posteriori.
 
 **Data source:** Whittemore K., Vera E., Martínez-Nevado E., Sanpera C., Blasco M.A. (2019). Telomere shortening rate predicts species life span. *Proceedings of the National Academy of Sciences* 116(30):15122–15127. DOI: [10.1073/pnas.1902452116](https://doi.org/10.1073/pnas.1902452116)
 9 species: Mouse, Goat, Reindeer, Audouin's gull, Griffon vulture, Bottlenose dolphin, American flamingo, Sumatran elephant, Human.
@@ -15,7 +15,7 @@ Measurements: initial telomere length L₀ (kb), shortening rate (bp/yr), T_max,
 
 | File | What it does |
 |---|---|
-| `telomere_verification.py` | Main script. Four figures: (1) universal R* bar chart + cluster zones; (2) predicted vs observed T_max scatter (two channels); (3) power law T_max ~ ν*⁻ᵅ, VBLS vs Whittemore regression; (4) sensitivity analysis / tornado chart. Data embedded in script. |
+| `telomere_verification.py` | Main script. Four figures: (1) bar chart of the computed telomere residual at T_max with the two mean values; (2) predicted vs observed T_max scatter (two channels); (3) power law T_max ~ ν*⁻ᵅ, VBLS vs Whittemore regression; (4) sensitivity analysis / tornado chart. Data embedded in script. |
 | `lifecycle_telomere.py` | Illustrative lifecycle trajectory for the telomere system mapped onto VBLS phases (Fig. 17.2.5). |
 | `telomere_robustness.py` | Small-sample robustness of the n=7 cluster-1 result (reviewer point RV-3, §19.2.4): leave-one-out, nonparametric bootstrap 95% CI, and a leverage diagnostic. Prints to stdout; no figures. |
 
@@ -24,15 +24,15 @@ Measurements: initial telomere length L₀ (kb), shortening rate (bp/yr), T_max,
 | File | Description |
 |---|---|
 | `telomer_Table_S1_clean.csv` | Table S1 from Whittemore (2019): species, L₀, shortening rate, T_max, T_avg |
-| `telomer_Table_S2_clean.csv` | Table S2: residual telomere fractions at observed end-of-life |
+| `telomer_Table_S2_clean.csv` | Table S2: telomere residual at T_max, computed by the authors from the shortening rate |
 
 ## Figures
 
 | File | Figure in monograph |
 |---|---|
-| `telomere_fig1_Rstar.png/.pdf` | Fig. 17.2.1 — Universal R* |
+| `telomere_fig1_Rstar.png/.pdf` | Fig. 17.2.1 — Computed telomere residual at T_max |
 | `telomere_fig2_pred_vs_obs.png/.pdf` | Fig. 17.2.2 — Predicted vs observed T_max |
-| `telomere_fig3_powerlaw.png/.pdf` | Fig. 17.2.3 — Power law reproduction |
+| `telomere_fig3_powerlaw.png/.pdf` | Fig. 17.2.3 — Power law T_max ~ 1/ν* |
 | `telomere_fig4_sensitivity.png/.pdf` | Fig. 17.2.4 — Sensitivity analysis |
 | `lifecycle_telomere.png/.pdf` | Fig. 17.2.5 — Lifecycle phases illustration |
 
@@ -71,8 +71,9 @@ fitted scalar (`R*_univ`) against 7 points.
 
 **Note.** R²_log is invariant to R* (since t_B ∝ 1/nu* ⇒ log t_B = const − log nu*), hence
 R²_log = corr(log nu*, log T_max)² — essentially Whittemore's own rate–lifespan correlation.
-The VBLS-specific contribution is the universal threshold R* that sets the absolute calibration
-(MAPE). The bootstrap uses a fixed seed (20260616) for reproducibility.
+The threshold is the mean of the same nine residuals, so MAPE measures the spread of the species about it and
+is not an absolute calibration. What VBLS adds is the derivation of the formula from equation (4.1) and the
+reading of the threshold as R*. The bootstrap uses a fixed seed (20260616) for reproducibility.
 
 ```bash
 python telomere_robustness.py

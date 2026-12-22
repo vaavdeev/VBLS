@@ -13,21 +13,23 @@ VBLS — Robustness of the Cagan estimate in Section 17.3
 =================================================================
 
 Section 17.3 reports the regression of the somatic-mutation rate on maximum
-longevity, rate ~ T_max^phi (VBLS predicts phi = -1), over all 15 species, with
-T_max from AnAge for every species and no species excluded after looking at the
-data. This script checks how far that estimate depends on single species and on
-the reference T_max of the cat:
+longevity, rate ~ T_max^phi (VBLS with uniform scaling gives phi = -1), over all
+15 species, with T_max from AnAge for every species and no species excluded after
+looking at the data. The rate is estimated as in Cagan et al. (2022): burden
+divided by age, mean over the crypts of an individual, then over the individuals.
+This script checks how far the estimate depends on
 
-  1. leave-one-out over the 15 species;
-  2. bootstrap confidence interval of phi;
-  3. sensitivity to the cat's T_max: 30 yr (AnAge, a captive record) against
-     19 yr (the median of the literature maxima compiled by Cagan et al. 2022,
-     Supplementary Table 6) and 17 yr.
+  1. single species (leave-one-out);
+  2. the kind of the interval (Student's t against the bootstrap over species);
+  3. the measure of lifespan: T_max of AnAge against the age by which 80% of the
+     individuals reaching adulthood have died (Cagan et al. 2022, Supplementary
+     Table 6), and the reference T_max of the cat: 30 yr (AnAge, a captive record)
+     against 19 yr (the median of the literature maxima in the same table) and 17 yr;
+  4. the estimator of the rate: burden/age against the slope of a straight line with
+     a free intercept fitted to the individual means (ten species with at least two
+     ages; burden/age is kept for the five species with a single age).
 
-Rates (mutations/genome/yr) are the per-species slopes used in
-cagan_rateXtmax.py: OLS of the individual-mean burden on age (Cagan et al. 2022,
-Supplementary Table 4); species represented by a single individual keep their
-externally estimated slopes.
+Data: Table_4.csv, Table_6_lifespan80.csv (Cagan et al. 2022), ../AnAge/anage_data.csv
 
 Run: python cagan_robustness.py
 """
@@ -37,104 +39,125 @@ import os
 import numpy as np
 from scipy import stats
 
-ANAGE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'AnAge', 'anage_data.csv')
+HERE = os.path.dirname(os.path.abspath(__file__))
+ANAGE_FILE = os.path.join(HERE, '..', 'AnAge', 'anage_data.csv')
 
-# species -> (mutation rate per year, AnAge genus, AnAge species)
-SPECIES = {
-    'Rat':                     (607.12, 'Rattus', 'norvegicus'),
-    'Mouse':                   (761.50, 'Mus', 'musculus'),
-    'Ferret':                  (485.10, 'Mustela', 'putorius'),
-    'Rabbit':                  ( 97.54, 'Oryctolagus', 'cuniculus'),
-    'Cow':                     (220.40, 'Bos', 'taurus'),
-    'Tiger':                   (366.76, 'Panthera', 'tigris'),
-    'Dog':                     (221.77, 'Canis', 'familiaris'),
-    'Lion':                    (160.17, 'Panthera', 'leo'),
-    'Cat':                     (546.63, 'Felis', 'catus'),
-    'Naked mole-rat':          (102.64, 'Heterocephalus', 'glaber'),
-    'Black-and-white colobus': ( 78.97, 'Colobus', 'guereza'),
-    'Ring-tailed lemur':       (101.96, 'Lemur', 'catta'),
-    'Giraffe':                 (100.25, 'Giraffa', 'camelopardalis'),
-    'Horse':                   (200.92, 'Equus', 'caballus'),
-    'Human':                   ( 53.24, 'Homo', 'sapiens'),
+# species of Table_4.csv -> AnAge genus and species (the domestic ferret is listed under Mustela putorius)
+ANAGE_NAME = {
+    'Rat':                     ('Rattus', 'norvegicus'),
+    'Mouse':                   ('Mus', 'musculus'),
+    'Ferret':                  ('Mustela', 'putorius'),
+    'Rabbit':                  ('Oryctolagus', 'cuniculus'),
+    'Cow':                     ('Bos', 'taurus'),
+    'Tiger':                   ('Panthera', 'tigris'),
+    'Dog':                     ('Canis', 'familiaris'),
+    'Lion':                    ('Panthera', 'leo'),
+    'Cat':                     ('Felis', 'catus'),
+    'Naked mole-rat':          ('Heterocephalus', 'glaber'),
+    'Black-and-white colobus': ('Colobus', 'guereza'),
+    'Ring-tailed lemur':       ('Lemur', 'catta'),
+    'Giraffe':                 ('Giraffa', 'camelopardalis'),
+    'Horse':                   ('Equus', 'caballus'),
+    'Human':                   ('Homo', 'sapiens'),
 }
 RNG = np.random.default_rng(20260730)
 
 
-def anage_tmax(path=ANAGE_FILE):
+def read(path):
     with open(path, encoding='utf-8-sig') as f:
-        rows = list(csv.reader(f, delimiter=';'))
-    h = rows[0]
-    ig, isp, iml = h.index('Genus'), h.index('Species'), h.index('Maximum longevity (yrs)')
+        return list(csv.DictReader(f, delimiter=';'))
+
+
+def anage_tmax():
+    rows = read(ANAGE_FILE)
     out = {}
-    for name, (_, genus, species) in SPECIES.items():
-        hit = [r for r in rows[1:] if r[ig] == genus and r[isp] == species]
+    for name, (genus, species) in ANAGE_NAME.items():
+        hit = [r for r in rows if r['Genus'] == genus and r['Species'] == species]
         if len(hit) != 1:
             raise SystemExit(f'AnAge: {genus} {species} found {len(hit)} times')
-        out[name] = float(hit[0][iml])
+        out[name] = float(hit[0]['Maximum longevity (yrs)'])
     return out
 
 
+def rates():
+    """species -> (burden/age, slope with a free intercept or None)."""
+    ind = {}
+    for r in read(os.path.join(HERE, 'Table_4.csv')):
+        try:
+            age, burden = float(r['Age_years']), float(r['Substitution_burden'])
+            rate = float(r['Substitution_rate_per_year'])
+        except ValueError:
+            continue
+        if r['Species'] in ANAGE_NAME:
+            ind.setdefault(r['Species'], {}).setdefault(r['Individual'], []).append((age, burden, rate))
+    ratio, slope = {}, {}
+    for sp, d in ind.items():
+        m = np.array([np.mean(v, axis=0) for v in d.values()])
+        ratio[sp] = float(m[:, 2].mean())
+        slope[sp] = float(np.polyfit(m[:, 0], m[:, 1], 1)[0]) if len(np.unique(m[:, 0])) >= 2 else ratio[sp]
+    return ratio, slope
+
+
 TMAX = anage_tmax()
-RECORDS = [(name, SPECIES[name][0], TMAX[name]) for name in SPECIES]
+LIFE80 = {r['Species']: float(r['Lifespan_80_yr']) for r in read(os.path.join(HERE, 'Table_6_lifespan80.csv'))}
+RATIO, SLOPE = rates()
+NAMES = sorted(ANAGE_NAME, key=TMAX.get)
 
 
-def fit(rows):
-    lt = np.log10([r[2] for r in rows])
-    lr = np.log10([r[1] for r in rows])
-    res = stats.linregress(lt, lr)
-    return res.slope, res.rvalue ** 2
+def fit(rate, life, names=NAMES):
+    return stats.linregress(np.log10([life[s] for s in names]), np.log10([rate[s] for s in names]))
 
 
-def show(tag, rows):
-    phi, r2 = fit(rows)
-    print(f"  {tag:34s} n={len(rows):>3}  phi={phi:+.4f}  R^2={r2:.4f}")
-    return phi, r2
+def bootstrap(rate, life, n=10000):
+    x, y = np.log10([life[s] for s in NAMES]), np.log10([rate[s] for s in NAMES])
+    b = []
+    for _ in range(n):
+        i = RNG.integers(0, len(x), len(x))
+        if len(set(x[i])) >= 3:
+            b.append(np.polyfit(x[i], y[i], 1)[0])
+    return np.percentile(b, [2.5, 97.5])
 
 
-print("=" * 76)
-print("0. THE ESTIMATE OVER ALL 15 SPECIES (T_max from AnAge)")
-print("=" * 76)
-for name, rate, tm in RECORDS:
-    print(f"  {name:26s} rate={rate:8.2f}  T_max={tm:6.1f}")
-phi15, r215 = show("all 15 species", RECORDS)
+def show(tag, rate, life, boot=True):
+    f = fit(rate, life)
+    q = stats.t.ppf(0.975, len(NAMES) - 2) * f.stderr
+    p = 2 * stats.t.sf(abs((f.slope + 1) / f.stderr), len(NAMES) - 2)
+    prod = np.array([rate[s] * life[s] for s in NAMES])
+    line = (f"  {tag:46s} phi={f.slope:+.3f} +- {f.stderr:.3f}  R^2={f.rvalue**2:.3f}  "
+            f"t 95% [{f.slope - q:+.3f}; {f.slope + q:+.3f}]  p(phi=-1)={p:.3f}")
+    if boot:
+        lo, hi = bootstrap(rate, life)
+        line += f"  bootstrap 95% [{lo:+.3f}; {hi:+.3f}]"
+    print(line + f"  product: CV {prod.std() / prod.mean() * 100:.0f}%, range {prod.max() / prod.min():.1f}x")
+    return f.slope
 
-print()
-print("=" * 76)
-print("1. LEAVE-ONE-OUT (n=15)")
-print("=" * 76)
-print(f"  {'excluded':26s} {'phi':>9} {'R^2':>8} {'d(phi)':>9}")
-print("  " + "-" * 56)
-loo = []
-for i, r in enumerate(RECORDS):
-    sub = RECORDS[:i] + RECORDS[i + 1:]
-    p, q = fit(sub)
-    loo.append(p)
-    print(f"  {r[0]:26s} {p:+9.4f} {q:8.4f} {p - phi15:+9.4f}")
-loo = np.array(loo)
-print(f"\n  range [{loo.min():+.4f}; {loo.max():+.4f}], sd={loo.std():.4f}")
-worst = RECORDS[int(np.argmax(np.abs(loo - phi15)))][0]
-print(f"  most influential species: {worst}")
 
-print()
-print("=" * 76)
-print("2. BOOTSTRAP (10 000 resamples with replacement)")
-print("=" * 76)
-b = []
-for _ in range(10000):
-    idx = RNG.integers(0, len(RECORDS), len(RECORDS))
-    sub = [RECORDS[i] for i in idx]
-    if len({r[2] for r in sub}) < 3:
-        continue
-    b.append(fit(sub)[0])
-b = np.array(b)
-lo, hi = np.percentile(b, [2.5, 97.5])
-print(f"  phi={phi15:+.4f}  95% CI [{lo:+.4f}; {hi:+.4f}]"
-      f"   contains -1: {'yes' if lo <= -1 <= hi else 'NO'}")
+def head(text):
+    print()
+    print("=" * 76)
+    print(text)
+    print("=" * 76)
 
-print()
-print("=" * 76)
-print("3. SENSITIVITY TO THE CAT'S T_max")
-print("=" * 76)
-for tm in (30.0, 19.0, 17.0):
-    rows = [(n, rt, tm if n == 'Cat' else t) for n, rt, t in RECORDS]
-    show(f"T_max(Cat) = {tm:4.1f}, all 15", rows)
+
+head("0. THE ESTIMATE OVER ALL 15 SPECIES")
+print(f"  {'species':24s} {'burden/age':>10s} {'slope':>8s} {'T_max':>7s} {'80%':>6s}")
+for s in NAMES:
+    print(f"  {s:24s} {RATIO[s]:10.1f} {SLOPE[s]:8.1f} {TMAX[s]:7.1f} {LIFE80[s]:6.1f}")
+phi15 = show("burden/age, T_max (AnAge)", RATIO, TMAX)
+
+head("1. LEAVE-ONE-OUT (burden/age, T_max)")
+loo = {s: fit(RATIO, TMAX, [x for x in NAMES if x != s]).slope for s in NAMES}
+for s in NAMES:
+    print(f"  without {s:24s} phi={loo[s]:+.3f}  ({loo[s] - phi15:+.3f})")
+v = np.array(list(loo.values()))
+worst = max(loo, key=lambda s: abs(loo[s] - phi15))
+print(f"\n  range [{v.min():+.3f}; {v.max():+.3f}], sd={v.std():.3f}; most influential species: {worst}")
+
+head("2-3. MEASURE OF LIFESPAN")
+show("burden/age, 80% lifespan (Cagan et al.)", RATIO, LIFE80)
+for tm in (19.0, 17.0):
+    show(f"burden/age, T_max, cat at {tm:.0f} yr", RATIO, dict(TMAX, Cat=tm))
+
+head("4. ESTIMATOR OF THE RATE")
+show("slope with a free intercept, T_max", SLOPE, TMAX)
+show("slope with a free intercept, 80% lifespan", SLOPE, LIFE80)

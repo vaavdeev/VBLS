@@ -8,7 +8,7 @@ VBLS — E-channel longevity ceiling: figure.
 Panel A: t_B vs R-suppression factor f (scaling nu_0, nu) — shows the
          R->E channel switch and the ceiling, for human and plateau fluxes.
 Panel B: E-channel ceiling t_B^E vs damage-production rate sigma_0
-         (full R suppression, bounded inflow) — lower sigma_0 -> higher ceiling.
+         (full R suppression, inflow without age-related decline) — lower sigma_0 -> higher ceiling.
          Reference lines: real R-escaped organisms (Greenland shark, ocean quahog).
 
 Parameters: §17.1 human calibration.  Model identical to human_lifespan.py.
@@ -95,9 +95,9 @@ fig.suptitle("VBLS — E-channel longevity ceiling under R-channel suppression "
 
 # Panel A
 def colmark(ch): return ['#27ae60' if c=='R' else '#c0392b' for c in ch]
-axA.plot(fs, tA_p, '-', color='#34495e', lw=1.5, zorder=1, label='bounded inflow (clean E-channel)')
+axA.plot(fs, tA_p, '-', color='#34495e', lw=1.5, zorder=1, label='inflow without age-related decline')
 axA.scatter(fs, tA_p, c=colmark(chA_p), s=70, zorder=3, edgecolor='k', linewidth=0.4)
-axA.plot(fs, tA_h, '--', color='#7f8c8d', lw=1.3, zorder=1, label='human fluxes (Φ_in declines)')
+axA.plot(fs, tA_h, '--', color='#7f8c8d', lw=1.3, zorder=1, label='human inflow (declines after age 60)')
 axA.scatter(fs, tA_h, c=colmark(chA_h), s=40, zorder=3, marker='s', edgecolor='k', linewidth=0.3)
 axA.set_xlabel("R-suppression factor  f   (ν₀,ν → f·ν₀, f·ν)   [1 = normal, 0 = R fully suppressed]")
 axA.set_ylabel("lifespan  t_B  (yr)")
@@ -112,8 +112,8 @@ axA.annotate(f"ceiling\n{tA_p[-1]:.0f} yr (E)", xy=(0.0, tA_p[-1]), xytext=(0.13
 from matplotlib.lines import Line2D
 leg = [Line2D([],[],marker='o',color='w',markerfacecolor='#27ae60',markersize=9,label='R-channel'),
        Line2D([],[],marker='o',color='w',markerfacecolor='#c0392b',markersize=9,label='E-channel'),
-       Line2D([],[],ls='-',color='#34495e',label='bounded inflow'),
-       Line2D([],[],ls='--',color='#7f8c8d',label='human fluxes')]
+       Line2D([],[],ls='-',color='#34495e',label='inflow without age-related decline'),
+       Line2D([],[],ls='--',color='#7f8c8d',label='human inflow (declines after age 60)')]
 axA.legend(handles=leg, fontsize=8, loc='center left')
 axA.set_facecolor('#f7f9fc')
 
@@ -125,7 +125,7 @@ axB.set_ylabel("E-channel ceiling  t_B^E  (yr, full R suppression)")
 axB.set_title("B. Ceiling vs damage rate  (lower σ₀ → longer ceiling)", fontsize=11)
 axB.axvline(sigma0_h, color='#2980b9', ls=':', lw=1.4)
 axB.annotate("human σ₀=0.0162\n(ceiling ≈246 yr)", xy=(sigma0_h, np.nanmin(tB_sig)),
-             xytext=(sigma0_h*0.9, np.nanmin(tB_sig)*1.4),
+             xytext=(sigma0_h*0.93, 3000),
              fontsize=8, color='#2980b9', ha='right')
 for yr, name, col in [(392,'Greenland shark ≈390 yr','#16a085'),
                       (507,'ocean quahog ≈500 yr','#8e44ad')]:

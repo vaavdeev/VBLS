@@ -19,15 +19,15 @@ Method:
           so death can only occur via E -> E*  (pure E-channel).
 
 Two external-flux regimes:
-  (A) "human"   : Phi_in declines after 60 yr, Phi_cap declines after 40 yr
-                  (organism-aging clearance) — as in human_lifespan.py.
-  (B) "plateau" : Phi_in held at plateau (no senescent decline), Phi_cap const.
-                  This isolates the THEORETICAL E-channel (Lemma A.2/A.3):
-                  death from memory decay of eta_abs at BOUNDED inflow,
-                  not from an externally imposed decline of Phi_in.
+  (A) "human"   : Phi_in declines after 60 yr, Phi_cap constant — as in human_lifespan.py.
+  (B) "plateau" : Phi_in held at plateau (no age-related decline), Phi_cap constant.
+                  This isolates the THEORETICAL E-channel (Lemma A.2/A.3): death from the
+                  decline of eta_abs, not from an externally imposed decline of Phi_in.
+                  The inflow is bounded in both regimes.
 
 Reported per run: t_B, death channel, and state at death.
-Analytical reference: t ~ 1/(alpha*Sigma) e-folding of eta_abs (Lemma A.2).
+Analytical reference: when export covers production throughout life, Sigma stays at Sigma_0 and the
+bound saturates at ln(eta_0 Phi_in / F_diss(E*)) / (alpha Sigma_0), about 14 000 yr (§17.1.1, item 5).
 """
 
 import numpy as np
@@ -126,8 +126,8 @@ for f in [1.0, 0.5, 0.25, 0.1, 0.05, 0.01, 0.0]:
     show(f"f={f:<4}  (nu0={f*nu_0_base:.4f}, nu={f*nu_base:.4f})",
          run(f*nu_0_base, f*nu_base, Phi_in_human, Phi_cap_human, 5000))
 
-print("\n[B] R-suppression sweep — PLATEAU fluxes (bounded Phi_in, const Phi_cap):")
-print("    (this isolates the theoretical E-channel: memory decay at bounded inflow)")
+print("\n[B] R-suppression sweep — PLATEAU fluxes (Phi_in without age-related decline, const Phi_cap):")
+print("    (this isolates the theoretical E-channel: decline of eta_abs without a decline of the inflow)")
 for f in [1.0, 0.5, 0.25, 0.1, 0.05, 0.01, 0.0]:
     show(f"f={f:<4}  (nu0={f*nu_0_base:.4f}, nu={f*nu_base:.4f})",
          run(f*nu_0_base, f*nu_base, Phi_in_plateau, Phi_cap_const, 100000))
@@ -136,7 +136,7 @@ print("\n[C] Pure E-channel ceiling (f=0, R fully suppressed):")
 rH = run(0.0, 0.0, Phi_in_human,   Phi_cap_human, 5000)
 rP = run(0.0, 0.0, Phi_in_plateau, Phi_cap_const, 200000)
 show("human fluxes (Phi_in decays)", rH)
-show("plateau fluxes (bounded inflow)", rP)
+show("plateau fluxes (no decline)", rP)
 
 print("\n[D] Analytical references (Lemma A.2, eta_abs e-folding ~ 1/(alpha*Sigma)):")
 print(f"    1/(alpha*Sigma0={Sigma0})                = {1/(alpha*Sigma0):>10.0f} yr   (e-fold at start)")

@@ -1,7 +1,7 @@
 # AnAge — Cross-species allometry on Mammalia
 
 **Monograph section:** §17.4 (summary), Appendix D.5 (§D.5.1–D.5.9)
-**VBLS predictions tested:** four scaling laws on 318 species (base sample) and 111 species (quality-filtered sample) from AnAge Build 14, with the exponents fixed before the comparison (the Rubner constant is one fitted parameter) — T_max ~ M^0.25 (observed 0.218), Kleiber's law (an input assumption), T_max ~ (P/M)^(−1.0), Rubner invariant; allometric anomalies — departures from the empirical fit, checked for non-contradiction with system (S) (§D.5.6); Monte Carlo test of attenuation bias in the P/M measurement (§D.5.4, reviewer point).
+**VBLS predictions tested:** four scaling laws on 318 species (base sample) and 111 species (quality-filtered sample) from AnAge Build 14, with exponents that were not fitted to these data (the Rubner constant is one fitted parameter) — T_max ~ M^0.25 (observed 0.218), Kleiber's law (an input assumption), T_max ~ (P/M)^(−1.0), Rubner invariant; allometric anomalies — departures from the empirical fit, checked for non-contradiction with system (S) (§D.5.6); Monte Carlo test of attenuation bias in the P/M measurement (§D.5.4, reviewer point).
 
 **Data source:** Tacutu et al. (2018) AnAge Build 14, Nucleic Acids Research 46:D1083–D1090.
 
@@ -11,7 +11,7 @@
 
 | File | What it does |
 |---|---|
-| `anage.py` | Main verification. Four scaling tests on two samples (base N=318 and quality-filtered N=111): T_max ~ M^a, P/M ~ M^β, T_max ~ (P/M)^p_scale, Rubner invariant. Computes the empirical exponents and compares them with the VBLS exponents, fixed before the comparison. |
+| `anage.py` | Main verification. Four scaling tests on two samples (base N=318 and quality-filtered N=111): T_max ~ M^a, P/M ~ M^β, T_max ~ (P/M)^p_scale, Rubner invariant. Computes the empirical exponents and compares them with the VBLS exponents, which were not fitted to these data. |
 | `anomalies.py` | Allometric anomalies (§D.5.6): for each species, the deviation of observed T_max from the empirical allometric fit; for the ten species examined, the parameter of (S) assigned to the deviation — an interpretation, checked only for compatibility with known features of the species. |
 | `attenuation_bias.py` | Monte Carlo simulation (N=2000) addressing the reviewer concern that the observed p_scale = −0.656 vs. predicted −1.000 could be regression dilution from ~40% measurement noise in P/M (§D.5.4). |
 

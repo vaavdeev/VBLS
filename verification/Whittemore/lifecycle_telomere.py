@@ -19,7 +19,7 @@ Left axis (normalized values 0..1):
   T(t)   telomere reserve (Whittemore)  — green, dashed
   R*     VBLS critical threshold of R   — red, dotted
   E*     viability threshold (norm.)    — blue, dotted
-  R*univ universal telomere threshold   — green, dotted
+  R*MA   telomere threshold, the mean over cluster 1 (variant B, Section 17.2.4) — green, dotted
   ●/◆    threshold crossing moment; ◆ = first (= death)
 
 Right axis:
@@ -172,7 +172,8 @@ for idx, (name, L0, rate, T_max, res_pct, cluster) in enumerate(SPECIES):
     sol   = run_vbls(T_max)
     t     = sol.t
     E, Sigma, eta, R = sol.y[0], sol.y[1], sol.y[2], sol.y[3]
-    tB    = float(t[-1])
+    # the moment of the event, not the last point of the output grid before it
+    tB    = float(sol.t_events[0][0]) if len(sol.t_events[0]) else float(t[-1])
 
     E_max  = max(E.max(), 1e-9)
     E_norm = E / E_max
@@ -249,7 +250,7 @@ for idx, (name, L0, rate, T_max, res_pct, cluster) in enumerate(SPECIES):
             color=COL_E, fontsize=6.8, va='bottom')
 
     ax.axhline(R_UNIV, color=COL_TEL, lw=0.9, ls=':', alpha=0.55, zorder=3)
-    ax.text(tB*0.55, R_UNIV+0.022, f"$R^*_{{univ}}$={R_UNIV:.2f}",
+    ax.text(tB*0.20, R_UNIV+0.022, f"$R^*_{{MA}}$={R_UNIV:.3f}",
             color=COL_TEL, fontsize=6.8, va='bottom')
 
     # ── Crossing markers ──────────────────────────────────────────────────
@@ -284,7 +285,7 @@ for idx, (name, L0, rate, T_max, res_pct, cluster) in enumerate(SPECIES):
     for xc, lbl, fc in [(t_peak/2,'I','#2980b9'),
                          ((t_peak+t_col)/2,'II','#b7950b'),
                          ((t_col+tB)/2,'III','#c0392b')]:
-        ax.text(xc, 1.04, lbl, ha='center', va='bottom', fontsize=8,
+        ax.text(xc, 1.015, lbl, ha='center', va='bottom', fontsize=8,
                 color=fc, fontweight='bold',
                 transform=ax.get_xaxis_transform())
 
@@ -297,8 +298,8 @@ for idx, (name, L0, rate, T_max, res_pct, cluster) in enumerate(SPECIES):
             bbox=dict(boxstyle='round,pad=0.25', fc=bc, ec='none', alpha=0.88))
     # Note when ODE result differs from expected channel (telomere analysis)
     if first_ch != cluster:
-        ax.text(0.98, 0.15, f'telomere cluster: {cluster}-channel', transform=ax.transAxes,
-                ha='right', va='bottom', fontsize=6.5, color='#c0392b',
+        ax.text(0.12, 0.015, f'telomere cluster: {cluster}-channel', transform=ax.transAxes,
+                ha='left', va='bottom', fontsize=6.5, color='#c0392b',
                 style='italic')
 
     # ── Axis limits & labels ──────────────────────────────────────────────
@@ -310,7 +311,7 @@ for idx, (name, L0, rate, T_max, res_pct, cluster) in enumerate(SPECIES):
 
     tc = '#1a6faf' if cluster=='R' else '#c0392b'
     ax.set_title(f'{name}   ($T_{{max}}={T_max}$ yr)',
-                 fontsize=9.5, fontweight='bold', color=tc, pad=5)
+                 fontsize=9.5, fontweight='bold', color=tc, pad=17)
 
 # ── Shared legend ─────────────────────────────────────────────────────────────
 leg = [
@@ -323,7 +324,7 @@ leg = [
     plt.Line2D([0],[0], color=COL_DSIG, lw=1.4, alpha=0.7, label='$d\\Sigma/dt$ — damage accumulation rate (right axis)'),
     plt.Line2D([0],[0], color=COL_RSTAR, lw=1.1, ls=':',  label=f'$R^*={BASE_ABS["R_star"]}$ — VBLS threshold'),
     plt.Line2D([0],[0], color=COL_E,    lw=0.9, ls=':',   label='$E^*$ — viability threshold (norm.)'),
-    plt.Line2D([0],[0], color=COL_TEL,  lw=0.9, ls=':',   label=f'$R^*_{{univ}}={R_UNIV:.2f}$ — telomere threshold'),
+    plt.Line2D([0],[0], color=COL_TEL,  lw=0.9, ls=':',   label=f'$R^*_{{MA}}={R_UNIV:.3f}$ — telomere threshold (mean of cluster 1)'),
     plt.Line2D([0],[0], color='#555', marker='D', ms=6, ls='', label='[1] first channel = death event $t_B$'),
     plt.Line2D([0],[0], color='#555', marker='o', ms=5, ls='', label='second channel (non-limiting)'),
 ]

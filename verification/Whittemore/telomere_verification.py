@@ -19,7 +19,7 @@ SUPPLEMENTARY (Variant B): two-channel separation (n=7 R-channel + n=2 E-channel
 R²_log = 0.976 for cluster 1 — shows structural refinement, not primary claim.
 
 4 Figures:
-  Fig. 1 — Universal R*: residual telomere fraction at death (bar chart)
+  Fig. 1 — Computed residual telomere fraction at T_max, 1 - nu* T_max (bar chart)
   Fig. 2 — Predicted vs Observed T_max: Variant A primary (all 9), channel labels
   Fig. 3 — Power law: T_max ~ ν*^(-1) from VBLS vs Whittemore regression
   Fig. 4 — Sensitivity analysis: MAPE vs R*_univ perturbation (all 9 species)
@@ -79,7 +79,7 @@ T_avg    = np.array([d[4] for d in raw])
 res_pct  = np.array([d[5] for d in raw])
 
 nu_star  = rate / (L0 * 1000)        # fractional loss rate per year [1/yr]
-R_star   = res_pct / 100.0           # observed residual fraction at death
+R_star   = res_pct / 100.0           # computed residual fraction at T_max, 1 - nu* T_max
 
 # ── Cluster split at R*_obs = 0.60 (used only for Variant B / structural analysis)
 THRESHOLD  = 0.60
@@ -112,7 +112,7 @@ r_B, _      = pearsonr(np.log(t_pred_B_c1), np.log(T_obs_c1))
 R2_B        = r_B**2
 
 print(f"\n=== VARIANT B (supplementary, cluster 1 n=7) ===")
-print(f"R*_univ = {R_univ_B:.3f} ± {R_univ_B_std:.3f}")
+print(f"R*_MA = {R_univ_B:.3f} ± {R_univ_B_std:.3f}")
 print(f"MAPE = {MAPE_B:.1f}%,  R²_log = {R2_B:.3f}")
 
 # Per-species predictions (tables of Section 17.2.5)
@@ -160,11 +160,11 @@ mape_grid = np.array(mape_grid)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# FIGURE 1 — Universal R*: residual telomere fraction at death
+# FIGURE 1 — Computed residual telomere fraction at T_max
 # ══════════════════════════════════════════════════════════════════════════════
 print("\nBuilding Figure 1...")
-fig, ax = plt.subplots(figsize=(10, 5.5))
-fig.subplots_adjust(left=0.12, right=0.96, top=0.87, bottom=0.20)
+fig, ax = plt.subplots(figsize=(11, 5.5))
+fig.subplots_adjust(left=0.10, right=0.97, top=0.87, bottom=0.20)
 
 x_pos = np.arange(len(species))
 colours = [COL_R if not mask_E[i] else COL_E for i in range(len(species))]
@@ -172,45 +172,47 @@ colours = [COL_R if not mask_E[i] else COL_E for i in range(len(species))]
 bars = ax.bar(x_pos, res_pct, color=colours, alpha=0.82, edgecolor='white',
               linewidth=0.8, zorder=3, width=0.65)
 
-# R* zone — cluster 1
+# The two mean residuals of Section 17.2.5, named as in the text
+x_lab = len(species) - 0.35
 ax.axhspan(0, THRESHOLD * 100, alpha=0.07, color=COL_R, zorder=0)
+ax.axhline(R_univ_A * 100, color='#444', lw=1.6, ls='-.', alpha=0.80, zorder=4)
+ax.text(x_lab, R_univ_A * 100, f'$R^*_{{univ}}$ = {R_univ_A:.3f}\n(all 9, variant A)',
+        color='#444', fontsize=9, ha='left', va='bottom')
 ax.axhline(R_univ_B * 100, color=COL_R, lw=1.8, ls='--', alpha=0.80, zorder=4)
-ax.text(len(species) - 0.4, R_univ_B * 100 + 1.5,
-        f'$R^*_{{univ}}$ = {R_univ_B*100:.0f}%  (Cluster 1)',
-        color=COL_R, fontsize=9.5, ha='right', fontweight='bold')
+ax.text(x_lab, R_univ_B * 100, f'$R^*_{{MA}}$ = {R_univ_B:.3f}\n(cluster 1, variant B)',
+        color=COL_R, fontsize=9, ha='left', va='top')
 
 # E(t) channel zone
 ax.axhspan(THRESHOLD * 100, 105, alpha=0.07, color=COL_E, zorder=0)
 ax.axhline(THRESHOLD * 100, color=COL_E, lw=1.4, ls=':', alpha=0.65, zorder=4)
-ax.text(0.01, THRESHOLD * 100 + 1.5,
-        'Cluster split threshold = 60%',
+ax.text(-0.45, THRESHOLD * 100 + 1.5,
+        'Cluster split at 60%',
         color=COL_E, fontsize=8.5, style='italic')
 
 # Value labels on bars
 for i, (bar, val) in enumerate(zip(bars, res_pct)):
-    ax.text(bar.get_x() + bar.get_width() / 2, val + 1.0,
-            f'{val:.0f}%', ha='center', va='bottom', fontsize=8.5,
-            color='#333', fontweight='bold')
+    ax.text(bar.get_x() + bar.get_width() / 2, val - 1.0,
+            f'{val:.0f}%', ha='center', va='top', fontsize=8.5,
+            color='white', fontweight='bold', zorder=6)
 
 # Legend patches
 import matplotlib.patches as mpatches
-p1 = mpatches.Patch(color=COL_R, alpha=0.82, label='Cluster 1 — death by R(t) channel')
-p2 = mpatches.Patch(color=COL_E, alpha=0.82, label='Cluster 2 — death by E(t) channel (telomere not limiting)')
+p1 = mpatches.Patch(color=COL_R, alpha=0.82, label='Cluster 1 (residual below 60%), read as the R-channel')
+p2 = mpatches.Patch(color=COL_E, alpha=0.82, label='Cluster 2 (residual above 60%), read as the E-channel')
 ax.legend(handles=[p1, p2], fontsize=9, loc='upper left', framealpha=0.92)
 
 ax.set_xticks(x_pos)
 ax.set_xticklabels(species, rotation=30, ha='right', fontsize=9.5)
-ax.set_ylabel('Residual telomere fraction at death (%)', fontsize=10.5)
+ax.set_ylabel('Computed residual telomere fraction at $T_{max}$ (%)', fontsize=10.5)
 ax.set_ylim(0, 100)
-ax.set_xlim(-0.55, len(species) - 0.45)
+ax.set_xlim(-0.55, len(species) + 1.35)
 
 ax.set_title(
-    'Universal Threshold $R^*$: Residual Telomere Fraction at Death (9 Species)\n'
-    'Species die not at zero telomeres, but at a conserved non-zero threshold  '
-    '— the R-channel death threshold $R(t) = R^*$',
+    'Computed Residual Telomere Fraction at $T_{max}$ (9 Species)\n'
+    r'$1 - \nu^* T_{max}$ at a constant shortening rate; in no species is the reserve exhausted',
     fontsize=11, fontweight='bold'
 )
-ax.text(0.99, -0.22,
+ax.text(0.99, -0.30,
         'Data: Whittemore et al. (2019) PNAS, Table S2',
         transform=ax.transAxes, ha='right', fontsize=8, color='#666', style='italic')
 
@@ -233,15 +235,15 @@ ax.fill_between([0, 140], [0, 112], [0, 168], alpha=0.07, color='#888', zorder=0
 
 # All 9 — Variant A primary result
 offsets_all = {
-    'Mouse':              ( 2, -9),
-    'Goat':               ( 2,  2),
-    "Audouin's gull":     ( 2,  2),
-    'Reindeer':           ( 2, -9),
-    'Griffon vulture':    ( 2,  3),
-    'Bottlenose dolphin': (-52, 3),
-    'American flamingo':  ( 2,  3),
-    'Sumatran elephant':  ( 2,  3),
-    'Human':              (-48, 3),
+    'Mouse':              ( 4,  -2),
+    'Goat':               ( 4,  -6),
+    "Audouin's gull":     ( 4,  -2),
+    'Reindeer':           (-17,  3),
+    'Griffon vulture':    ( 4,  -4),
+    'Bottlenose dolphin': ( 4,  -4),
+    'American flamingo':  ( 4,  -2),
+    'Sumatran elephant':  ( 4,  -2),
+    'Human':              (-6,   6),
 }
 for i, name in enumerate(species):
     col   = COL_E if mask_E[i] else COL_R
@@ -254,8 +256,8 @@ for i, name in enumerate(species):
 
 # Legend entries
 import matplotlib.patches as mpatches
-p_r = mpatches.Patch(color=COL_R, label=f'R(t)-channel species  (n=7)')
-p_e = mpatches.Patch(color=COL_E, label=f'E(t)-channel species  (n=2, telomere not limiting)')
+p_r = mpatches.Patch(color=COL_R, label=f'Cluster 1 (n=7), read as the R-channel')
+p_e = mpatches.Patch(color=COL_E, label=f'Cluster 2 (n=2), read as the E-channel')
 p_all = mpatches.Patch(color='none', label=f'All 9: MAPE={MAPE_A:.1f}%,  R²_log={R2_A:.3f}')
 ax.legend(handles=[p_r, p_e, p_all], fontsize=9, loc='upper left', framealpha=0.93)
 
@@ -270,7 +272,7 @@ ax.set_title(
     f'{R_univ_A:.3f}  (mean of all 9)',
     fontsize=10.5, fontweight='bold'
 )
-ax.text(0.99, -0.09,
+ax.text(0.99, -0.12,
         'Data: Whittemore et al. (2019) PNAS',
         transform=ax.transAxes, ha='right', fontsize=8, color='#666', style='italic')
 
@@ -293,7 +295,7 @@ nu_range = np.logspace(np.log10(nu_star.min() * 0.5),
 # VBLS Variant A analytical line (all 9)
 t_vbls_line = (1.0 - R_univ_A) / nu_range
 ax.plot(nu_range, t_vbls_line, color=COL_MDE, lw=2.4, zorder=3,
-        label=r'VBLS (derived): $\psi=1$')
+        label=r'VBLS, common threshold: $\psi=1$')
 
 # Power-law regression — all 9 species (biased by the 2 E-channel outliers)
 t_wh_line = A_w * nu_range**psi_w
@@ -303,22 +305,25 @@ ax.plot(nu_range, t_wh_line, color=COL_REF, lw=2.0, ls='--', zorder=3,
 # Power-law regression — cluster 1 only (R-channel, n=7); slope cited as ψ_emp
 t_wh7_line = A_w7 * nu_range**psi_w7
 ax.plot(nu_range, t_wh7_line, color='#e67e22', lw=2.0, ls='-.', zorder=4,
-        label=f'Regression, R-channel (n=7): $\\psi={-psi_w7:.3f}$')
+        label=f'Regression, cluster 1 (n=7): $\\psi={-psi_w7:.3f}$')
 
 # All 9 scatter
+label_at = {'Mouse': (0.62, 0.78), 'Goat': (1.12, 1.08), "Audouin's gull": (1.10, 1.14), 'Reindeer': (0.60, 0.72),
+            'Griffon vulture': (1.25, 1.18), 'Bottlenose dolphin': (1.18, 1.22), 'American flamingo': (0.80, 0.55),
+            'Sumatran elephant': (0.55, 0.62), 'Human': (1.12, 1.10)}
 for i, name in enumerate(species):
     col  = COL_E if mask_E[i] else COL_R
     mark = 's' if mask_E[i] else 'o'
     ax.scatter(nu_star[i], T_max[i], color=col, s=80, zorder=6,
                edgecolors='white', linewidths=0.8, marker=mark)
     ax.annotate(name, xy=(nu_star[i], T_max[i]),
-                xytext=(nu_star[i] * 1.15, T_max[i] * 1.12),
+                xytext=(nu_star[i] * label_at[name][0], T_max[i] * label_at[name][1]),
                 fontsize=7.5, color=col,
                 arrowprops=dict(arrowstyle='-', color='#aaa', lw=0.6))
 
 import matplotlib.patches as mpatches
-p_r  = mpatches.Patch(color=COL_R, label='R(t)-channel species (n=7)')
-p_e  = mpatches.Patch(color=COL_E, label='E(t)-channel species (n=2)')
+p_r  = mpatches.Patch(color=COL_R, label='Cluster 1 (n=7), read as the R-channel')
+p_e  = mpatches.Patch(color=COL_E, label='Cluster 2 (n=2), read as the E-channel')
 line_handles, _ = ax.get_legend_handles_labels()
 ax.legend(handles=line_handles + [p_r, p_e],
           fontsize=7.5, loc='upper right', framealpha=0.93)
@@ -335,11 +340,11 @@ ax.set_yscale('log')
 ax.set_xlabel(r'Telomere shortening rate  $\nu^*$ (fractional/year)', fontsize=11)
 ax.set_ylabel('Maximum lifespan  $T_{max}$ (years)', fontsize=11)
 ax.set_title(
-    r'Power Law $T_{max} \sim \nu^{*\,-1}$: VBLS Derivation vs Empirical Regression' + '\n'
-    r'VBLS derives $\psi=1$ analytically (Variant A, all 9 species);  regression fits post hoc',
+    r'Power Law $T_{max} \sim \nu^{*\,-\psi}$: VBLS and Empirical Regressions' + '\n'
+    r'VBLS line: equation (4.1), linear decline of the reserve, one threshold for all species',
     fontsize=10.5, fontweight='bold'
 )
-ax.text(0.99, -0.10, 'Data: Whittemore et al. (2019) PNAS',
+ax.text(0.99, -0.15, 'Data: Whittemore et al. (2019) PNAS',
         transform=ax.transAxes, ha='right', fontsize=8, color='#666', style='italic')
 
 plt.savefig('telomere_fig3_powerlaw.pdf', bbox_inches='tight')
@@ -432,7 +437,7 @@ print(f"  R²_log  = {R2_A:.3f}")
 print(f"  Sensitivity ±10% → MAPE range: "
       f"{mape_grid[idx_m10]:.1f}% – {mape_grid[idx_p10]:.1f}%")
 print(f"\nVARIANT B (supplementary, cluster 1 n=7)")
-print(f"  R*_univ = {R_univ_B:.3f} ± {R_univ_B_std:.3f}")
+print(f"  R*_MA   = {R_univ_B:.3f} ± {R_univ_B_std:.3f}")
 print(f"  MAPE    = {MAPE_B:.1f}%")
 print(f"  R²_log  = {R2_B:.3f}")
 print(f"\nLog-log fit on 9 species: R² = {R2_w:.3f} (= VBLS R²_log); "

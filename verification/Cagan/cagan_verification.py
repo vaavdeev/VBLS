@@ -23,14 +23,15 @@ Somatic mutations as one component of the observable index of Sigma(t)
   Fig 4 — Human detail: VBLS Sigma(t) over all 28 crypts
           + life phases + dSigma/dt on right axis
 
-  Note: the rate x T_max power-law is owned exclusively by cagan_rateXtmax.py
-  (15-species slope fit) and is intentionally not reproduced here.
+  Note: the rate x T_max power law of the data is computed only in cagan_rateXtmax.py
+  (15 species, rate = burden/age) and is intentionally not reproduced here.
 
   T_max: maximum longevity from AnAge (../AnAge/anage_data.csv) for all species,
-  without corrections (Section 17.3). The script also prints the model (S) sampled
-  at the individual ages of Table 4: the zero crossings of the per-species
-  regressions and the model exponent phi over the sampled windows
-  (Sections 17.3.5.1, 17.3.5.2).
+  without corrections (Section 17.3). The script also prints, for the ten species with
+  individuals of different ages, the age at which the straight line fitted to the
+  individual means reaches zero load, with its 95% Fieller interval, against the same
+  quantity in the model (S) sampled at the same ages (Section 17.3.5.1), and the model
+  exponent phi with the rate estimated as burden/age, as for the data (Section 17.3.5.2).
 
 Data: Cagan et al. (2022) Nature 604:517-524, Supplementary Table 4
 Input files: Table_4.csv; ../AnAge/anage_data.csv
@@ -39,6 +40,7 @@ Out: cagan_fig1 / fig2 / fig4 .pdf / .png
 """
 
 import csv
+import math
 import os
 
 import numpy as np
@@ -49,6 +51,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from scipy.integrate import solve_ivp
 from scipy.stats import linregress
+from scipy.stats import t as t_dist
 import warnings
 warnings.filterwarnings('ignore')
 
@@ -494,12 +497,35 @@ print("  Saved: cagan_fig4_human")
 # ══════════════════════════════════════════════════════════════════════════════
 # MODEL AT THE SAMPLED AGES (Sections 17.3.5.1, 17.3.5.2)
 # Model burden ~ Sigma(t)/Sigma(t_B) (a common damage level at death, App. D.5.1.5,
-# item 3), taken at the individual ages of Table 4. Species with several ages: OLS
-# over the individuals, as for the data -> zero crossing L0; species with a single
-# age: rate = burden/age. The model exponent phi is the slope of log rate on log T_max.
+# item 3), taken at the individual ages of Table 4.
+#   Zero crossing: straight line over the individual means, data and model alike; the
+#   95% interval of the data is the Fieller interval of the ratio -intercept/slope (it is
+#   unbounded when the slope itself does not differ from zero, and is not defined for
+#   two individuals).
+#   Exponent phi: rate = burden/age, mean over the individuals, as for the data; phi is
+#   the slope of log rate on log T_max over the 15 species.
 # ══════════════════════════════════════════════════════════════════════════════
 print("Model at the sampled ages...")
-model_rate, model_L0, data_L0 = {}, {}, {}
+
+
+def fieller(x, y, level=0.95):
+    # Interval of the age at which the fitted line reaches zero; None if there are two points, inf if unbounded
+    n = len(x)
+    if n < 3:
+        return None
+    f = linregress(x, y)
+    s2 = float(np.sum((y - f.intercept - f.slope * x) ** 2)) / (n - 2)
+    sxx = float(np.sum((x - x.mean()) ** 2))
+    q = t_dist.ppf(0.5 + level / 2, n - 2)
+    g = q * q * s2 / sxx / f.slope ** 2
+    if g >= 1:
+        return (-math.inf, math.inf)
+    d = -y.mean() / f.slope
+    h = abs(q / f.slope) * math.sqrt(s2) * math.sqrt((1 - g) / n + d * d / sxx)
+    return (x.mean() + (d - h) / (1 - g), x.mean() + (d + h) / (1 - g))
+
+
+model_rate, model_L0, data_L0, data_CI, data_p0, n_ind = {}, {}, {}, {}, {}, {}
 for sp in sorted(TMAX, key=TMAX.get):
     g = df[df['Species'] == sp]
     ind = g.groupby(['Individual', 'Age_years'])['Substitution_burden'].mean().reset_index()
@@ -507,14 +533,18 @@ for sp in sorted(TMAX, key=TMAX.get):
     sol = run_vbls(TMAX[sp])
     tB = sol.t_events[0][0] if len(sol.t_events[0]) else sol.t[-1]
     M = sol.sol(ages)[1] / sol.sol(tB)[1]
+    model_rate[sp] = float(np.mean(M / ages))
     if len(np.unique(ages)) >= 2:
+        y = ind['Substitution_burden'].to_numpy()
         fm = linregress(ages, M)
-        fd = linregress(ages, ind['Substitution_burden'])
-        model_rate[sp] = fm.slope
+        fd = linregress(ages, y)
         model_L0[sp] = -fm.intercept / fm.slope
         data_L0[sp] = -fd.intercept / fd.slope
-    else:
-        model_rate[sp] = M[0] / ages[0]
+        data_CI[sp] = fieller(ages, y)
+        n_ind[sp] = len(ages)
+        # p-value of the intercept (a burden different from zero at birth)
+        data_p0[sp] = (2 * t_dist.sf(abs(fd.intercept / fd.intercept_stderr), len(ages) - 2)
+                       if len(ages) > 2 else None)
 sp_m = sorted(model_rate)
 phi_model = linregress(np.log([TMAX[s] for s in sp_m]),
                        np.log([model_rate[s] for s in sp_m])).slope
@@ -529,9 +559,13 @@ print(f"Mean end burden (component of the Sigma index): {sigma_univ:.0f} ± {sig
 print(f"Human regression slope:       {slope_h:.1f} mut/yr  R²={r_h**2:.3f}")
 print(f"Fig 1 VBLS amplitude:         least squares over individual means; relative RMSE "
       f"median {np.median(list(fit_rel_rmse.values())):.2f} ({len(fit_rel_rmse)} species)")
-print(f"Model phi, sampled windows:   {phi_model:+.2f} ({len(sp_m)} species, T_max from AnAge)")
-print("Zero crossing of the regressions, yr (data / model):")
+print(f"Model phi, sampled windows:   {phi_model:+.2f} ({len(sp_m)} species, rate = burden/age, T_max from AnAge)")
+print("Age at which the straight line over the individual means reaches zero load, yr:")
+print(f"  {'species':16s} {'T_max':>6s} {'n':>3s} {'data':>6s} {'95% (Fieller)':>18s} {'p(intercept)':>13s} {'model':>6s}")
 for sp in sorted(model_L0, key=TMAX.get):
-    print(f"  {sp:24s} T_max={TMAX[sp]:6.1f}  data {data_L0[sp]:5.1f}  model {model_L0[sp]:5.1f}")
+    ci = data_CI[sp]
+    txt = 'two individuals' if ci is None else ('unbounded' if math.isinf(ci[0]) else f'[{ci[0]:.1f}; {ci[1]:.1f}]')
+    p0 = '' if data_p0[sp] is None else f'{data_p0[sp]:.2f}'
+    print(f"  {sp:16s} {TMAX[sp]:6.1f} {n_ind[sp]:3d} {data_L0[sp]:6.2f} {txt:>18s} {p0:>13s} {model_L0[sp]:6.2f}")
 print("="*60)
 print("\nAll figures saved.")

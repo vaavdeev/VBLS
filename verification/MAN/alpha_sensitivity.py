@@ -12,7 +12,7 @@
 VBLS — Alpha sensitivity: non-monotonic dependence of t_B on α with an interior optimum α*.
 
 α* is located from ALPHA_SCAN at runtime and printed below; on the calibrated
-Homo sapiens set it falls at α* ≈ 0.135 yr⁻¹ → t_B ≈ 93.3 yr. Appendix G
+Homo sapiens set it falls at α* ≈ 0.135 yr⁻¹ → t_B ≈ 93.7 yr. Appendix G
 (alpha_crossover.py) shows this optimum IS the R→E death-channel crossover.
 
 NOTE ON A CORRECTED VALUE. Earlier revisions of this script quoted α* ≈ 0.10 yr⁻¹
@@ -23,27 +23,24 @@ curve is actually drawn from. All individual t_B values were and remain correct;
 only the *location of the maximum* was mis-stated. Labels are now computed from
 the data so the annotation cannot drift from the curve again.
 
-Three distinct regimes (Homo sapiens, calibrated parameters):
-  α ≤ 0.020 yr⁻¹  — α-passive regime: memory decay too slow to affect R-channel;
-                     t_B = 73–75 yr, change < 2.1% vs baseline.
-  0.020 < α ≤ α*  — α-active regime: POSITIVE sensitivity (counter-intuitive);
-                     mechanism: α↑ → η_abs↓ → E↓ → F_diss↓ → σ_0·F_diss↓ → Σ slower
-                              → ν·Σ·R weaker → R depletes slower → t_B increases.
-                     Peak at α* ≈ 0.135 yr⁻¹ → t_B ≈ 93.3 yr (maximum).
-  α > α*          — collapse regime: NEGATIVE sensitivity;
-                     η_abs decays so fast that E collapses before R-channel fires;
-                     t_B falls sharply (α=0.18 → 87.1 yr; α=1.9 → 45 yr; α=10000 → 2.3 yr).
+Two branches (Homo sapiens, calibrated parameters, Section 17.1.1, item 4):
+  α < α*  — t_B rises with α almost linearly: 73.0 yr at 0.005, 77.0 at 0.030, 89.1 at 0.100;
+            mechanism: α↑ → η_abs↓ → E↓ → F_diss↓ → σ_0·F_diss↓ → Σ slower
+                     → ν·Σ·R weaker → R declines slower → t_B increases.
+            There is no range in which the influence of α vanishes: as α → 0 the lifespan tends to a
+            finite value and the sensitivity stays positive (Section 8.2.1).
+  α > α*  — t_B falls: η_abs declines so fast that E reaches E* before R reaches R*
+            (α = 0.18 → 87.3 yr; α = 1.9 → 45 yr; α = 10000 → 2.3 yr).
 
-Calibrated baseline: α = 0.030 yr⁻¹ → t_B = 76.9 yr (within WHO 75–83 yr target).
-Theoretical optimum: α* ≈ 0.135 yr⁻¹ → t_B ≈ 93.3 yr (~16 yr above calibrated baseline).
-Biological interpretation: humans operate below α*, consistent with an evolutionary
-trade-off between lifespan maximisation and metabolic intensity for reproduction.
-The trade-off is quantified in reproductive_vitality.py (§19.3.6).
+Calibrated baseline: α = 0.030 yr⁻¹ → t_B = 77.0 yr (WHO life expectancy range 76–85 yr).
+Optimum on this calibration: α* ≈ 0.135 yr⁻¹ → t_B ≈ 93.7 yr, found numerically.
+That humans lie below α* because of an evolutionary trade-off is a hypothesis (Section 19.3.6,
+reproductive_vitality.py), not a result of this scan.
 
 Four panels:
   (A) t_B vs α — non-monotonic curve, optimum marked at the computed α*
   (B) η_abs(t) trajectories for multiple α values
-  (C) Σ(t) trajectories showing slower accumulation at higher α (α-active regime)
+  (C) Σ(t) trajectories showing slower accumulation at higher α
   (D) R(t) trajectories showing slower depletion at higher α (→ later R-channel death)
 
 Output: alpha_sensitivity.png / .pdf
@@ -161,7 +158,7 @@ trajs = {}
 for a in ALPHA_TRAJ:
     tB, sol = run(a)
     trajs[a] = (tB, sol)
-    print(f"  α = {a:.3f}  →  t_B = {tB:.1f} yr")
+    print(f"  α = {a:g}  →  t_B = {tB:.1f} yr")
 
 print(f"\nBaseline α = {BASE['alpha']:.3f}  →  t_B = {trajs[BASE['alpha']][0]:.1f} yr")
 
@@ -180,7 +177,7 @@ fig.suptitle(
     r'Collapse regime ($\alpha > \alpha^*$): $\eta_{abs}$ collapses, $E\to E^*$ early $\Rightarrow$ $t_B\downarrow$',
     fontsize=11, fontweight='bold', y=1.01
 )
-fig.subplots_adjust(hspace=0.42, wspace=0.34, left=0.09, right=0.97,
+fig.subplots_adjust(hspace=0.42, wspace=0.26, left=0.07, right=0.86,
                     top=0.92, bottom=0.09)
 
 ax_a, ax_b = axes[0]
@@ -192,7 +189,7 @@ for ax in axes.flat:
 ax_a.plot(ALPHA_SCAN, t_B_scan, color='#2c3e50', lw=2.0, zorder=4)
 ax_a.axvline(BASE['alpha'], color='#c0392b', lw=1.5, ls='--',
              label=f"Baseline α = {BASE['alpha']:.3f}")
-ax_a.axhspan(75, 83, alpha=0.12, color='#27ae60', label='WHO target 75–83 yr')
+ax_a.axhspan(76, 85, alpha=0.12, color='#27ae60', label='WHO range 76–85 yr')
 
 # Mark trajectory points — ONLY those inside the scan window.
 # ALPHA_TRAJ deliberately runs out to α = 10000 to expose the collapse regime in
@@ -231,13 +228,12 @@ for a, col in zip(ALPHA_TRAJ, TRAJ_COLORS):
     lw = 2.2 if abs(a - BASE['alpha']) < 1e-4 else 1.3
     ls = '-' if abs(a - BASE['alpha']) < 1e-4 else '--'
     ax_b.plot(t_plot, eta_plot, color=col, lw=lw, ls=ls,
-              label=f'α = {a:.3f}  (t_B = {tB:.0f} yr)')
+              label=f'α = {a:g}  (t_B = {tB:.0f} yr)')
 
 ax_b.axvline(BASE['alpha'] * 1000, color='none')   # dummy, keeps legend tidy
 ax_b.set_xlabel('Age (yr)', fontsize=10)
 ax_b.set_ylabel(r'$\eta_{abs}(t)$', fontsize=10)
-ax_b.set_title(r'(B)  $\eta_{abs}(t)$ — faster decay at higher $\alpha$', fontsize=10.5)
-ax_b.legend(fontsize=7.5, loc='lower left', framealpha=0.8)
+ax_b.set_title(r'(B)  $\eta_{abs}(t)$ — faster decline at higher $\alpha$', fontsize=10.5)
 
 # ── Panel C: Σ(t) trajectories ────────────────────────────────────────────────
 for a, col in zip(ALPHA_TRAJ, TRAJ_COLORS):
@@ -247,13 +243,12 @@ for a, col in zip(ALPHA_TRAJ, TRAJ_COLORS):
     lw = 2.2 if abs(a - BASE['alpha']) < 1e-4 else 1.3
     ls = '-' if abs(a - BASE['alpha']) < 1e-4 else '--'
     ax_c.plot(t_plot, sig_plot, color=col, lw=lw, ls=ls,
-              label=f'α = {a:.3f}')
+              label=f'α = {a:g}')
 
 ax_c.set_xlabel('Age (yr)', fontsize=10)
 ax_c.set_ylabel(r'$\Sigma(t)$', fontsize=10)
 ax_c.set_title(r'(C)  $\Sigma(t)$ — slower damage accumulation at higher $\alpha$',
                fontsize=10.5)
-ax_c.legend(fontsize=7.5, loc='upper left', framealpha=0.8)
 ax_c.text(0.98, 0.04,
           r'Higher $\alpha$ $\Rightarrow$ lower $E$ $\Rightarrow$'
           '\n' r'lower $F_{diss}$ $\Rightarrow$ slower $\Sigma\uparrow$',
@@ -269,21 +264,26 @@ for a, col in zip(ALPHA_TRAJ, TRAJ_COLORS):
     lw = 2.2 if abs(a - BASE['alpha']) < 1e-4 else 1.3
     ls = '-' if abs(a - BASE['alpha']) < 1e-4 else '--'
     ax_d.plot(t_plot, R_plot, color=col, lw=lw, ls=ls,
-              label=f'α = {a:.3f}')
+              label=f'α = {a:g}')
 
 ax_d.axhline(BASE['R_star'], color='#c0392b', lw=1.2, ls=':',
              label=f"R* = {BASE['R_star']}")
 ax_d.set_xlabel('Age (yr)', fontsize=10)
 ax_d.set_ylabel(r'$R(t)$', fontsize=10)
-ax_d.set_title(r'(D)  $R(t)$ — slower depletion at higher $\alpha$ (→ later death)',
+ax_d.set_title(r'(D)  $R(t)$ — slower decline at higher $\alpha$',
                fontsize=10.5)
-ax_d.legend(fontsize=7.5, loc='lower left', framealpha=0.8)
-ax_d.text(0.98, 0.30,
-          'Death occurs when R = R*\n'
-          r'Slower $\Sigma$ $\Rightarrow$ R decays more slowly',
-          transform=ax_d.transAxes, ha='right', va='bottom',
+ax_d.legend(handles=[ax_d.lines[-1]], fontsize=8.5, loc='lower left', framealpha=0.8)
+ax_d.text(0.98, 0.97,
+          r'$\alpha < \alpha^*$: life ends at $R = R^*$'
+          '\n'
+          r'$\alpha > \alpha^*$: at $E = E^*$, with $R > R^*$',
+          transform=ax_d.transAxes, ha='right', va='top',
           fontsize=8.0, color='#2c3e50',
           bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#aaa', alpha=0.85))
+
+# one legend for panels B, C and D: the colours are the same, and inside the panels it hid the curves
+fig.legend(*ax_b.get_legend_handles_labels(), loc='center left', bbox_to_anchor=(0.87, 0.5),
+           fontsize=8.5, framealpha=0.9, title='Panels B, C, D')
 
 fig.text(0.99, 0.004,
          'VBLS system (S)  |  σ₀=0.0162, ν₀=0.006, ν=0.060, ρ=0.002  |  '
@@ -310,10 +310,10 @@ for a in ALPHA_TRAJ:
     delta = tB - tB_base
     pct   = delta / tB_base * 100
     marker = ' ← baseline' if abs(a - BASE['alpha']) < 1e-4 else ''
-    print(f"  {a:>8.3f}  {tB:>10.1f}  {delta:>+12.1f}  {pct:>+9.1f}%{marker}")
+    print(f"  {a:>8g}  {tB:>10.1f}  {delta:>+12.1f}  {pct:>+9.1f}%{marker}")
 print(f"{'='*62}")
 print(f"\nConclusion: non-monotonic t_B(α) with optimum α* = {A_STAR:.3f} yr⁻¹ (t_B = {TB_STAR:.1f} yr).")
-print(f"Calibrated α = {BASE['alpha']:.3f} yr⁻¹ lies in the α-active regime, ~{A_STAR/BASE['alpha']:.1f}× below α*.")
-print(f"Biological interpretation: humans trade lifespan maximisation for metabolic")
-print(f"intensity (reproduction, activity), operating below the theoretical optimum.")
-print(f"Qualitatively consistent with caloric restriction / rate-of-living observations.")
+print(f"Calibrated α = {BASE['alpha']:.3f} yr⁻¹ lies on the rising branch, ~{A_STAR/BASE['alpha']:.1f}× below α*.")
+print("An evolutionary reading of the position below the optimum is a hypothesis (Section 19.3.6).")
+print("The resemblance to caloric restriction is qualitative: restriction lowers the inflow,")
+print("it does not raise α (Appendix G, Section G.6).")

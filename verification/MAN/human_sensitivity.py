@@ -43,8 +43,8 @@ BASE = dict(
     lam     = 0.30,    # linear (basal) dissipation
     sigma_0 = 0.0162,   # damage production rate
     alpha   = 0.030,   # eta_abs degradation rate
-    nu_0    = 0.006,   # intrinsic R decay (Hayflick limit)
-    nu      = 0.060,   # damage-accelerated R decay
+    nu_0    = 0.006,   # spontaneous wear of R
+    nu      = 0.060,   # wear of R caused by damage
     rho     = 0.002,   # R restoration rate
     R_star  = 0.15,    # R death threshold
     E_star  = 0.04,    # E death threshold
@@ -71,9 +71,10 @@ def Phi_cap(t):
 # 3. SIMULATION KERNEL
 # ============================================================================
 
-def run_sim(params=None, ic=None):
+def run_sim(params=None, ic=None, A_in=1.0, A_cap=1.0):
     """
     Integrate system (S) and return t_B (yr).
+    A_in, A_cap are factors on the amplitudes of the two external functions (not entries of theta).
     Returns T_MAX if no death event is triggered within T_MAX.
     """
     p = {**BASE,  **(params or {})}
@@ -89,8 +90,8 @@ def run_sim(params=None, ic=None):
         R   = np.clip(R,   0.0, 1.0)
         F   = p['mu'] * E**2 + p['lam'] * E
         g_E = max(0.0, min(1.0, (E - p['E_star']) / E_range))
-        dE   = eta * Phi_in(t) - F
-        dSig = max(0.0, p['sigma_0'] * F - R * Phi_cap(t))
+        dE   = eta * A_in * Phi_in(t) - F
+        dSig = max(0.0, p['sigma_0'] * F - R * A_cap * Phi_cap(t))
         deta = -p['alpha'] * Sig * eta
         dR   = (-p['nu_0'] * R - p['nu'] * Sig * R
                 + p['rho'] * g_E * (1.0 - Sig) * (1.0 - R))
@@ -125,8 +126,8 @@ print(f"  Baseline t_B = {T_TARGET:.2f} yr")
 # ============================================================================
 
 PARAM_LABELS = {
-    'nu_0':    r'$\nu_0$ — intrinsic R decay',
-    'nu':      r'$\nu$ — damage-accel. R decay',
+    'nu_0':    r'$\nu_0$ — spontaneous wear of R',
+    'nu':      r'$\nu$ — wear of R by damage',
     'sigma_0': r'$\sigma_0$ — damage production',
     'rho':     r'$\rho$ — R restoration rate',
     'alpha':   r'$\alpha$ — $\eta_{abs}$ degradation',
@@ -160,6 +161,15 @@ pct10 = {p: range10[p] / T_TARGET * 100 for p in sorted_params}
 max_pct = max(pct10.values())
 print(f"\n  Max ±10% sensitivity: {max_pct:.1f}%  "
       f"(parameter: {sorted_params[0]})")
+
+# Amplitudes of the external functions (the two last rows of the summary table, Section 17.1.2)
+amplitudes = {}
+for aname, arg in (('Phi_in', 'A_in'), ('Phi_cap', 'A_cap')):
+    row = {delta: run_sim(**{arg: 1.0 + delta}) for delta in DELTAS}
+    amplitudes[aname] = row
+    pct = abs(row[+0.10] - row[-0.10]) / T_TARGET * 100
+    print(f"  {aname:8s}: t_B in [{min(row.values()):.1f}, {max(row.values()):.1f}] yr  "
+          f"| ±10% range = {pct:.1f}%  (amplitude)")
 
 
 # ============================================================================
@@ -239,7 +249,7 @@ ax_a.axvline(0, color='black', lw=1.3, ls='--')
 ax_a.set_yticks(y_pos)
 ax_a.set_yticklabels([PARAM_LABELS[p] for p in sorted_params], fontsize=8.5)
 ax_a.set_xlabel(r'$\Delta t_B$ from baseline (yr)', fontsize=9)
-ax_a.legend(fontsize=7.5, title='Perturbation', loc='lower right',
+ax_a.legend(fontsize=7.5, title='Perturbation', loc='upper right',
             framealpha=0.7)
 
 # ── Panel B: Sensitivity magnitude ────────────────────────────────────────────
@@ -250,10 +260,10 @@ ax_b.set_title(r'(B) Sensitivity magnitude at $\pm10\%$ perturbation', fontsize=
 bar_colors = ['#c0392b' if pct10[p] > 5 else '#2980b9' for p in sorted_params]
 ax_b.barh(y_pos, [pct10[p] for p in sorted_params],
           color=bar_colors, alpha=0.85, height=0.6)
-ax_b.axvline(5.0, color='#7d3c98', lw=1.6, ls=':', label='5 % line')
+ax_b.axvline(5.0, color='#7d3c98', lw=1.6, ls=':', label='5% line')
 ax_b.set_yticks(y_pos)
 ax_b.set_yticklabels([PARAM_LABELS[p] for p in sorted_params], fontsize=8.5)
-ax_b.set_xlabel(r'$|\Delta t_B| / t_B$  (%)', fontsize=9)
+ax_b.set_xlabel(r'spread of $t_B$ between $-10\%$ and $+10\%$, % of the baseline', fontsize=9)
 ax_b.legend(fontsize=8.5)
 
 for i, p in enumerate(sorted_params):
@@ -343,6 +353,13 @@ for p in sorted_params:
           f"{T_TARGET:>8.1f}  "
           f"{row[+0.10]:>6.1f}  {row[+0.20]:>6.1f}  {row[+0.50]:>6.1f}  "
           f"{pct10[p]:>9.1f}%")
+for aname, row in amplitudes.items():
+    print(f"  {aname + ' ampl.':<12}  "
+          f"{row[-0.50]:>6.1f}  {row[-0.20]:>6.1f}  {row[-0.10]:>6.1f}  "
+          f"{T_TARGET:>8.1f}  "
+          f"{row[+0.10]:>6.1f}  {row[+0.20]:>6.1f}  {row[+0.50]:>6.1f}  "
+          f"{abs(row[+0.10] - row[-0.10]) / T_TARGET * 100:>9.1f}%")
+print("  (±10% sens = the spread of t_B between -10% and +10%; the shift to one side is about half of it)")
 print(f"\n  Max ±10% sensitivity = {max_pct:.1f}%  ({sorted_params[0]})")
 print(f"  Monte Carlo ±20%: {frac_in_target:.0f}% of samples within WHO target [76–85 yr]")
 print(f"{'='*72}")

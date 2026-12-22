@@ -10,7 +10,7 @@
   SPDX-License-Identifier: CC-BY-NC-ND-4.0
 =================================================================
 VBLS — Analysis of the rate x T_max product
-Supplementary section: testing the Cagan hypothesis of a universal constant
+How close rate x lifespan is to a constant across the species of Cagan et al. (2022)
 =================================================================
 
 T_max is the maximum longevity from AnAge (verification/AnAge/anage_data.csv) for
@@ -18,9 +18,12 @@ all 15 species, without corrections (Section 17.3). No species is excluded from
 the regression; the species whose product lies outside the +-50% band around the
 median are marked and discussed in Section 17.3.5.3.
 
-Mutation rate per species (mutations/genome/yr): OLS slope of the individual-mean
-burden on age, Cagan et al. (2022) Supplementary Table 4 (Table_4.csv); the five
-species represented by a single individual keep their externally estimated slopes.
+Mutation rate per species (mutations/genome/yr), estimated as in Cagan et al. (2022):
+burden divided by the age of the individual (column Substitution_rate_per_year of
+Supplementary Table 4, Table_4.csv), mean over the crypts of an individual, then over
+the individuals of the species. The regression is repeated with the lifespan measure of
+the authors, the age by which 80% of the individuals reaching adulthood have died
+(Supplementary Table 6, Table_6_lifespan80.csv).
 
 Out: cagan_fig3_rateXtmax.pdf / .png
 """
@@ -34,6 +37,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy.stats import linregress
+from scipy.stats import t as t_dist
 
 plt.rcParams.update({
     'font.family':       'DejaVu Serif',
@@ -113,19 +117,15 @@ def anage_tmax(path=ANAGE_FILE):
 
 TMAX = anage_tmax()
 
-# Species represented by a single individual: externally estimated slopes (mut./genome/yr)
-SINGLE_AGE_RATE = {
-    'Ferret':                  485.10,
-    'Ring-tailed lemur':       101.96,
-    'Lion':                    160.17,
-    'Black-and-white colobus':  78.97,
-    'Giraffe':                 100.25,
-}
+# Age by which 80% of the individuals reaching adulthood have died (Cagan et al. 2022, Supplementary Table 6)
+with open(os.path.join(HERE, 'Table_6_lifespan80.csv'), encoding='utf-8-sig') as f:
+    LIFE80 = {r[0]: float(r[1]) for r in list(csv.reader(f, delimiter=';'))[1:]}
 
 # ── Data: rate, burden at the end of observation, oldest sampled age ─────────
 df = pd.read_csv(os.path.join(HERE, 'Table_4.csv'), sep=';', na_values=['NA', 'na', ''])
 df['Age_years'] = pd.to_numeric(df['Age_years'], errors='coerce')
 df['Substitution_burden'] = pd.to_numeric(df['Substitution_burden'], errors='coerce')
+df['Substitution_rate_per_year'] = pd.to_numeric(df['Substitution_rate_per_year'], errors='coerce')
 df = df.dropna(subset=['Age_years', 'Substitution_burden'])
 df = df[df['Species'].isin(list(TMAX))]
 
@@ -135,10 +135,8 @@ for sp, g in df.groupby('Species'):
     oldest = ind['Age_years'].max()
     # crypts at the oldest sampled age, as N_mut,end in cagan_verification.py (Section 17.3.6)
     burden_end = g.loc[g['Age_years'] == oldest, 'Substitution_burden'].mean()
-    if ind['Age_years'].nunique() >= 2:
-        rate = linregress(ind['Age_years'], ind['Substitution_burden']).slope
-    else:
-        rate = SINGLE_AGE_RATE[sp]
+    # burden/age, mean over the crypts of an individual, then over the individuals
+    rate = g.groupby('Individual')['Substitution_rate_per_year'].mean().mean()
     records.append((sp, rate, TMAX[sp], rate * TMAX[sp], burden_end, oldest / TMAX[sp] * 100))
 records.sort(key=lambda x: x[2])   # sort by T_max ascending
 
@@ -148,6 +146,7 @@ tmaxs    = np.array([r[2] for r in records])
 prods    = np.array([r[3] for r in records])
 burds    = np.array([r[4] for r in records])
 fracs    = np.array([r[5] for r in records])
+life80   = np.array([LIFE80[s] for s in sp_names])
 
 prod_mean   = prods.mean()
 prod_median = np.median(prods)
@@ -189,10 +188,9 @@ ax1.axhspan(prod_median * 0.5, prod_median * 1.5,
 
 # Annotate the species outside the band (reasons: Section 17.3.5.3)
 annots = {
-    'Horse':  ('Sample 33%\nT_max extrapolated', -0.2, 0.92),
-    'Tiger':  ('Sample 61%\n2 individuals', -0.25, 0.64),
-    'Cat':    ('Sample 32%\nnarrow window', -1.3, 0.80),
-    'Rabbit': ('Sample 39%\nnoisy regression', -0.93, 0.45),
+    'Dog':   ('$T_{max}$ = 27 yr, a record;\n80% die by 15 yr', -1.75, 0.90),
+    'Cat':   ('$T_{max}$ = 30 yr, a record;\n80% die by 19 yr', -0.55, 1.07),
+    'Horse': ('$T_{max}$ = 57 yr, a record;\n80% die by 32 yr', -0.55, 0.98),
 }
 for bi, sp in enumerate(sp_s):
     if sp in OUT and sp in annots:
@@ -207,6 +205,7 @@ for bi, sp in enumerate(sp_s):
 ax1.set_xticks(range(len(sp_s)))
 ax1.set_xticklabels(sp_s, rotation=42, ha='right', fontsize=8.5)
 ax1.set_ylabel('rate × $T_{max}$ (mut. per lifetime)', fontsize=10)
+ax1.set_ylim(0, pr_s.max() * 1.22)
 ax1.legend(fontsize=8, loc='upper left', framealpha=0.92)
 ax1.set_title(f'Product rate × $T_{{max}}$\nacross {len(sp_s)} species', fontsize=10.5,
               fontweight='bold')
@@ -226,24 +225,29 @@ for sp, r, tm in zip(sp_names, rates, tmaxs):
     ax2.scatter(tm, r, color=col, s=65, zorder=4,
                 marker='D' if out else 'o', edgecolors='white', lw=0.8,
                 alpha=0.70 if out else 0.90)
-    if sp in ['Human', 'Mouse', 'Naked mole-rat', 'Cat', 'Rabbit']:
-        ax2.annotate(sp, (tm, r), (tm * 1.04, r * 1.05), fontsize=7.5, color=col)
+    if sp in ['Human', 'Mouse', 'Naked mole-rat', 'Dog', 'Cat', 'Horse']:
+        left = sp in ('Naked mole-rat', 'Dog')
+        ax2.annotate(sp, (tm, r), (tm * 0.93, r * 0.95) if left else (tm * 1.06, r * 1.05), fontsize=7.5, color=col,
+                     ha='right' if left else 'left')
 
-phi_all, loga_all, r_all, _, _ = linregress(np.log(tmaxs), np.log(rates))
+phi_all, loga_all, r_all, _, se_all = linregress(np.log(tmaxs), np.log(rates))
+phi_80, _, r_80, _, se_80 = linregress(np.log(life80), np.log(rates))
+q95 = t_dist.ppf(0.975, len(rates) - 2)
 tm_line = np.logspace(np.log10(tmaxs.min() * 0.8), np.log10(tmaxs.max() * 1.2), 200)
 ax2.plot(tm_line, np.exp(loga_all) * tm_line ** phi_all,
          color=COL_REG, lw=1.5, ls='--', zorder=3,
-         label=f'Regression (all 15): φ={phi_all:.2f}, $R^2={r_all**2:.2f}$')
+         label=f'Regression (all 15): φ=−{-phi_all:.2f} ± {q95 * se_all:.2f}, $R^2={r_all**2:.2f}$')
 
 # VBLS: exact -1 line through the median product
 ax2.plot(tm_line, prod_median / tm_line,
          color=COL_VBLS, lw=1.5, ls=':', zorder=5, alpha=0.70,
          label=f'VBLS: φ=−1  (rate × $T_{{max}}$={prod_median:.0f})')
 
+ax2.plot([], [], ' ', label=f'With the lifespan of Cagan et al.: φ=−{-phi_80:.2f} ± {q95 * se_80:.2f}')
 ax2.set_xscale('log'); ax2.set_yscale('log')
 ax2.set_xlabel('$T_{max}$ (years)', fontsize=10)
 ax2.set_ylabel('Mutation rate (mut./genome/yr)', fontsize=10)
-ax2.legend(fontsize=8, framealpha=0.92, loc='upper right')
+ax2.legend(fontsize=7.6, framealpha=0.92, loc='lower left')
 ax2.set_title('Power law: rate ~ $T_{max}^{\\varphi}$\nVBLS, uniform scaling: φ = −1',
               fontsize=10.5, fontweight='bold')
 
@@ -275,6 +279,7 @@ ax3.axhline(burd_mean, color=COL_UNIV, lw=1.8, ls='--', zorder=4,
 ax3.set_xticks(x)
 ax3.set_xticklabels(sp_s3, rotation=42, ha='right', fontsize=8.5)
 ax3.set_ylabel('Mutations per genome', fontsize=10)
+ax3.set_ylim(0, burd_corr.max() * 1.28)
 ax3.legend(fontsize=8, framealpha=0.92, loc='upper left')
 ax3.set_title('Burden at end of sample vs\nlinear extrapolation to $T_{max}$',
               fontsize=10.5, fontweight='bold')
@@ -289,9 +294,10 @@ ax3.text(0.98, 0.97,
 
 # ── Suptitle ──────────────────────────────────────────────────────────────────
 fig.suptitle(
-    f'Cagan hypothesis: rate × $T_{{max}}$ ≈ const  |  {len(sp_names)} mammalian species, $T_{{max}}$ from AnAge\n'
+    f'Approximate constancy of rate × lifespan  |  {len(sp_names)} mammalian species, $T_{{max}}$ from AnAge, '
+    f'rate = burden/age (Cagan et al. 2022)\n'
     f'VBLS with uniform scaling gives φ = −1, also in the sampled age windows; '
-    f'data give φ = {phi_all:.2f}, which the model does not explain\n'
+    f'data give φ = −{-phi_all:.2f} ± {q95 * se_all:.2f} (95%)\n'
     f'Hatched bars (left) and diamonds (centre): {len(OUT)} species outside the ±50% band, see text',
     fontsize=10.5, fontweight='bold', y=0.99)
 
@@ -316,6 +322,9 @@ print(f"\n  Products:         mean={prod_mean:.0f}  median={prod_median:.0f}  CV
 print(f"  Outside +-50%:    {', '.join(OUT)}")
 rest = np.array([p for sp, p in zip(sp_names, prods) if sp not in OUT])
 print(f"  Without them:     range {rest.min():.0f}-{rest.max():.0f} ({rest.max()/rest.min():.1f}x)")
-print(f"  Power law phi:    {phi_all:.3f}  R2={r_all**2:.3f}  (vbls=-1.000)")
+print(f"  Power law phi:    {phi_all:.3f} +- {se_all:.3f}  R2={r_all**2:.3f}  95% [{phi_all - q95*se_all:.3f}; {phi_all + q95*se_all:.3f}]  p(phi=-1)={2 * t_dist.sf(abs((phi_all + 1) / se_all), len(rates) - 2):.3f}")
+p80 = rates * life80
+print(f"  With LIFE80:      {phi_80:.3f} +- {se_80:.3f}  R2={r_80**2:.3f}  95% [{phi_80 - q95*se_80:.3f}; {phi_80 + q95*se_80:.3f}]  p(phi=-1)={2 * t_dist.sf(abs((phi_80 + 1) / se_80), len(rates) - 2):.3f}")
+print(f"                    product median={np.median(p80):.0f}  CV={p80.std() / p80.mean() * 100:.0f}%  range {p80.min():.0f}-{p80.max():.0f} ({p80.max() / p80.min():.1f}x)  outside +-50%: {', '.join(s for s, p in zip(sp_names, p80) if abs(p / np.median(p80) - 1) > 0.5)}")
 print(f"  burden_end CV:    {cv_obs:.0f}% (Cagan: ~3x range)")
 print(f"  burden_corr CV:   {cv_corr:.0f}%")

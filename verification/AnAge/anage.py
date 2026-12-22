@@ -165,6 +165,22 @@ print(f"  Test 3: p_VBLS=-1.000  base={a3b:.3f}±{se3b:.3f}  filt={a3f:.3f}±{se
 print(f"  a+beta: base={a1b+a2b:.4f}  filt={a1f+a2f:.4f}  (VBLS: 0.000)")
 print(f"  Indirect p_scale = a/|beta|: base={a1b/abs(a2b):.4f}  filt={a1f/abs(a2f):.4f}")
 
+print('\n=== Scatter in one measure (base sample; table of Section 17.4.4) ===')
+
+
+def residual_sd(x, y):
+    fit = stats.linregress(np.log10(x.values), np.log10(y.values))
+    res = np.log10(y.values) - fit.intercept - fit.slope * np.log10(x.values)
+    return fit.slope, fit.rvalue**2, np.sqrt((res**2).sum() / (len(res) - 2))
+
+
+_M, _PM = base['Body mass (g)'], base['PM']
+for _name, _x, _y in (('Kleiber  P ~ M', _M, _PM * _M), ('T_max ~ M', _M, base['Maximum longevity (yrs)']),
+                      ('T_max ~ P/M', _PM, base['Maximum longevity (yrs)'])):
+    _b, _r2, _s = residual_sd(_x, _y)
+    print(f"  {_name:15s}: exponent={_b:+.3f}  R²={_r2:.2f}  residual SD={_s:.2f} (lg)")
+print(f"  T_max x P/M    : SD={lrb_b.std():.2f} (lg)  CV={base['Rubner'].std() / base['Rubner'].mean() * 100:.0f}%")
+
 print('\n=== Rubner by order (improved sample) ===')
 for order, grp in sorted(filt.groupby('Order'), key=lambda x: -len(x[1])):
     if len(grp) >= 3:

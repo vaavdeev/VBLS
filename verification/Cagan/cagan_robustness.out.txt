@@ -1,55 +1,55 @@
-============================================================================
-0. THE ESTIMATE OVER ALL 15 SPECIES (T_max from AnAge)
-============================================================================
-  Rat                        rate=  607.12  T_max=   3.8
-  Mouse                      rate=  761.50  T_max=   4.0
-  Ferret                     rate=  485.10  T_max=  11.1
-  Rabbit                     rate=   97.54  T_max=  13.0
-  Cow                        rate=  220.40  T_max=  20.0
-  Tiger                      rate=  366.76  T_max=  26.3
-  Dog                        rate=  221.77  T_max=  27.0
-  Lion                       rate=  160.17  T_max=  28.0
-  Cat                        rate=  546.63  T_max=  30.0
-  Naked mole-rat             rate=  102.64  T_max=  31.0
-  Black-and-white colobus    rate=   78.97  T_max=  35.0
-  Ring-tailed lemur          rate=  101.96  T_max=  37.3
-  Giraffe                    rate=  100.25  T_max=  39.5
-  Horse                      rate=  200.92  T_max=  57.0
-  Human                      rate=   53.24  T_max= 122.5
-  all 15 species                     n= 15  phi=-0.6611  R^2=0.5259
 
 ============================================================================
-1. LEAVE-ONE-OUT (n=15)
+0. THE ESTIMATE OVER ALL 15 SPECIES
 ============================================================================
-  excluded                         phi      R^2    d(phi)
-  --------------------------------------------------------
-  Rat                          -0.6797   0.4521   -0.0186
-  Mouse                        -0.6207   0.4154   +0.0404
-  Ferret                       -0.6326   0.5014   +0.0286
-  Rabbit                       -0.7205   0.6415   -0.0594
-  Cow                          -0.6611   0.5254   +0.0001
-  Tiger                        -0.6693   0.5612   -0.0081
-  Dog                          -0.6641   0.5302   -0.0030
-  Lion                         -0.6596   0.5244   +0.0016
-  Cat                          -0.6893   0.6399   -0.0282
-  Naked mole-rat               -0.6485   0.5275   +0.0126
-  Black-and-white colobus      -0.6362   0.5290   +0.0250
-  Ring-tailed lemur            -0.6454   0.5161   +0.0157
-  Giraffe                      -0.6445   0.5132   +0.0166
-  Horse                        -0.7149   0.5694   -0.0538
-  Human                        -0.6170   0.4226   +0.0441
-
-  range [-0.7205; -0.6170], sd=0.0298
-  most influential species: Rabbit
+  species                  burden/age    slope   T_max    80%
+  Rat                           665.0    607.1     3.8    2.8
+  Mouse                         796.4    761.5     4.0    3.7
+  Ferret                        496.4    496.4    11.1    7.8
+  Rabbit                        217.0     97.5    13.0    9.1
+  Cow                           207.3    220.4    20.0   20.1
+  Tiger                         212.0    366.8    26.3   19.4
+  Dog                           249.5    221.8    27.0   15.3
+  Lion                          159.9    159.9    28.0   20.6
+  Cat                           287.3    546.6    30.0   18.7
+  Naked mole-rat                 92.6    102.6    31.0   25.4
+  Black-and-white colobus        80.4     80.4    35.0   24.4
+  Ring-tailed lemur             103.5    103.5    37.3   28.0
+  Giraffe                        99.1     99.1    39.5   24.1
+  Horse                         128.3    200.9    57.0   31.5
+  Human                          46.4     53.2   122.5   83.7
+  burden/age, T_max (AnAge)                      phi=-0.796 +- 0.102  R^2=0.823  t 95% [-1.018; -0.575]  p(phi=-1)=0.068  bootstrap 95% [-0.977; -0.658]  product: CV 38%, range 3.4x
 
 ============================================================================
-2. BOOTSTRAP (10 000 resamples with replacement)
+1. LEAVE-ONE-OUT (burden/age, T_max)
 ============================================================================
-  phi=-0.6611  95% CI [-0.8896; -0.3199]   contains -1: NO
+  without Rat                      phi=-0.838  (-0.041)
+  without Mouse                    phi=-0.786  (+0.010)
+  without Ferret                   phi=-0.769  (+0.027)
+  without Rabbit                   phi=-0.813  (-0.017)
+  without Cow                      phi=-0.797  (-0.000)
+  without Tiger                    phi=-0.799  (-0.003)
+  without Dog                      phi=-0.802  (-0.006)
+  without Lion                     phi=-0.796  (+0.000)
+  without Cat                      phi=-0.811  (-0.015)
+  without Naked mole-rat           phi=-0.784  (+0.013)
+  without Black-and-white colobus  phi=-0.776  (+0.020)
+  without Ring-tailed lemur        phi=-0.787  (+0.010)
+  without Giraffe                  phi=-0.786  (+0.011)
+  without Horse                    phi=-0.826  (-0.030)
+  without Human                    phi=-0.782  (+0.015)
+
+  range [-0.838; -0.769], sd=0.018; most influential species: Rat
 
 ============================================================================
-3. SENSITIVITY TO THE CAT'S T_max
+2-3. MEASURE OF LIFESPAN
 ============================================================================
-  T_max(Cat) = 30.0, all 15          n= 15  phi=-0.6611  R^2=0.5259
-  T_max(Cat) = 19.0, all 15          n= 15  phi=-0.7030  R^2=0.5924
-  T_max(Cat) = 17.0, all 15          n= 15  phi=-0.7096  R^2=0.6062
+  burden/age, 80% lifespan (Cagan et al.)        phi=-0.864 +- 0.100  R^2=0.851  t 95% [-1.081; -0.648]  p(phi=-1)=0.198  bootstrap 95% [-1.100; -0.730]  product: CV 31%, range 2.9x
+  burden/age, T_max, cat at 19 yr                phi=-0.816 +- 0.091  R^2=0.860  t 95% [-1.013; -0.619]  p(phi=-1)=0.064  bootstrap 95% [-1.007; -0.689]  product: CV 33%, range 2.9x
+  burden/age, T_max, cat at 17 yr                phi=-0.816 +- 0.089  R^2=0.865  t 95% [-1.009; -0.623]  p(phi=-1)=0.060  bootstrap 95% [-1.005; -0.691]  product: CV 33%, range 2.9x
+
+============================================================================
+4. ESTIMATOR OF THE RATE
+============================================================================
+  slope with a free intercept, T_max             phi=-0.662 +- 0.174  R^2=0.527  t 95% [-1.038; -0.286]  p(phi=-1)=0.074  bootstrap 95% [-0.898; -0.337]  product: CV 69%, range 12.9x
+  slope with a free intercept, 80% lifespan      phi=-0.723 +- 0.180  R^2=0.553  t 95% [-1.113; -0.334]  p(phi=-1)=0.149  bootstrap 95% [-1.023; -0.379]  product: CV 60%, range 11.5x

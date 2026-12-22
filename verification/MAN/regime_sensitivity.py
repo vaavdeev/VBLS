@@ -24,6 +24,8 @@ This is the falsifiable prediction requested by Reviewer 5
 
 Outputs:
   - Console table with (nu_0, t_B, dominant channel, sens_mu, sens_lam, sens_E*).
+  - Console table with the sensitivity to all nine quantities in the two regimes
+    (human calibration; nu_0 and nu reduced fourfold), at +-10% and +-50%.
   - Figure regime_sensitivity.png with two panels:
       (A) t_B vs nu_0 with channel color-coding,
       (B) sensitivities to mu/lam/E* vs nu_0.
@@ -223,6 +225,26 @@ for k, nu0, nu_v in zip(scale_factors, nu0_grid, nu_grid):
         row_print += f"  {sens:>7.1f}%"
     print(row_print)
 print(f"\n  Sensitivity grid completed in {time.time()-t0:.1f} s")
+
+
+# ============================================================================
+# 4a. ALL NINE QUANTITIES IN THE TWO REGIMES (Sections 17.1.2, 17.1.3)
+#     Spread of t_B between -d and +d as a share of the unperturbed t_B.
+# ============================================================================
+
+PARAMS_ALL = ['sigma_0', 'alpha', 'nu_0', 'nu', 'rho', 'R_star', 'mu', 'lam', 'E_star']
+print(f"\n{'=' * 78}")
+print("  All nine quantities: spread of t_B at +/-10% and +/-50%")
+print(f"{'=' * 78}")
+for tag, k in (('human calibration', 1.0), ('nu_0 and nu reduced fourfold', 0.25)):
+    over = {'nu_0': BASE['nu_0'] * k, 'nu': BASE['nu'] * k}
+    base_tB, base_ch, _, _ = run_sim(params=over, return_channel=True)
+    print(f"  {tag}: t_B = {base_tB:.1f} yr, {base_ch}-channel")
+    for p in PARAMS_ALL:
+        v = {**BASE, **over}[p]
+        sp = [abs(run_sim(params={**over, p: v * (1 + d)}) - run_sim(params={**over, p: v * (1 - d)}))
+              / base_tB * 100.0 for d in (0.1, 0.5)]
+        print(f"    {p:8s}  {sp[0]:5.1f}%  {sp[1]:5.1f}%")
 
 
 # ============================================================================
