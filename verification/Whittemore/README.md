@@ -18,6 +18,7 @@ Measurements: initial telomere length L₀ (kb), shortening rate (bp/yr), T_max,
 | `telomere_verification.py` | Main script. Four figures: (1) bar chart of the computed telomere residual at T_max with the two mean values; (2) predicted vs observed T_max scatter (two channels); (3) power law T_max ~ ν*⁻ᵅ, VBLS vs Whittemore regression; (4) sensitivity analysis / tornado chart. Data embedded in script. |
 | `lifecycle_telomere.py` | Illustrative lifecycle trajectory for the telomere system mapped onto VBLS phases (Fig. 17.2.5). |
 | `telomere_robustness.py` | Small-sample robustness of the n=7 cluster-1 result (reviewer point RV-3, §19.2.4): leave-one-out, nonparametric bootstrap 95% CI, and a leverage diagnostic. Prints to stdout; no figures. |
+| `exponent_origin.py` | Which differences between species give the exponent ψ = 1 (§17.2.6): ψ of t_B over the seven cluster-1 species on the full system (S). When all rates and the inflow run in the time scale of the species, ψ = 1. When only ν₀, or ν₀ together with ν, differs and the rest stays human, ψ is 0.51–0.75 for a common threshold from 0.15 to 0.514; the data give 0.935 ± 0.066 (95% interval 0.77 to 1.10). Prints to stdout; no figures. |
 
 ## Data
 
@@ -41,6 +42,7 @@ Measurements: initial telomere length L₀ (kb), shortening rate (bp/yr), T_max,
 ```bash
 python telomere_verification.py
 python lifecycle_telomere.py
+python exponent_origin.py
 ```
 Output files written to current directory.
 

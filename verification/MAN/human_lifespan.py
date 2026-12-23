@@ -70,7 +70,8 @@ alpha = 0.030     # eta_abs degradation rate; no direct measurement, fixed by
 
 # --- Repair reserve (R channel) ---
 nu_0 = 0.006      # spontaneous wear of the repair reserve (Section 4.6)
-                   # consistent with Whittemore et al. (2019): nu* ~ 0.0047–0.006 /yr
+                   # same order as the human telomere shortening rate in
+                   # Whittemore et al. (2019): nu* ~ 0.0047 /yr
 nu   = 0.060      # damage-accelerated R decay
 rho  = 0.002      # R restoration rate; condition (C4): rho <~ nu_0, so the
                    # reserve has no high plateau (Section 4.6)
