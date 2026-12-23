@@ -39,8 +39,8 @@ from matplotlib.lines import Line2D
 # ── VBLS parameters (calibrated, April 2026) ──────────────────────────────────
 MU      = 1.50
 LAM     = 0.30
-SIGMA0  = 0.0162   # human calibration: cross-checked with Cagan (2022)
-ALPHA   = 0.030    # constrained by HUNT3/4 VO2max data
+SIGMA0  = 0.0162   # canonical human calibration (Section 17.1); not refitted here
+ALPHA   = 0.030    # canonical human calibration (Section 17.1); not refitted here
 NU0     = 0.006
 NU      = 0.060
 RHO     = 0.002
@@ -52,7 +52,7 @@ E_RANGE = E0 - E_STAR   # = 0.06
 # ── Colors ────────────────────────────────────────────────────────────────────
 C_M    = '#2980b9'   # men
 C_W    = '#c0392b'   # women
-C_VBLS = '#8e44ad'   # VBLS prediction
+C_VBLS = '#8e44ad'   # VBLS (fitted mapping)
 C_SIG  = '#e67e22'   # Sigma(t)
 C_MN   = '#95a5a6'   # neutral grey
 
@@ -84,7 +84,7 @@ def Phi_in(t):
 
 
 def Phi_cap(t):
-    """Entropy-export capacity — a property of the environment, constant over the life cycle."""
+    """Damage-sink throughput — a property of the environment, constant over the life cycle."""
     baseline    = 0.003
     return baseline
 
@@ -131,16 +131,15 @@ Sig_25  = float(np.interp(25, t_, Sig_))  # Sigma at age 25
 # 3. HUNT data
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# HUNT3 cross-sectional (Loe et al., 2013, Table 2 — men and women)
+# HUNT3 cross-sectional (Loe et al., 2013, Table 2 — men and women), mean and SD;
+# the last class is 70 years and older
 AGES_CS   = np.array([25, 35, 45, 55, 65, 75])
-VO2_MEN   = np.array([54.4, 49.0, 47.0, 42.0, 39.0, 34.0])
-VO2_WOM   = np.array([43.0, 40.0, 38.0, 34.0, 31.0, 27.0])
+VO2_MEN   = np.array([54.4, 49.1, 47.2, 42.6, 39.2, 35.3])
+VO2_WOM   = np.array([43.0, 40.0, 38.4, 34.4, 31.1, 28.3])
+SD_MEN    = np.array([8.4, 7.5, 7.7, 7.4, 6.7, 6.5])
+SD_WOM    = np.array([7.7, 6.8, 6.9, 5.7, 5.1, 5.2])
 NM_MEN    = VO2_MEN / VO2_MEN[0]
 NM_WOM    = VO2_WOM / VO2_WOM[0]
-
-# Relative SD (from Loe annotation: SD(20–29) = 8.4 men, 7.7 women)
-SD_REL_M  = 8.4  / 54.4
-SD_REL_W  = 7.7  / 43.0
 
 # HUNT4 longitudinal
 # Ten-year decline per age decade, read off figure 3 (right panel) of
@@ -162,10 +161,6 @@ def cumulative_traj(d_pct):
 
 HUNT4_MEN = cumulative_traj(d_men_pct)
 HUNT4_WOM = cumulative_traj(d_wom_pct)
-
-# Approximate CI (widens toward older ages)
-CI_MEN    = np.array([0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07])
-CI_WOM    = CI_MEN.copy()
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -220,12 +215,12 @@ ax = axes.flatten()
 a = ax[0]
 
 a.fill_between(AGES_CS,
-               VO2_MEN - SD_REL_M * VO2_MEN,
-               VO2_MEN + SD_REL_M * VO2_MEN,
+               VO2_MEN - SD_MEN,
+               VO2_MEN + SD_MEN,
                alpha=0.12, color=C_M)
 a.fill_between(AGES_CS,
-               VO2_WOM - SD_REL_W * VO2_WOM,
-               VO2_WOM + SD_REL_W * VO2_WOM,
+               VO2_WOM - SD_WOM,
+               VO2_WOM + SD_WOM,
                alpha=0.12, color=C_W)
 
 a.plot(AGES_CS, VO2_MEN, 'o-', color=C_M, lw=2, ms=7,
@@ -237,13 +232,15 @@ a.plot(AGES_LONG[:-1], HUNT4_MEN[:-1] * VO2_MEN[0], 'o--', color=C_M,
 a.plot(AGES_LONG[:-1], HUNT4_WOM[:-1] * VO2_WOM[0], 's--', color=C_W,
        lw=1.8, ms=6, alpha=0.6, label='HUNT4 women (longitudinal)')
 
-# Survival bias annotation
+# Survival bias: the longitudinal loss exceeds the cross-sectional one, most of all at older ages
 a.annotate('',
-           xy=(55, HUNT4_MEN[3] * VO2_MEN[0]),
-           xytext=(55, NM_MEN[3] * VO2_MEN[0]),
+           xy=(75, HUNT4_MEN[5] * VO2_MEN[0]),
+           xytext=(75, NM_MEN[5] * VO2_MEN[0]),
            arrowprops=dict(arrowstyle='<->', color='#555', lw=1.2))
-a.text(57, (HUNT4_MEN[3] * VO2_MEN[0] + NM_MEN[3] * VO2_MEN[0]) / 2,
-       'Survival\nbias', fontsize=8, color='#555')
+a.annotate('Survival\nbias',
+           xy=(75, NM_MEN[5] * VO2_MEN[0]), xytext=(68.5, 47.5),
+           fontsize=8, color='#555',
+           arrowprops=dict(arrowstyle='-', color='#999', lw=0.8))
 
 a.set_xlabel('Age (yr)')
 a.set_ylabel('VO₂max (ml/kg/min)')
@@ -257,12 +254,6 @@ a.text(0.97, 0.92, 'N=3816 (HUNT3)\nN=1431 (HUNT4)',
 # ── Panel B: normalized + VBLS ────────────────────────────────────────────────
 a = ax[1]
 
-# CI bands for HUNT4
-a.fill_between(AGES_LONG, HUNT4_MEN - CI_MEN, HUNT4_MEN + CI_MEN,
-               alpha=0.15, color=C_M)
-a.fill_between(AGES_LONG, HUNT4_WOM - CI_WOM, HUNT4_WOM + CI_WOM,
-               alpha=0.15, color=C_W)
-
 a.plot(AGES_LONG, HUNT4_MEN, 'o-', color=C_M, lw=2.2, ms=7,
        label='HUNT4 men (longitudinal)')
 a.plot(AGES_LONG, HUNT4_WOM, 's-', color=C_W, lw=2.2, ms=7,
@@ -275,7 +266,7 @@ a.plot(AGES_FINE, VO2_FINE, '-', color=C_VBLS, lw=2.5, alpha=0.92,
        label=r'VBLS: $1\!-\!k\cdot\Delta\Sigma^\beta$')
 
 r2 = 1 - RMSE**2 / np.var(HUNT4_MEN)
-a.text(0.97, 0.52,
+a.text(0.03, 0.27,
        f'VBLS vs HUNT4 (men):\n'
        f'  RMSE = {RMSE:.3f}\n'
        f'  R²   = {r2:.3f}\n\n'
@@ -283,11 +274,11 @@ a.text(0.97, 0.52,
        r'$\frac{\mathrm{VO}_2}{\mathrm{VO}_{2,25}}=1-k\,\Delta\Sigma^\beta$'
        '\n'
        f'k = {K_OPT:.3f},  beta = {B_OPT:.3f}',
-       transform=a.transAxes, ha='right', va='center', fontsize=8.5,
+       transform=a.transAxes, ha='left', va='center', fontsize=8.5,
        family='monospace',
        bbox=dict(boxstyle='round,pad=0.4', fc='#f0f7ff', ec=C_VBLS, lw=1.2))
 
-a.set_ylim(0.55, 1.10)
+a.set_ylim(0.36, 1.10)
 a.set_xlabel('Age (yr)')
 a.set_ylabel('VO₂max / VO₂max(25 yr)')
 a.set_title('B.  Normalized VO₂max decline\nVBLS vs HUNT3/HUNT4',
@@ -320,14 +311,8 @@ a.set_title('C.  Decade-wise acceleration of VO₂max decline\nHUNT4 + VBLS',
             fontweight='bold')
 a.legend(fontsize=8.5, framealpha=0.93)
 
-# Explanation of divergence in last decade
-a.text(0.97, 0.15,
-       'Decade 6 (70–79 yr):\n'
-       f'VBLS: {vbls_declines[-1]:.1f}%   HUNT4: 20.0%\n'
-       '→ survival bias in HUNT4:\n'
-       '  high sigma0 = dropped out earlier',
-       transform=a.transAxes, ha='right', fontsize=8.2,
-       bbox=dict(boxstyle='round,pad=0.35', fc='#fff8f0', ec=C_VBLS, lw=1))
+print('Decline over ages 70-79: VBLS %.1f%%, HUNT4 men %.1f%%, women %.1f%%'
+      % (vbls_declines[-1], d_men_pct[-1], d_wom_pct[-1]))
 
 # ── Panel D: Σ(t) and η(t) + cumulative VO2max decline ───────────────────────
 a = ax[3]
@@ -359,7 +344,7 @@ lines = [
     Line2D([0], [0], marker='o', color=C_M, ms=7, lw=2,
            label='Cumulative VO₂max decline (HUNT4, men)'),
 ]
-a.legend(handles=lines, fontsize=8.5, framealpha=0.93, loc='upper left')
+a.legend(handles=lines, fontsize=8.5, framealpha=0.93, loc='lower right')
 
 plt.savefig('hunt_verification.pdf', bbox_inches='tight')
 plt.savefig('hunt_verification.png', bbox_inches='tight', dpi=180)

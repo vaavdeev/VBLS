@@ -78,7 +78,7 @@ ecto     = df[df['Class'].str.contains('ECTOTH', na=False)].copy()
 # Human parameters (from Escala: P=7560 kJ/day, M=65 kg)
 PM_human = 7560 / 65          # 116.3 kJ/day/kg
 TLS1     = 75.0               # population standard
-TLS2     = 122.0              # biological maximum
+TLS2     = 122.0              # record lifespan (AnAge)
 
 # ── Regressions (all computed from data) ───────────────────────────────────────
 

@@ -13,7 +13,7 @@ VBLS — Analysis of the initial dip in E(t): physics and two Phi_in variants
 
 Both variants are shown on the same axes for each species:
   Red:  Phi_in(0)=0    — perinatal resource deficit
-  Blue: Phi_in(0)=0.45 — live-bearing species with a maternal resource
+  Blue: Phi_in(0)=0.45 — a nonzero initial flux (maternal resource)
 
 A separate, larger panel for Human gives a detailed dip analysis.
 """
@@ -161,7 +161,7 @@ for idx,(name,Tmax,Tls) in enumerate(SPECIES):
 
     dt = r['tdB'] - r['tdA']
     ax.set_title(
-        f'{name}  T_ls={Tls:.0f}y\n'
+        f'{name}  T_ls={Tls:g}y\n'
         f'Dip:{r["dip_frac"]*100:.1f}% of E0  t_dip={r["dip_t"]:.2f}y  '
         f'Δt_B={dt:+.1f}y',
         fontsize=7.5, pad=2
@@ -278,9 +278,9 @@ t_full = np.linspace(0, Tls*1.0, 1000)
 phiA_full = np.array([Phi_in_A(tt*T_REF/Tls) for tt in t_full])
 phiB_full = np.array([Phi_in_B(tt*T_REF/Tls) for tt in t_full])
 ax4.plot(t_full, phiA_full, color=CA, lw=2.2,
-         label=f'$\\Phi_{{in}}(0)=0$\n(oviparous, seeds)')
+         label=f'$\\Phi_{{in}}(0)=0$')
 ax4.plot(t_full, phiB_full, color=CB, lw=2.2,
-         label=f'$\\Phi_{{in}}(0)={PHI_BIRTH}$\n(viviparous)')
+         label=f'$\\Phi_{{in}}(0)={PHI_BIRTH}$')
 ax4.fill_between(t_full, phiA_full, phiB_full, alpha=0.12, color='purple',
                  label='Difference')
 ax4.set_title('D.  Shape of $\\Phi_{in}(t)$, both variants', fontsize=10)

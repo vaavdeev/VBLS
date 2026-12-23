@@ -6,7 +6,7 @@
 (2) longevity allometry T_ls ~ M^0.25;
 (3) the main test T_ls ~ (P/M)^(−1.0) (prediction 1, with the transfer assumptions of Appendix D.5.1.5);
 (4) Rubner invariant P/M × T_ls ≈ const.
-Dataset spans 94 non-human mammal species (cross-order). Also documents the human exceptionalism anomaly (§D.1.4): *Homo sapiens* deviates 5–8× above the Rubner product predicted by other mammals.
+Dataset spans 94 non-human mammal species (cross-order). Also documents the human exceptionalism anomaly (§D.1.4): the Rubner product of *Homo sapiens* is 5.2 times (at 75 years) and 8.5 times (at 122 years) the median of the other mammals.
 
 **Data source:** Escala A. (2022) Scientific Reports 12:2407.
 

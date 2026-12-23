@@ -17,16 +17,17 @@ Goal (Section D.5.6):
   Check that departures from the allometric norm, in either direction, do not
   contradict system (S). For each mammalian species in the AnAge database the
   observed T_max is compared with the empirical allometric fit. The direction
-  in which a shift of each parameter changes T_max follows from the equations
-  of (S); for the species examined, the parameter assigned to the deviation is
-  an interpretation, checked only for compatibility with known features of the
-  species. The script does not diagnose species parameters.
+  in which a shift of each parameter changes T_max is obtained by calculation
+  on the human calibration (sensitivity table, Section 17.1.2); for the species
+  examined, the parameter assigned to the deviation is an interpretation,
+  checked only for compatibility with known features of the species. The
+  script does not diagnose species parameters.
 
 Allometric baseline:
   Fitted on class Mammalia (AnAge): T_max ~ A * M^a, a = 0.218 (empirical);
   the VBLS value a = 0.250 is shown for comparison only.
 
-  Anomaly = deviation of T_obs from T_allom. Typology (direction from (S)):
+  Anomaly = deviation of T_obs from T_allom. Typology:
 
   Type                         | Ratio     | VBLS parameter
   -----------------------------+-----------+--------------------------------
@@ -95,14 +96,13 @@ EXTRA_SPECIES = [
 # ══════════════════════════════════════════════════════════════════════
 
 ANOMALY_INTERP = {
-    # The parameter assigned to a deviation is an interpretation (Section D.5.6):
-    # the direction of each shift follows from (S); the species texts only name
-    # known features compatible with it.
+    # The parameter assigned to a deviation is an interpretation (Section D.5.6);
+    # the species texts only name known features compatible with it.
     'Myotis': (
-        'sigma0_eff down (interpretation)',
+        'sigma0_eff down + nu0_eff down (interpretation)',
         'Long life at high metabolism needs a small fraction of dissipation '
         'fixed as damage; M. lucifugus mitochondria release 2-3x less H2O2 per '
-        'O2 than shrew and mouse (Brunet-Rossinni 2004)'
+        'O2 than shrew and mouse (Brunet-Rossinni 2004). Hibernates'
     ),
     'Pteropus': (
         'sigma0_eff down (interpretation)',
@@ -118,9 +118,9 @@ ANOMALY_INTERP = {
         'As for Chiroptera; mechanism not measured'
     ),
     'Plecotus': (
-        'nu0_eff down (interpretation)',
-        'Hibernation reduces the effective nu0; the fraction of the year '
-        'in torpor is not estimated here'
+        'sigma0_eff down + nu0_eff down (interpretation)',
+        'As for Chiroptera; hibernation reduces the effective nu0; the fraction '
+        'of the year in torpor is not estimated here'
     ),
     'Heterocephalus': (
         'nu_eff down + sigma0*F_diss down (interpretation)',
@@ -129,9 +129,9 @@ ANOMALY_INTERP = {
         'fidelity (Azpurua et al. 2013)'
     ),
     'Homo': (
-        'sigma0 down + Phi_cap up (cultural)',
-        'Medicine prevents damage (sigma0 down) and repairs from outside '
-        '(Phi_cap up), not the own restoration rho'
+        'Phi_cap up (cultural)',
+        'Medicine repairs from outside (Phi_cap up), not the own restoration rho; '
+        'damage from external causes is outside the base model'
     ),
     'Tachyglossus': (
         'nu0 down + sigma0*F_diss down (interpretation)',
@@ -441,7 +441,7 @@ ax.plot(M_range / 1000, 10**(intercept + A_THEOR * np.log10(M_range)),
         label=f'VBLS theory a={A_THEOR}')
 
 LABELS_A = {
-    'Myotis':        ('Myotis spp.',        'up'),
+    'Myotis':        ('M. lucifugus',       'up'),
     'Heterocephalus':('Naked mole-rat',     'right'),
     'Homo':          ('Human',              'right'),
     'Tachyglossus':  ('Echidna',            'up'),
@@ -480,17 +480,21 @@ ax.axhline(1.0, color='k', lw=1.5, ls='--', alpha=0.6, label='Allom. norm')
 ax.axhline(2.0, color='#e74c3c', lw=1.0, ls=':', alpha=0.6)
 ax.axhline(0.5, color='#e74c3c', lw=1.0, ls=':', alpha=0.6)
 
+# Label positions: factor on the mass axis, shift on the ratio axis
+LABELS_B = {'Heterocephalus': (1.8, 0.45), 'Desmodus': (1.8, -0.30), 'Myotis': (1.8, 0.10),
+            'Crocidura': (0.10, -0.45), 'Lutreolina': (0.16, -0.50), 'Didelphis': (2.2, -0.45)}
 for _, row in focal_df.iterrows():
     c = CLASS_COLORS.get(str(row['Class']), '#95a5a6')
     ax.scatter(row['M_kg'], row['ratio'],
                s=60, color=c, edgecolors='k', linewidths=0.8, zorder=5)
     if row['ratio'] > 2.5 or row['ratio'] < 0.45:
-        short = str(row['Genus'])[:8]
-        ax.annotate(short,
+        kx, dy = LABELS_B.get(str(row['Genus']), (1.8, 0.15))
+        ax.annotate(str(row['Genus']),
                     xy=(row['M_kg'], row['ratio']),
-                    xytext=(row['M_kg'] * 1.8, row['ratio'] * 1.05),
+                    xytext=(row['M_kg'] * kx, row['ratio'] + dy),
                     fontsize=7, color='#333',
                     arrowprops=dict(arrowstyle='-', color='#aaa', lw=0.7))
+ax.set_ylim(-0.75, 9.2)
 
 ax.set_xscale('log')
 ax.set_xlabel('Body mass (kg)')
@@ -514,7 +518,7 @@ ax.axvline(0, color='k', lw=1.5, zorder=5)
 ax.axvline(np.log10(2), color='#e74c3c', lw=1, ls=':', alpha=0.7)
 ax.axvline(-np.log10(2), color='#3498db', lw=1, ls=':', alpha=0.7)
 
-labels_v = [f"{row['Genus']} {str(row['Species'])[:8]}"
+labels_v = [f"{str(row['Genus'])[0]}. {row['Species']}"
             for _, row in focal_sorted.iterrows()]
 ax.set_yticks(y_pos)
 ax.set_yticklabels(labels_v, fontsize=8)
@@ -527,13 +531,13 @@ for i, (_, row) in enumerate(focal_sorted.iterrows()):
     xval = np.log10(row['ratio'])
     ha = 'left' if xval >= 0 else 'right'
     offset = 0.03 if xval >= 0 else -0.03
-    ax.text(xval + offset, i, f'{row["ratio"]:.1f}x',
+    ax.text(xval + offset, i, f'{row["ratio"]:.1f}x' if row['ratio'] >= 1 else f'{row["ratio"]:.2f}x',
             va='center', ha=ha, fontsize=7.5, color='#333')
 
 # Room for the value labels at both ends, so the leftmost one does not
 # collide with the species names on the axis.
 _lr = np.log10(focal_sorted['ratio'])
-ax.set_xlim(_lr.min() - 0.14, _lr.max() + 0.14)
+ax.set_xlim(_lr.min() - 0.20, _lr.max() + 0.16)
 
 # --- PANEL D: parameter typology table ---
 ax = axes[3]
@@ -543,7 +547,7 @@ type_data = [
     ['Type', 'Ratio', 'Parameter of (S)', 'Mechanism (examples)'],
     ['Damage protection',  '>2',        'sigma0_eff down',       'Fewer damage events per unit\nof dissipation (bats: Myotis)'],
     ['Slow reserve wear',  '>2',        'nu_eff down',           'Damage kept low, reserve wears\nslowly (naked mole-rat)'],
-    ['Hibernation',        '>2',        'nu0_eff down',          'Effective < chronological\nlifespan (Plecotus, Eptesicus)'],
+    ['Hibernation',        '>2',        'nu0_eff down',          'Effective < chronological\nlifespan (hibernating bats)'],
     ['Lowered body T',     '>2',        'nu0 down (T)',          'Slower degradation reactions\n(echidna, ~32 C)'],
     ['Metabolism vs norm', '<0.5 / >2', 'sigma0*F_diss up/down', 'More / fewer damage events per\nunit time (no example here)'],
     ['r-strategist',       '<0.5',      'rho down',              'Lowered restoration of the\nreserve (opossums)'],
@@ -565,7 +569,7 @@ for i in range(1, 7):
         table[i, j].set_facecolor(fc)
 
 ax.set_title('D.  Anomaly typology in terms of VBLS\n'
-             'Direction of each shift follows from (S); species are examples',
+             'Direction of each shift: human calibration; species are examples',
              fontweight='bold', pad=10)
 
 # --- PANEL E: bat mechanisms in detail ---
@@ -598,9 +602,10 @@ bat_labels = {
 }
 for _, row in bats_data.iterrows():
     if str(row['Species']) in bat_labels and row['ratio'] > 4:
+        up = str(row['Species']) == 'lucifugus'
         ax.annotate(bat_labels[str(row['Species'])],
                     xy=(row['M_kg'], row['T_obs']),
-                    xytext=(row['M_kg'] * 3, row['T_obs'] * 0.85),
+                    xytext=(row['M_kg'] * (2.4 if up else 3.5), row['T_obs'] * (1.22 if up else 0.78)),
                     fontsize=7.5,
                     arrowprops=dict(arrowstyle='->', color='#8e44ad', lw=0.9))
 
@@ -627,18 +632,18 @@ summary = """Parameters assigned to the deviations
 
 ^ ANOMALOUSLY LONG-LIVED:
 
-Chiroptera (Myotis, x{myotis:.1f}):
-  sigma0_eff down: long life at high metabolism;
-  Myotis mitochondria release 2-3x less H2O2
-  per O2 than shrew and mouse (Brunet-Rossinni 2004)
+Myotis lucifugus (x{myotis:.1f}):
+  sigma0_eff down + nu0_eff down: long life at high
+  metabolism, 2-3x less H2O2 per O2 than shrew and
+  mouse (Brunet-Rossinni 2004); hibernation
 
 Heterocephalus glaber (x{nmr:.1f}):
   nu_eff down + sigma0*F_diss down: low metabolism,
   DNA repair genes up vs mouse (MacRae 2015)
 
 Homo sapiens (x{homo:.1f}):
-  sigma0 down + Phi_cap up: medicine prevents
-  damage and repairs from outside (cultural)
+  Phi_cap up: medicine repairs from outside
+  (cultural)
 
 Tachyglossus aculeatus (x{echidna:.1f}):
   nu0 down + sigma0*F_diss down: body T ~32 C,

@@ -11,8 +11,8 @@
 =================================================================
 VBLS — Sensitivity of t_B to the functional form of g(E) (restoration-potential function).
 
-Reviewer concern: "Linear g(E) is physiologically unrealistic; PARP/p53
-processes have threshold character. Recommend sensitivity analysis to Hill."
+Question (Section 4.4, Appendix D.6): single repair pathways respond with a
+threshold; how much does t_B change if the linear g(E) is replaced by Hill forms?
 
 Three forms compared (x = (E − E*) / (E₀ − E*), clipped to [0, 1]):
   Linear  : g_lin(x)  = x                        [VBLS baseline, eq. 4.2]
@@ -24,9 +24,9 @@ the midpoint of [E*, E₀] — canonical comparison point.
 
 Same calibrated θ and initial conditions as human_lifespan.py.
 
-Theorem robustness claim (VBLS §4.7): t_B < ∞ for any monotone g with
-g(x) > 0 for x > 0. This script verifies the claim holds quantitatively:
-t_B shifts < 5% across all biologically plausible cooperativity values.
+The finiteness of t_B does not depend on the form of g (Appendix A: the proof
+goes through the integrity potential). The script shows the size of the shift
+for the three forms on the human calibration: less than 0.5 yr (0.6%).
 """
 
 import numpy as np
@@ -81,7 +81,7 @@ K_HILL = 0.5   # half-saturation constant: g(K_HILL) = 0.5 for all Hill forms
 
 
 def g_linear(x):
-    """VBLS baseline — eq. (4.2): single monotone function without free parameters."""
+    """VBLS baseline, eq. (4.2)."""
     return x
 
 
@@ -191,7 +191,7 @@ for label, (g_func, color, ls, lw) in G_FORMS.items():
           f"{res['channel']}-channel")
 
 print()
-print("  Note: target range for human calibration is 75–83 yr.")
+print("  Note: target range for human calibration is 76–85 yr (Section 17.1.1).")
 print("=" * 70 + "\n")
 
 
@@ -295,7 +295,7 @@ for bar, val in zip(bars, t_Bs):
                 val + 0.4, f'{val:.1f} yr',
                 ha='center', va='bottom', fontsize=9, fontweight='bold')
 
-ax_bar.axhspan(75, 83, alpha=0.13, color='#27ae60', label='Target 75–83 yr')
+ax_bar.axhspan(76, 85, alpha=0.13, color='#27ae60', label='Target 76–85 yr')
 
 # Annotate Δt_B relative to baseline
 for i, (bar, val) in enumerate(zip(bars, t_Bs)):

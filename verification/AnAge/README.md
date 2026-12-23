@@ -14,6 +14,10 @@
 | `anage.py` | Main verification. Four scaling tests on two samples (base N=318 and quality-filtered N=111): T_max ~ M^a, P/M ~ M^β, T_max ~ (P/M)^p_scale, Rubner invariant. Computes the empirical exponents and compares them with the VBLS exponents, which were not fitted to these data. |
 | `anomalies.py` | Allometric anomalies (§D.5.6): for each species, the deviation of observed T_max from the empirical allometric fit; for the ten species examined, the parameter of (S) assigned to the deviation — an interpretation, checked only for compatibility with known features of the species. |
 | `attenuation_bias.py` | Monte Carlo simulation (N=2000) addressing the reviewer concern that the observed p_scale = −0.656 vs. predicted −1.000 could be regression dilution from ~40% measurement noise in P/M (§D.5.4). |
+| `p4_monograph_pgls.R` | Phylogenetically corrected regressions (PGLS) on the base sample (§D.5.7). Output: `p4_monograph_pgls.out.txt`, `p4_monograph_pgls_results.csv`; the tree is in `p4_datelife_tree.RData`, the cache in `p4_pgls_cache.RData`. |
+| `p5_two_predictor.R` | Two-predictor regressions of T_max on mass and P/M (§D.5.9). Output: `p5_two_predictor.out.txt`, `p5_two_predictor_results.csv`. |
+| `chi_a_crossclade.py` | Exponents χ and a in mammals and birds (§D.5.8). Output: `chi_a_crossclade.out.txt`. |
+| `_qstrata.R` | The exponent a by AnAge data-quality category (§17.4.7, D.5.7). |
 
 ## Data
 

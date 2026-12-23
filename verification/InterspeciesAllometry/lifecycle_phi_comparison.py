@@ -179,7 +179,7 @@ for idx, (name, T_max, T_ls) in enumerate(SPECIES):
 
     dt = tdB - tdA
     ax.set_title(
-        f'{name}  T_ls={T_ls:.0f}y\n'
+        f'{name}  T_ls={T_ls:g}y\n'
         f'$t_B$: {tdA:.1f}y → {tdB:.1f}y  (Δ={dt:+.1f}y)',
         fontsize=8, pad=2
     )

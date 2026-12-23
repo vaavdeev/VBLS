@@ -279,8 +279,6 @@ fig.subplots_adjust(left=0.06, right=0.98, top=0.88, bottom=0.10, wspace=0.32)
 # Panel A: M1 vs M2
 a = axes[0]
 
-ci = np.array([0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07])
-a.fill_between(AGES, H4_MEN - ci, H4_MEN + ci, alpha=0.18, color=C_M)
 a.plot(AGES, H4_MEN, 'o-', color=C_M, lw=2.2, ms=7, zorder=5,
        label='HUNT4 data (men, avg)')
 a.plot(AGES_FINE, f1_fine, '--', color=C_VBLS, lw=2.3,
@@ -404,7 +402,7 @@ calibrations = [
     ('Canonical (~77)',   s0_75,  140),
     ('Tls=82 (Norway)',   s0_82,  160),
     ('Tls=85',            s0_85,  160),
-    ('T_max=122 (Cagan)', s0_122, 200),
+    ('T_max=122 (AnAge)', s0_122, 200),
 ]
 
 calib_results = {}
@@ -424,13 +422,13 @@ colors_cal = {
     'Canonical (~77)':   C_75,
     'Tls=82 (Norway)':   C_82,
     'Tls=85':            C_85,
-    'T_max=122 (Cagan)': C_122,
+    'T_max=122 (AnAge)': C_122,
 }
 styles_cal = {
     'Canonical (~77)':   '-',
     'Tls=82 (Norway)':   '--',
     'Tls=85':            '-.',
-    'T_max=122 (Cagan)': ':',
+    'T_max=122 (AnAge)': ':',
 }
 
 fig, axes = plt.subplots(1, 2, figsize=(14, 7))
@@ -439,8 +437,6 @@ fig.subplots_adjust(left=0.07, right=0.97, top=0.88, bottom=0.10, wspace=0.34)
 # Panel A: trajectories by scenario
 a = axes[0]
 
-ci = np.array([0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.07])
-a.fill_between(AGES, H4_MEN - ci, H4_MEN + ci, alpha=0.18, color=C_M)
 a.plot(AGES, H4_MEN, 'o-', color=C_M, lw=2.4, ms=8, zorder=5, label='HUNT4 data (men)')
 
 for name, res in calib_results.items():
@@ -453,11 +449,8 @@ for name, res in calib_results.items():
            styles_cal[name], color=colors_cal[name], lw=2.2,
            label=f'{name}  RMSE={rmse:.3f}')
 
-# Annotation: T_max=122 failure
-a.annotate('T_max=122:\nsmaller DeltaSigma\nbut still fits',
-           xy=(75, 1.0), xytext=(50, 0.78),
-           fontsize=8.5, color=C_122,
-           arrowprops=dict(arrowstyle='->', color=C_122, lw=0.9))
+# The four fitted curves nearly coincide: k and b absorb the level of sigma0
+a.text(27, 0.60, 'The four fitted curves\nnearly coincide', fontsize=8.8, color='#444')
 
 a.set_ylim(0.55, 1.10)
 a.set_xlabel('Age (yr)')

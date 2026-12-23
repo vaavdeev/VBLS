@@ -1,9 +1,9 @@
 # Bertalanffy — Fish growth dynamics: VBLS vs. von Bertalanffy growth function
 
 **Monograph section:** Appendix D.4 (§D.4.1–D.4.8)
-**VBLS prediction tested:** mass-based growth trajectory M(t) with a memory-degraded assimilation term η_abs(t)=exp(−αt), reducing to the classical von Bertalanffy growth function (VBGF) in the limit α→0; three-phase dynamics (growth → peak mass → decline) absent from VBGF.
+**What is compared:** the mass-based growth trajectory M(t) with a decaying assimilation term η_abs(t)=exp(−α_eff·t), which reduces to the classical von Bertalanffy growth function (VBGF) as α_eff→0. Mass then grows, peaks and declines; VBGF has no decline. The data do not separate the two descriptions (App. D.4.7).
 
-**Data source:** ICES DATRAS North Sea International Bottom Trawl Survey (NS-IBTS), 1989–2026, Atlantic cod (*Gadus morhua*), n=21794 individual records. [DATRAS data portal](https://www.ices.dk/data/data-portals/Pages/DATRAS.aspx).
+**Data source:** ICES DATRAS North Sea International Bottom Trawl Survey (NS-IBTS), 1989–2026, Atlantic cod (*Gadus morhua*), 38,993 individual records with age and mass. [DATRAS data portal](https://www.ices.dk/data/data-portals/Pages/DATRAS.aspx).
 
 ---
 
@@ -11,7 +11,8 @@
 
 | File | What it does |
 |---|---|
-| `mass_cod_EN.py` | Main, currently-cited script. Fits the VBLS mass equation (§18.5, eq. 18.2) and the classical VBGF to individual mass-at-age records; produces the three-panel comparison figure. Memory parameter fixed at α = 0.042 yr⁻¹ (independent length-based fit, see below — not fitted to the mass data itself). |
+| `mass_cod_EN.py` | Main, currently-cited script. Fits the VBLS mass equation (§18.5, eq. 18.2) and the classical VBGF to individual mass-at-age records; produces the three-panel comparison figure. The effective rate is fixed at α_eff = 0.042 yr⁻¹, the value of an earlier length-based fit to the same data. Also prints the mass–length allometry (App. D.4.2). |
+| `alpha_profile.py` | What the data allow for α_eff: the best value, the 95% interval and ΔAIC for the length and mass fits, with and without weights (App. D.4.3, D.4.7). Console only. |
 
 ## Data
 
@@ -31,6 +32,7 @@
 
 ```bash
 python mass_cod_EN.py
+python alpha_profile.py
 ```
 
 ## Excluded from this repository

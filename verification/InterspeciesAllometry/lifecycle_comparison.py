@@ -11,7 +11,7 @@
 =================================================================
 VBLS — Comparison of two lifecycle-curve scaling variants
 
-Variant A: scaled by T_max (biological maximum)
+Variant A: scaled by T_max (adopted maximum of the species)
 Variant B: scaled by T_ls  (mean lifespan)
 
 Scaling: consistent time rescaling of the human calibration (Section 17.1.1):
@@ -57,7 +57,8 @@ Y0 = [0.10, 0.01, 0.96, 0.99]
 
 # ── Species: (name, T_max, T_ls, source) ─────────────────────────────────────
 # T_ls  — mean lifespan under controlled captive conditions
-# T_max — verified biological maximum
+# T_max — adopted maximum of the species (AnAge Build 14 gives other values for the dog,
+#         chimpanzee and elephant: 27.0, 68.0 and 79.6 yr)
 SPECIES = [
     ("Mouse",       4.0,   2.0,  "AnAge / lab"),
     ("Rat",         3.8,   2.5,  "AnAge / lab"),
@@ -173,7 +174,7 @@ for row_variant, (res, variant_label, T_key, color) in enumerate([
         delta = (td - T_scale)/T_scale*100
         ax.set_title(
             f'{name}  ({variant_label})\n'
-            f'T={T_scale:.0f}y → t_B={td:.1f}y  ({delta:+.0f}%)',
+            f'T={T_scale:g}y → t_B={td:.1f}y  ({delta:+.0f}%)',
             fontsize=8, pad=2
         )
         ax.set_xlim(0, max(td, T_scale)*1.08)

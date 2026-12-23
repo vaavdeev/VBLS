@@ -36,9 +36,10 @@ Identification problem (key limitation):
     α cannot be identified from cross-sectional age data alone.
     With data covering only ages 1–13 (52% of the 25-yr lifespan),
     fitting α jointly with β produces near-singular solutions (β ≈ α).
-    Solution adopted here: α is FIXED at the value obtained from a
+    Solution adopted here: α is FIXED at 0.042 yr⁻¹, the value of an earlier
     length-based VBLS fit to the same DATRAS data, not from an independent
-    source (free-α optimization converged to α = 0.042 ± 0.085 yr⁻¹).
+    source. With α free the weighted length fit gives 0.047 yr⁻¹, with a 95%
+    interval of 0–0.13 yr⁻¹ (alpha_profile.py).
     Only {M_∞, β, t₀} are fitted to mass data.
 
 Three panels:
@@ -49,8 +50,8 @@ Three panels:
 References:
     Clarke & Johnston (1999) J. Anim. Ecol.     — metabolic exponent χ ≈ 0.79 (teleosts)
     Jakobsen & Ajiad (1999); ICES AFWG 2023     — cod growth parameters
-    Francis (1988) Can. J. Fish. Aquat. Sci.    — tag-recapture: older fish of same
-                                                   length grow slower (qualitative support)
+    Francis (1988) Can. J. Fish. Aquat. Sci.    — tagging vs age–length data: a dependence
+                                                   of growth on age at equal size is not established
     von Bertalanffy (1957) Q. Rev. Biol.        — original VBGF
 """
 
@@ -77,8 +78,8 @@ DATA_FILE  = os.path.join(
 )
 OUT_FILE   = os.path.join(SCRIPT_DIR, 'mass_cod_EN.png')
 
-# α fixed at the value from an independent length-based VBLS fit to the
-# same DATRAS data (free-α optimization converged to α = 0.042 yr⁻¹).
+# α fixed at the value of an earlier length-based VBLS fit to the same
+# DATRAS data; what the data allow is shown by alpha_profile.py.
 # α is NOT fitted to mass data — see identification-problem note above.
 ALPHA_FIXED = 0.042          # [yr⁻¹]  η_abs degradation rate
 ALPHA_SOURCE = 'the length-based VBLS fit to the same DATRAS data'
@@ -99,8 +100,10 @@ df = df_raw[
 ].copy()
 df['Mass_kg'] = df['IndividualWeight'] / 1000.0    # grams → kilograms
 
-# LengthClass is in cm (DATRAS NS-IBTS format)
-df_wl = df[df['LengthClass'].between(5, 130)].copy()   # plausible range
+# Units of LengthClass (DATRAS): cm for LengthCode 1 and 5, mm for LengthCode '.' and 0
+df['Length_cm'] = np.where(df['LengthCode'].astype(str).str.strip().isin(['.', '0']),
+                           df['LengthClass'] / 10.0, df['LengthClass'])
+df_wl = df[df['Length_cm'].between(5, 160)].copy()     # plausible range, cm
 df_wl = df_wl[df_wl['Mass_kg'] > 0.005].copy()         # > 5 g
 
 N_TOTAL = len(df)
@@ -130,11 +133,11 @@ for _, row in stat.iterrows():
 print("  (* = used in model fit)")
 
 # ─────────────────────────────────────────────────────────────────────
-# 2. MASS-LENGTH ALLOMETRY  W ~ a · L^b  (Panel D)
-#    LengthClass in cm, Mass_kg in kg; convert to grams for standard fit.
+# 2. MASS-LENGTH ALLOMETRY  W ~ a · L^b  (Appendix D.4.2; console only)
+#    Length in cm, Mass_kg in kg; convert to grams for standard fit.
 # ─────────────────────────────────────────────────────────────────────
 df_wl['W_g'] = df_wl['Mass_kg'] * 1000.0
-logL = np.log(df_wl['LengthClass'].values)
+logL = np.log(df_wl['Length_cm'].values)
 logW = np.log(df_wl['W_g'].values)
 
 b_slope, b_intercept, b_r, _, b_se = linregress(logL, logW)
@@ -164,7 +167,7 @@ def vbgf_mass(t, M_inf, beta, t0):
 
 def vbls_mass_constrained(t, M_inf, beta, t0, alpha=ALPHA_FIXED):
     """
-    VBLS mass growth with α fixed from independent data.
+    VBLS mass growth with α fixed (ALPHA_FIXED, not fitted to mass).
     Analytical solution of dM/dt = H·exp(−α·t)·M^(2/3) − k·M.
     Fitted parameters: {M_inf, beta, t0}.  α = ALPHA_FIXED (not fitted).
     """
@@ -296,8 +299,8 @@ print(f"{'─'*60}")
 # ─────────────────────────────────────────────────────────────────────
 # 5. OBSERVED GROWTH RATE  ΔM/Δage  from data
 #    Finite difference of mean mass between adjacent age classes.
-#    This is the PRIMARY observable signal: VBLS predicts faster
-#    deceleration of dM/dt than VBGF — visible within the data range.
+#    VBLS predicts faster deceleration of dM/dt than VBGF; within the data
+#    range the difference between the models is smaller than the errors.
 # ─────────────────────────────────────────────────────────────────────
 stat_sorted = stat.sort_values('Age').reset_index(drop=True)
 
@@ -396,7 +399,7 @@ if np.isfinite(t_star):
     ax_A.axvline(t_star, color=GREEN, lw=1.2, ls=':', alpha=0.80)
     ax_A.scatter([t_star], [M_star], s=100, color=GREEN, zorder=8, marker='*')
     ax_A.text(t_star + 0.25, M_star + 0.8,
-              f't* = {t_star:.1f} yr\nM* = {M_star:.1f} kg  (predicted)',
+              f't* = {t_star:.1f} yr\nM* = {M_star:.1f} kg  (extrapolation)',
               color=GREEN, fontsize=8.5, va='bottom')
 
 # Model curves
@@ -447,7 +450,7 @@ ax_A.text(0.98, 0.05, info, transform=ax_A.transAxes,
 p_data = mpatches.Patch(color=SHADE_DATA, alpha=0.7,
                          label=f'Data range  (ages 1–{int(t_dat_end)} yr)')
 p_pred = mpatches.Patch(color=SHADE_PRED, alpha=0.7,
-                         label=f'VBLS prediction only  (ages {int(t_dat_end)+1}–{T_LIFESPAN} yr)')
+                         label=f'Extrapolation  (ages {int(t_dat_end)+1}–{T_LIFESPAN} yr)')
 
 handles, labels = ax_A.get_legend_handles_labels()
 ax_A.legend(handles + [p_data, p_pred], labels + [p_data.get_label(), p_pred.get_label()],
@@ -468,11 +471,11 @@ ax_A.set_title(
 # ════════════════════════════════════════════════════════════════════
 # Panel B — Mass growth rate: OBSERVED ΔM/Δage + model predictions
 #
-# This is the primary observable VBLS signal within the data range.
 # VBLS adds η_abs(t) decay as a second mechanism slowing growth,
 # on top of the geometric saturation already present in VBGF.
 # The result: growth rate decelerates FASTER in VBLS than in VBGF.
-# This difference grows with age and is visible in the data.
+# This difference grows with age; within the data range it is smaller
+# than the errors.
 # The mass decline (dM/dt < 0) follows as a further extrapolation beyond data.
 # ════════════════════════════════════════════════════════════════════
 ax_B = fig.add_subplot(gs[1, 0])
@@ -493,7 +496,7 @@ ax_B.plot(t_full, dM_g_full, color=BLUE,  lw=2.0, ls='--',
 ax_B.plot(t_full, dM_v_full, color=GREEN, lw=2.5,
           label='VBLS:  geometric + η_abs decay  (faster deceleration)')
 
-# Observed ΔM/Δage — PRIMARY EMPIRICAL TEST of growth rate deceleration
+# Observed ΔM/Δage
 ax_B.errorbar(obs_age_mid, obs_dM, yerr=obs_dM_se,
               fmt='D', ms=7, color='#c62828',
               ecolor='#c62828', elinewidth=1.2, capsize=4, zorder=10,
@@ -510,25 +513,20 @@ if neg_mask.any():
               color=GREEN, style='italic',
               bbox=dict(boxstyle='round,pad=0.3', fc=BG, ec=GRID_C, alpha=0.9))
 
-# Annotate the gap between model predictions at the data boundary
-mid_t   = t_dat_end - 1.5
-y_g_mid = float(dmdt_vbgf(np.array([mid_t]), *popt_g)[0])
-y_v_mid = float(dmdt_vbls(np.array([mid_t]), *popt_v, ALPHA_FIXED)[0])
-if y_g_mid - y_v_mid > 0.1:
-    ax_B.annotate('',
-        xy=(mid_t, y_v_mid), xytext=(mid_t, y_g_mid),
-        arrowprops=dict(arrowstyle='<->', color='#c62828', lw=1.5))
-    ax_B.text(mid_t + 0.25, 0.5*(y_g_mid + y_v_mid),
-              'η_abs\neffect', color='#c62828', fontsize=8.0, va='center')
+y_g_end = float(dmdt_vbgf(np.array([t_dat_end]), *popt_g)[0])
+y_v_end = float(dmdt_vbls(np.array([t_dat_end]), *popt_v, ALPHA_FIXED)[0])
+print(f"\nModel dM/dt at age {t_dat_end:.0f} yr:  VBGF {y_g_end:.2f},  VBLS {y_v_end:.2f} kg/yr  "
+      f"({100 * (y_v_end / y_g_end - 1):+.0f}%)")
 
 ax_B.set_xlabel('Age (years)', fontsize=10)
 ax_B.set_ylabel('Mass growth rate  dM/dt  (kg/yr)', fontsize=10)
 ax_B.set_xlim(-0.3, T_LIFESPAN + 0.5)
+ax_B.set_ylim(-1.7, 4.1)
 ax_B.grid(True, alpha=0.5)
 ax_B.legend(fontsize=8.5, loc='upper right')
 ax_B.set_title(
     'B — Observed vs. predicted growth rate\n'
-    'VBLS: η_abs decay → faster deceleration than VBGF within data range',
+    'VBLS: η_abs decay → faster deceleration than VBGF',
     fontsize=10, loc='left', pad=5
 )
 

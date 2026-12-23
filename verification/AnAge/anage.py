@@ -189,6 +189,30 @@ for order, grp in sorted(filt.groupby('Order'), key=lambda x: -len(x[1])):
         print(f"  {order:22s}: n={len(grp):3d}  median={rb_o.median():.1f}  "
               f"log-std={lrb_o.std():.3f}")
 
+print('\n=== TEST 3 within orders (base sample, orders with n >= 5; Section D.5.3) ===')
+_sxx = _sxy = _syy = _rss = 0.0
+_n = _k = 0
+for order, grp in sorted(base.groupby('Order'), key=lambda x: -len(x[1])):
+    if len(grp) < 5:
+        continue
+    _x, _y = np.log10(grp['PM'].values), np.log10(grp['Maximum longevity (yrs)'].values)
+    _fit = stats.linregress(_x, _y)
+    print(f"  {order:22s}: n={len(grp):3d}  p_scale={_fit.slope:+.2f}±{_fit.stderr:.2f}")
+    _dx, _dy = _x - _x.mean(), _y - _y.mean()
+    _sxx, _sxy, _syy = _sxx + (_dx**2).sum(), _sxy + (_dx * _dy).sum(), _syy + (_dy**2).sum()
+    _rss += ((_dy - _fit.slope * _dx)**2).sum()
+    _n, _k = _n + len(grp), _k + 1
+_b = _sxy / _sxx
+_rss0 = _syy - _b * _sxy
+_F = (_rss0 - _rss) / (_k - 1) / (_rss / (_n - 2 * _k))
+print(f"  common slope within {_k} orders (n={_n}): {_b:+.3f}±{np.sqrt(_rss0 / (_n - _k - 1) / _sxx):.3f}")
+print(f"  equal slopes: F({_k - 1}, {_n - 2 * _k}) = {_F:.2f}, p = {stats.f.sf(_F, _k - 1, _n - 2 * _k):.2f}")
+
+print('\n=== Spread of the invariant: species left out by the tighter filter and species kept (Section D.5.3) ===')
+_out = lrb_b[~base.index.isin(filt.index)]
+print(f"  log-std: left out {_out.std():.3f} (n={len(_out)}), kept {lrb_f.std():.3f} (n={len(lrb_f)}); "
+      f"Levene test p = {stats.levene(_out, lrb_f).pvalue:.2f}")
+
 print('\n=== Familiar species ===')
 for (g, s), name, en in [(('Mus','musculus'), 'Mouse', 'Mouse'),
                           (('Rattus','norvegicus'), 'Rat', 'Rat'),
@@ -221,7 +245,7 @@ def scatter_orders(ax, x_col, y_col, df_main, df_bats=None, annotate=True):
 def order_legend(ax):
     handles = [
         Line2D([0], [0], marker='o', color='w', markerfacecolor=c, ms=8, label=o)
-        for o, c in list(ORDER_COLORS.items())[:6]
+        for o, c in list(ORDER_COLORS.items())[:6] if o != 'Chiroptera'
     ]
     handles += [Line2D([0], [0], marker='^', color='w',
                         markerfacecolor='#8e44ad', ms=8, label='Chiroptera')]
@@ -304,8 +328,8 @@ for (g, s), name, col in zip(
     if len(row):
         rv = float(np.log10(row['Rubner'].values[0]))
         ax[3].axvline(rv, color=col, lw=1.8, ls='--', alpha=0.85)
-        ax[3].text(rv + 0.04, 28 - ['Mouse','Rat','Human','Elephant'].index(name) * 5.5,
-                   name, fontsize=8, color=col)
+        ax[3].text(rv - 0.015, 54, name, fontsize=8, color=col, rotation=90, ha='right', va='bottom')
+ax[3].set_ylim(0, 92)
 ax[3].text(0.97, 0.97,
            f'VBLS: T_max x P/M = const\n\n'
            f'Base N={len(base)}:\n'
