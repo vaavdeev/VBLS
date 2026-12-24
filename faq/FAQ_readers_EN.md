@@ -2,7 +2,7 @@
 
 # Frequently Asked Questions about VBLS
 
-This document collects the questions that typically come up on a first reading of the monograph *Viability Boundaries of Living Systems: A Phenomenological Thermodynamic Theory* — together with answers. Sections follow the structure of the monograph; each answer points to the relevant section for a fuller treatment.
+This document collects the questions that typically come up on a first reading of the monograph *Boundaries: A Phenomenological Theory of the Viability Boundaries of Living Systems* — together with answers. Sections follow the structure of the monograph; each answer points to the relevant section for a fuller treatment.
 
 ---
 

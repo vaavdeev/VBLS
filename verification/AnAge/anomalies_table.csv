@@ -30,7 +30,7 @@ Pteropus;giganteus;Indian flying fox;Mammalia;Chiroptera;0.562;44.0;11.023;3.992
 Zenaida;macroura;Mourning dove;Aves;Columbiformes;0.123;31.3;7.914;3.955;0.597;—;—
 Larus;argentatus;Herring gull;Aves;Charadriiformes;1.0;49.0;12.498;3.921;0.593;—;—
 Eptesicus;fuscus;Big brown bat;Mammalia;Chiroptera;0.013;19.0;4.872;3.899;0.591;sigma0_eff down + nu0_eff down (interpretation);"Hibernation: nu0_eff = nu0 (1 - f_hib); f_hib ~ 0.45 assumed (not measured for this species), a factor of at most 1.8 out of 3.9"
-Homo;sapiens;Human;Mammalia;Primates;70.0;122.5;31.561;3.881;0.589;Phi_cap up (cultural);"Medicine repairs from outside (Phi_cap up), not the own restoration rho; damage from external causes is outside the base model"
+Homo;sapiens;Human;Mammalia;Primates;70.0;122.5;31.561;3.881;0.589;Phi_cap up (cultural);"Medicine repairs from outside (Phi_cap up), not the organism's own restoration rho; damage from external causes is outside the base model"
 Melopsittacus;undulatus;Budgerigar;Aves;Psittaciformes;0.025;21.0;5.601;3.749;0.574;—;—
 Erithacus;rubecula;European robin;Aves;Passeriformes;0.018;19.3;5.179;3.726;0.571;—;—
 Macrotus;californicus;California leaf-nosed bat;Mammalia;Chiroptera;0.012;17.0;4.738;3.588;0.555;—;—

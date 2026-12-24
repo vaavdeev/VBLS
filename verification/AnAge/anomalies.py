@@ -131,7 +131,7 @@ ANOMALY_INTERP = {
     ),
     'Homo': (
         'Phi_cap up (cultural)',
-        'Medicine repairs from outside (Phi_cap up), not the own restoration rho; '
+        'Medicine repairs from outside (Phi_cap up), not the organism\'s own restoration rho; '
         'damage from external causes is outside the base model'
     ),
     'Tachyglossus': (

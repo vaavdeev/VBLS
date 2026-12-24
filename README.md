@@ -1,6 +1,6 @@
 # VBLS — Viability Boundaries of Living Systems
 
-Supplementary materials for the monograph **Viability Boundaries of Living Systems: A Phenomenological Thermodynamic Theory** (Vasiliy Avdeev, 2026), establishing a testable boundary between living and non-living matter through a phenomenological thermodynamic theory in the tradition of Bauer and Prigogine.
+Supplementary materials for the monograph **Boundaries: A Phenomenological Theory of the Viability Boundaries of Living Systems** (Vasiliy Avdeev, 2026), establishing a testable boundary between living and non-living matter through a phenomenological thermodynamic theory in the tradition of Bauer and Prigogine.
 
 Monograph on Zenodo — these DOIs always resolve to the current version:
 English — [10.5281/zenodo.21339795](https://doi.org/10.5281/zenodo.21339795) ·
@@ -21,7 +21,7 @@ Each folder has its own `README.md` with full detail.
 
 If you use these materials, please cite the monograph:
 
-Avdeev, V. (2026). *Viability Boundaries of Living Systems: A Phenomenological Thermodynamic Theory*. Zenodo. https://doi.org/10.5281/zenodo.21339795
+Avdeev, V. (2026). *Boundaries: A Phenomenological Theory of the Viability Boundaries of Living Systems*. Zenodo. https://doi.org/10.5281/zenodo.21339795
 
 ## License
 

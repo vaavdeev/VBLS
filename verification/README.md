@@ -1,7 +1,7 @@
 # VBLS — Verification Scripts
 
 Supplementary materials for the monograph
-**Viability Boundaries of Living Systems: A Phenomenological Thermodynamic Theory**
+**Boundaries: A Phenomenological Theory of the Viability Boundaries of Living Systems**
 Vasiliy Avdeev, 2026
 
 All scripts require Python 3.9+ with NumPy, SciPy, Matplotlib, Pandas.
@@ -39,7 +39,7 @@ Each folder has its own `README.md` with the exact script→figure mapping and r
 
 If you use these scripts, please cite the monograph:
 
-Avdeev, V. (2026). *Viability Boundaries of Living Systems: A Phenomenological Thermodynamic Theory*. Zenodo. https://doi.org/10.5281/zenodo.20161329
+Avdeev, V. (2026). *Boundaries: A Phenomenological Theory of the Viability Boundaries of Living Systems*. Zenodo. https://doi.org/10.5281/zenodo.21339795
 
 ## License
 
