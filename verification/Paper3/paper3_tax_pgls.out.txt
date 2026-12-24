@@ -1,0 +1,60 @@
+Paper 3 — taxonomic phylogenetic control (AnAge Build 14; quality != low)
+R 4.6.1; ape 5.8.1; nlme 3.1.169; seed 20261011; 25 random resolutions per set
+
+==================== Aves  n=167 ====================
+  orders 21, families 55, genera 129
+  OLS  S        -0.1401 +- 0.0185  (p=2.5e-12)
+  PGLS on the taxonomic proxy (resolution 1):
+    S         -0.1125 +- 0.0244  (p=7.9e-06)  lambda=0.647 
+    a         +0.1996 +- 0.0199  (p=8.2e-19)  lambda=0.229 
+    chi       +0.6909 +- 0.0111  (p=1.4e-116)  lambda=0.718 
+    b1 + b2   +0.2244 +- 0.0496  (p=1.2e-05)  lambda=0.224 
+  over 25 random resolutions:
+    S        median -0.1065  range [-0.1276, -0.0830]  sd 0.0137  median SE 0.0245  median lambda 0.513
+    b1 + b2  median +0.1932  range [+0.1577, +0.2378]
+  nested random intercepts (1 | Order/Family/Genus), ML:
+    logR  slope -0.0872 +- 0.0273  (p=2.8e-03)
+    logT  slope +0.2165 +- 0.0221  (p=7.9e-12)
+    logP  slope +0.6965 +- 0.0135  (p=4.1e-36)
+    b1 + b2  +0.2195 +- 0.0473  (b1 +0.0176, b2 +0.2019)
+
+==================== Mammalia excl. Chiroptera  n=318 ====================
+  orders 23, families 85, genera 247
+  OLS  S        -0.0590 +- 0.0122  (p=2.1e-06)
+  PGLS on the taxonomic proxy (resolution 1):
+    S         -0.1046 +- 0.0158  (p=1.4e-10)  lambda=0.890 
+    a         +0.1536 +- 0.0125  (p=1.7e-28)  lambda=0.935 
+    chi       +0.7393 +- 0.0114  (p=8.7e-185)  lambda=0.914 
+    b1 + b2   +0.1211 +- 0.0202  (p=6.0e-09)  lambda=0.931 
+  over 25 random resolutions:
+    S        median -0.1008  range [-0.1360, -0.0893]  sd 0.0118  median SE 0.0152  median lambda 0.784
+    b1 + b2  median +0.1242  range [+0.0940, +0.1471]
+  nested random intercepts (1 | Order/Family/Genus), ML:
+    logR  slope -0.1168 +- 0.0161  (p=4.2e-10)
+    logT  slope +0.1426 +- 0.0136  (p=4.8e-16)
+    logP  slope +0.7313 +- 0.0120  (p=1.8e-62)
+    b1 + b2  +0.1170 +- 0.0211  (b1 -0.1008, b2 +0.2179)
+
+==================== Mammalia  n=350 ====================
+  orders 24, families 93, genera 268
+  OLS  S        -0.0896 +- 0.0125  (p=3.8e-12)
+  PGLS on the taxonomic proxy (resolution 1):
+    S         -0.1151 +- 0.0143  (p=1.1e-14)  lambda=0.836 
+    a         +0.1589 +- 0.0119  (p=3.2e-33)  lambda=0.889 
+    chi       +0.7232 +- 0.0103  (p=3.2e-208)  lambda=0.912 
+    b1 + b2   +0.1156 +- 0.0208  (p=5.7e-08)  lambda=0.875 
+  over 25 random resolutions:
+    S        median -0.1102  range [-0.1315, -0.0828]  sd 0.0124  median SE 0.0152  median lambda 0.843
+    b1 + b2  median +0.1171  range [+0.0898, +0.1442]
+  nested random intercepts (1 | Order/Family/Genus), ML:
+    logR  slope -0.1207 +- 0.0156  (p=2.4e-11)
+    logT  slope +0.1418 +- 0.0133  (p=4.7e-17)
+    logP  slope +0.7329 +- 0.0115  (p=6.8e-71)
+    b1 + b2  +0.1100 +- 0.0210  (b1 -0.1224, b2 +0.2325)
+
+Birds minus mammals (excl. Chiroptera), nested random intercepts (SE in quadrature):
+  delta +0.0296 +- 0.0317
+  chi   -0.0347 +- 0.0180
+  a     +0.0739 +- 0.0259
+
+PGLS on real trees for Mammalia excl. Chiroptera: paper3_pgls_trees.out.txt

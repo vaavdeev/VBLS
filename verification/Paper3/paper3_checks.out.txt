@@ -1,0 +1,320 @@
+====================================================================================================
+1. DATA (AnAge Build 14)
+====================================================================================================
+records in file: 4646; data-quality 'low' in file: 504
+records with body mass, maximum longevity and metabolic rate: 547; of them with quality 'low': 0
+duplicated binomials among them: 0
+records by class: Mammalia 350, Aves 167, Amphibia 16, Reptilia 14
+  Mammalia                   n=350  origin: {'captivity': 333, 'wild': 14, 'unknown': 3}
+                                    sample size: {'small': 157, 'medium': 118, 'large': 52, 'tiny': 22, 'huge': 1}
+                                    quality: {'acceptable': 306, 'high': 37, 'questionable': 7}
+                                    orders 24, families 93, genera 268
+  Mammalia excl. Chiroptera  n=318  origin: {'captivity': 313, 'wild': 3, 'unknown': 2}
+                                    sample size: {'small': 150, 'medium': 100, 'large': 46, 'tiny': 21, 'huge': 1}
+                                    quality: {'acceptable': 276, 'high': 35, 'questionable': 7}
+                                    orders 23, families 85, genera 247
+  Aves                       n=167  origin: {'wild': 124, 'captivity': 27, 'unknown': 16}
+                                    sample size: {'medium': 102, 'small': 32, 'large': 27, 'tiny': 6}
+                                    quality: {'acceptable': 164, 'questionable': 2, 'high': 1}
+                                    orders 21, families 55, genera 129
+
+====================================================================================================
+2. EXPONENTS PER CLASS  (OLS, log10; S = a + chi - 1 = slope of log10(T*P/M) on log10 M)
+====================================================================================================
+set                            n  dec                chi                  a       S (exact SE)       t         p              95% CI   quadSE ratio   r_res
+Mammalia                     350  6.2  +0.7254 +- 0.0081  +0.1850 +- 0.0111  -0.0896 +- 0.0125   -7.20  3.85e-12  [-0.114, -0.065]   0.0137  0.91  -0.186
+Mammalia excl. Chiroptera    318  6.2  +0.7229 +- 0.0088  +0.2180 +- 0.0105  -0.0590 +- 0.0122   -4.83  2.12e-06  [-0.083, -0.035]   0.0136  0.90  -0.202
+Aves                         167  4.5  +0.6524 +- 0.0093  +0.2075 +- 0.0159  -0.1401 +- 0.0185   -7.57  2.49e-12  [-0.177, -0.104]   0.0184  1.01  +0.013
+Reptilia                      14  3.3  +0.7287 +- 0.0728  +0.2307 +- 0.0769  -0.0406 +- 0.0791   -0.51  6.17e-01  [-0.213, +0.132]   0.1059  0.75  -0.443
+Amphibia                      16  2.7  +0.7343 +- 0.1044  +0.0909 +- 0.0956  -0.1748 +- 0.1166   -1.50  1.56e-01  [-0.425, +0.075]   0.1416  0.82  -0.323
+
+  identity check |S - (a + chi - 1)| (must be ~1e-15): Mammalia: 3.6e-16, Mammalia excl. Chiroptera: 2.8e-16, Aves: 8.3e-17, Reptilia: 4.7e-16, Amphibia: 3.9e-16
+  quadrature z (separate standard errors added in quadrature) versus exact z:
+    Mammalia                    quadrature  6.5 sigma   exact  7.2 sigma
+    Mammalia excl. Chiroptera   quadrature  4.3 sigma   exact  4.8 sigma
+    Aves                        quadrature  7.6 sigma   exact  7.6 sigma
+    Reptilia                    quadrature  0.4 sigma   exact  0.5 sigma
+    Amphibia                    quadrature  1.2 sigma   exact  1.5 sigma
+  r_res is the correlation of the residuals of log P and log T about their mass regressions;
+  a negative r_res makes the quadrature error an overestimate, a positive one an underestimate.
+  Fold change of T*P/M across the observed mass range implied by S (10^(|S| * range)):
+    Mammalia                    range 6.18 dex: x3.58
+    Mammalia excl. Chiroptera   range 6.18 dex: x2.32
+    Aves                        range 4.52 dex: x4.30
+    Reptilia                    range 3.31 dex: x1.36
+    Amphibia                    range 2.67 dex: x2.93
+
+====================================================================================================
+3. ORDERS  (OLS within each order; exact SE of S)
+====================================================================================================
+Mammalia orders with n >= 15:
+  order                 n                chi                  a                  S     p(S=0)              95% CI
+  Artiodactyla         19  +0.7557 +- 0.0331  +0.1357 +- 0.0381  -0.1086 +- 0.0516   5.06e-02  [-0.218, +0.000]
+  Carnivora            51  +0.7665 +- 0.0354  +0.1344 +- 0.0225  -0.0990 +- 0.0391   1.45e-02  [-0.178, -0.021]
+  Chiroptera           32  +0.7634 +- 0.0370  +0.1151 +- 0.0474  -0.1215 +- 0.0573   4.23e-02  [-0.238, -0.004]
+  Dasyuromorphia       18  +0.7333 +- 0.0235  +0.1100 +- 0.0353  -0.1567 +- 0.0322   1.71e-04  [-0.225, -0.088]
+  Diprotodontia        19  +0.7377 +- 0.0195  +0.1135 +- 0.0288  -0.1488 +- 0.0285   7.06e-05  [-0.209, -0.089]
+  Primates             24  +0.7899 +- 0.0409  +0.2191 +- 0.0279  +0.0090 +- 0.0512   8.62e-01  [-0.097, +0.115]
+  Rodentia            115  +0.6890 +- 0.0164  +0.1825 +- 0.0232  -0.1286 +- 0.0237   3.34e-07  [-0.176, -0.082]
+  -> S < 0 in 6 of 7 orders; significantly (p < 0.05) in 5
+Aves orders with n >= 10:
+  order                 n                chi                  a                  S     p(S=0)              95% CI
+  Charadriiformes      13  +0.8080 +- 0.0546  +0.2399 +- 0.0853  +0.0479 +- 0.1055   6.59e-01  [-0.184, +0.280]
+  Passeriformes        95  +0.7314 +- 0.0167  +0.2413 +- 0.0349  -0.0272 +- 0.0386   4.83e-01  [-0.104, +0.049]
+  -> S < 0 in 1 of 2 orders; significantly (p < 0.05) in 0
+
+====================================================================================================
+4. WITHIN-TAXON ESTIMATES  (pooled slopes with order or family fixed effects)
+====================================================================================================
+  A fixed effect per taxon removes all between-taxon differences in level (grade shifts);
+  the slopes are then estimated from variation within taxa only.
+  Mammalia                    by Order : groups  24 (with >=2 species:  19, 345 species)  chi_w +0.7240 +- 0.0106  a_w +0.1517 +- 0.0123  S_w -0.1243 +- 0.0146  t=-8.51 p=6.4e-16
+                                        fold change of T*P/M across the full mass range (6.18 dex) at this slope: x5.87
+  Mammalia                    by Family: groups  93 (with >=2 species:  53, 310 species)  chi_w +0.7334 +- 0.0154  a_w +0.0915 +- 0.0176  S_w -0.1751 +- 0.0221  t=-7.93 p=6.9e-14
+  Mammalia excl. Chiroptera   by Order : groups  23 (with >=2 species:  18, 313 species)  chi_w +0.7200 +- 0.0110  a_w +0.1554 +- 0.0127  S_w -0.1246 +- 0.0150  t=-8.29 p=4.0e-15
+                                        fold change of T*P/M across the full mass range (6.18 dex) at this slope: x5.90
+  Mammalia excl. Chiroptera   by Family: groups  85 (with >=2 species:  50, 283 species)  chi_w +0.7323 +- 0.0157  a_w +0.0879 +- 0.0173  S_w -0.1798 +- 0.0221  t=-8.15 p=2.3e-14
+  Aves                        by Order : groups  21 (with >=2 species:  13, 159 species)  chi_w +0.7322 +- 0.0136  a_w +0.2377 +- 0.0254  S_w -0.0301 +- 0.0289  t=-1.04 p=3.0e-01
+                                        fold change of T*P/M across the full mass range (4.52 dex) at this slope: x1.37
+  Aves                        by Family: groups  55 (with >=2 species:  31, 143 species)  chi_w +0.7098 +- 0.0206  a_w +0.2074 +- 0.0433  S_w -0.0828 +- 0.0476  t=-1.74 p=8.5e-02
+
+  Sensitivity of the within-taxon sums to error in log10 M (placement A, shared error).
+  Removing taxon means removes true mass variance but not error variance, so the reliability
+  within taxa, L_w = 1 - s_u^2 / Var_w(log10 M), is lower than across all species.
+  Bias of S_w from an error of sd s_u, if the true exponents were complementary: -(1 - L_w).
+  Mammalia                    by Order : Var_w(log10 M) 0.469 (all species 1.329); error sd needed for S_w = -0.124: 0.242 dex; bias at s_u=0.050: -0.005, s_u=0.080: -0.014, s_u=0.120: -0.031, s_u=0.165: -0.058
+  Mammalia                    by Family: Var_w(log10 M) 0.180 (all species 1.329); error sd needed for S_w = -0.175: 0.177 dex; bias at s_u=0.050: -0.014, s_u=0.080: -0.036, s_u=0.120: -0.080, s_u=0.165: -0.151
+  Mammalia excl. Chiroptera   by Order : Var_w(log10 M) 0.469 (all species 1.294); error sd needed for S_w = -0.125: 0.242 dex; bias at s_u=0.050: -0.005, s_u=0.080: -0.014, s_u=0.120: -0.031, s_u=0.165: -0.058
+  Mammalia excl. Chiroptera   by Family: Var_w(log10 M) 0.189 (all species 1.294); error sd needed for S_w = -0.180: 0.184 dex; bias at s_u=0.050: -0.013, s_u=0.080: -0.034, s_u=0.120: -0.076, s_u=0.165: -0.144
+  Aves                        by Order : Var_w(log10 M) 0.189 (all species 0.708); error sd needed for S_w = -0.030: 0.075 dex; bias at s_u=0.050: -0.013, s_u=0.080: -0.034, s_u=0.120: -0.076, s_u=0.165: -0.144
+  Aves                        by Family: Var_w(log10 M) 0.065 (all species 0.708); error sd needed for S_w = -0.083: 0.073 dex; bias at s_u=0.050: -0.039, s_u=0.080: -0.099, s_u=0.120: -0.223, s_u=0.165: -0.421
+
+====================================================================================================
+5. COVARIANCE OF a WITH chi ACROSS MAMMALIAN ORDERS  (complementarity requires slope -1)
+====================================================================================================
+  orders: 7  slope +0.161 +- 0.569  (df 5)  r +0.126
+  95% CI [-1.30, +1.62]
+  p(slope = 0)  = 0.788
+  p(slope = -1) = 0.097
+  spread of chi across orders: variance 0.00103 (sd 0.0321); mean sampling variance of chi 0.00094
+  -> share of the observed spread due to sampling error: 0.91; reliability of the spread ~ 0.09
+  With few orders and a narrow spread of chi, the slope across orders is weakly determined;
+  the per-order sums S (section 3) and the within-order sums (section 4) carry the test.
+
+====================================================================================================
+6. BIRD-MAMMAL CONTRAST  (independent samples; complementarity requires Delta a = -Delta chi)
+====================================================================================================
+  Aves minus Mammalia excl. Chiroptera:
+    Delta chi = -0.0706 +- 0.0127  (z -5.5)
+    Delta a   = -0.0105 +- 0.0190  required +0.0706; shortfall -0.0811 +- 0.0229
+    Delta S   = -0.0811 +- 0.0222  (z -3.7)
+  Aves minus Mammalia:
+    Delta chi = -0.0731 +- 0.0123  (z -5.9)
+    Delta a   = +0.0226 +- 0.0194  required +0.0731; shortfall -0.0505 +- 0.0230
+    Delta S   = -0.0505 +- 0.0223  (z -2.3)
+
+====================================================================================================
+7. MEASUREMENT ERROR IN log10 M  (classical error u, independent of everything else)
+====================================================================================================
+  Errors in P and T_max enter only the responses and do not bias a, chi or S.
+  Error in log10 M attenuates a slope by the reliability L = Var(true)/Var(observed).
+  Three placements of the error, each assuming the true exponents are complementary:
+    A  shared: the same recorded mass is wrong for both regressions;  L = a + chi
+    B  only the longevity regression is affected;                   L = a / (1 - chi)
+    C  only the metabolic regression is affected;                   L = chi / (1 - a)
+  Required error sd = sqrt((1 - L) * Var(log10 M)). The error alone would leave a residual
+  variance of at least b_obs^2 (1 - L) / L * Var(log10 M) about the affected regression.
+
+  Mammalia (n=350, Var(log10 M)=1.3288, residual sd: log P 0.174, log T 0.238 dex)
+    A: L=0.910  error sd 0.345 dex (x2.21)  implied residual sd of log P >= 0.262 dex vs observed 0.174  -> inconsistent
+    B: L=0.674  error sd 0.658 dex (x4.55)  implied residual sd of log T >= 0.148 dex vs observed 0.238  -> not excluded by scatter
+    C: L=0.890  error sd 0.382 dex (x2.41)  implied residual sd of log P >= 0.294 dex vs observed 0.174  -> inconsistent
+
+  Mammalia excl. Chiroptera (n=318, Var(log10 M)=1.2941, residual sd: log P 0.177, log T 0.212 dex)
+    A: L=0.941  error sd 0.276 dex (x1.89)  implied residual sd of log P >= 0.206 dex vs observed 0.177  -> inconsistent
+    B: L=0.787  error sd 0.525 dex (x3.35)  implied residual sd of log T >= 0.129 dex vs observed 0.212  -> not excluded by scatter
+    C: L=0.925  error sd 0.313 dex (x2.05)  implied residual sd of log P >= 0.235 dex vs observed 0.177  -> inconsistent
+
+  Aves (n=167, Var(log10 M)=0.7081, residual sd: log P 0.100, log T 0.172 dex)
+    A: L=0.860  error sd 0.315 dex (x2.07)  implied residual sd of log P >= 0.222 dex vs observed 0.100  -> inconsistent
+    B: L=0.597  error sd 0.534 dex (x3.42)  implied residual sd of log T >= 0.143 dex vs observed 0.172  -> not excluded by scatter
+    C: L=0.823  error sd 0.354 dex (x2.26)  implied residual sd of log P >= 0.254 dex vs observed 0.100  -> inconsistent
+
+  Simulation check of placement A (2000 replicates, seed 20261011): true exponents complementary,
+  no intrinsic scatter, the required error added to log10 M.
+    Mammalia excl. Chiroptera   mean S -0.0584 (sd 0.0125; data -0.0590);  residual sd of log P from the error alone 0.205 dex (bound 0.206; observed total 0.177)
+    Aves                        mean S -0.1380 (sd 0.0239; data -0.1401);  residual sd of log P from the error alone 0.220 dex (bound 0.222; observed total 0.100)
+
+  A mass-dependent bias in recorded metabolic rate, P_rec = P * M^k, shifts chi and S by k;
+  a bias that is constant within a class changes intercepts only and leaves chi, a and S intact.
+  Bias exponent k needed to produce the observed S alone (k = S), as a fold change of the bias:
+    Mammalia                    k = -0.0896:  across +-1 sd of log10 M (2.31 dex) x1.61;  across the full range (6.2 dex) x3.58
+    Mammalia excl. Chiroptera   k = -0.0590:  across +-1 sd of log10 M (2.28 dex) x1.36;  across the full range (6.2 dex) x2.32
+    Aves                        k = -0.1401:  across +-1 sd of log10 M (1.68 dex) x1.72;  across the full range (4.5 dex) x4.30
+
+  Benchmark: two body-mass fields of AnAge for the same species
+  ('Body mass (g)' accompanies the metabolic record; 'Adult weight (g)' is the adult mass):
+    Mammalia                    n=350  mean +0.040  sd 0.160 dex  median |diff| 0.076 dex  share |diff|>0.3 dex 0.060
+    Mammalia excl. Chiroptera   n=318  mean +0.041  sd 0.165 dex  median |diff| 0.077 dex  share |diff|>0.3 dex 0.063
+    Aves                        n=167  mean +0.018  sd 0.079 dex  median |diff| 0.038 dex  share |diff|>0.3 dex 0.006
+
+====================================================================================================
+8. LONGEVITY EXPONENT WITH THE 'ADULT WEIGHT' FIELD  (chi keeps the mass of the metabolic record)
+====================================================================================================
+  Mammalia                    n=350  a(adult weight) +0.1795 +- 0.0106  a(body mass) +0.1850 +- 0.0111  a_aw + chi - 1 = -0.0951 (quadrature SE 0.0134)
+  Mammalia excl. Chiroptera   n=318  a(adult weight) +0.2093 +- 0.0101  a(body mass) +0.2180 +- 0.0105  a_aw + chi - 1 = -0.0677 (quadrature SE 0.0133)
+  Aves                        n=167  a(adult weight) +0.2094 +- 0.0158  a(body mass) +0.2075 +- 0.0159  a_aw + chi - 1 = -0.1383 (quadrature SE 0.0184)
+
+====================================================================================================
+9. S WITH DATA-QUALITY COVARIATES  (log10(T*P/M) ~ log10 M + origin + sample size + quality)
+====================================================================================================
+  Mammalia                    n=350  S_adj -0.1221 +- 0.0129  t=-9.50 p=4.0e-19  (covariates: Specimen origin=unknown, Specimen origin=wild, Sample size=huge, Sample size=large, Sample size=small, Sample size=tiny, Data quality=high, Data quality=questionable)
+                                     Specimen origin=unknown        -0.0961 +- 0.1440
+                                     Specimen origin=wild           +0.1707 +- 0.0719
+                                     Sample size=huge               +0.7576 +- 0.2561
+                                     Sample size=large              +0.1130 +- 0.0654
+                                     Sample size=small              -0.1589 +- 0.0328
+                                     Sample size=tiny               -0.1000 +- 0.0577
+                                     Data quality=high              +0.0132 +- 0.0738
+                                     Data quality=questionable      -0.1513 +- 0.0940
+  Mammalia excl. Chiroptera   n=318  S_adj -0.1000 +- 0.0131  t=-7.66 p=2.5e-13  (covariates: Specimen origin=unknown, Specimen origin=wild, Sample size=huge, Sample size=large, Sample size=small, Sample size=tiny, Data quality=high, Data quality=questionable)
+                                     Specimen origin=unknown        -0.1419 +- 0.1677
+                                     Specimen origin=wild           +0.0358 +- 0.1368
+                                     Sample size=huge               +0.7002 +- 0.2480
+                                     Sample size=large              +0.0572 +- 0.0720
+                                     Sample size=small              -0.1425 +- 0.0327
+                                     Sample size=tiny               -0.0901 +- 0.0567
+                                     Data quality=high              +0.0482 +- 0.0787
+                                     Data quality=questionable      -0.1201 +- 0.0902
+  Aves                        n=167  S_adj -0.1654 +- 0.0194  t=-8.55 p=1.0e-14  (covariates: Specimen origin=unknown, Specimen origin=wild, Sample size=large, Sample size=small, Sample size=tiny, Data quality=high, Data quality=questionable)
+                                     Specimen origin=unknown        -0.0178 +- 0.0675
+                                     Specimen origin=wild           -0.0590 +- 0.0462
+                                     Sample size=large              +0.1119 +- 0.0436
+                                     Sample size=small              -0.0918 +- 0.0413
+                                     Sample size=tiny               -0.1851 +- 0.0838
+                                     Data quality=high              -0.0045 +- 0.2002
+                                     Data quality=questionable      -0.2566 +- 0.1373
+
+====================================================================================================
+10. SUBSETS BY SPECIMEN ORIGIN AND DATA QUALITY
+====================================================================================================
+  Mammalia excl. Chir., captivity    n=313  chi +0.7232 +- 0.0088  a +0.2174 +- 0.0105  S -0.0594 +- 0.0124  p=2.4e-06
+  Aves, wild                         n=124  chi +0.6810 +- 0.0101  a +0.2143 +- 0.0183  S -0.1047 +- 0.0211  p=2.2e-06
+  Aves, captivity                    n= 27  chi +0.6207 +- 0.0224  a +0.1515 +- 0.0451  S -0.2278 +- 0.0493  p=1.0e-04
+  Aves, acceptable & medium/large    n=127  chi +0.6515 +- 0.0099  a +0.2178 +- 0.0177  S -0.1307 +- 0.0204  p=2.8e-09
+  Aves, Passeriformes                n= 95  chi +0.7314 +- 0.0167  a +0.2413 +- 0.0349  S -0.0272 +- 0.0386  p=4.8e-01
+  Aves, non-passerines               n= 72  chi +0.6886 +- 0.0160  a +0.1800 +- 0.0293  S -0.1314 +- 0.0340  p=2.5e-04
+
+====================================================================================================
+11. INDEPENDENT COMPILATION: Escala (2022)  (lifespan as compiled there; M in kg, P in kJ/day)
+====================================================================================================
+  rows: mammals 95 (excl. human 94), birds 125; duplicated species names: mammals 0, birds 12
+  Escala mammals excl. human  n= 94  dec 5.9  chi +0.7513 +- 0.0137  a +0.2992 +- 0.0131  S +0.0505 +- 0.0137  t=+3.69 p=3.8e-04  r_res -0.479
+  Escala birds                n=125  dec 4.5  chi +0.6768 +- 0.0139  a +0.2068 +- 0.0092  S -0.1165 +- 0.0186  t=-6.26 p=5.8e-09  r_res +0.264
+  Escala birds, duplicates averaged  n=113  S -0.1160 +- 0.0196
+  Escala: birds minus mammals  Delta chi -0.0745 +- 0.0195  Delta a -0.0924 +- 0.0160  required Delta a +0.0745
+
+  Side by side (S = a + chi - 1, exact SE):
+    Mammalia excl. Chiroptera   AnAge -0.0590 +- 0.0122   |   Escala mammals excl. human  +0.0505 +- 0.0137
+    Aves                        AnAge -0.1401 +- 0.0185   |   Escala birds                -0.1165 +- 0.0186
+
+  Escala, within-order estimates (order = suffix of the Class field):
+    Escala mammals excl. human  orders 15 (>=2 species: 14)  chi_w +0.7135 +- 0.0217  a_w +0.3034 +- 0.0147  S_w +0.0169 +- 0.0188  p=3.7e-01
+    Escala birds                orders 24 (>=2 species: 23)  chi_w +0.7269 +- 0.0214  a_w +0.1943 +- 0.0076  S_w -0.0788 +- 0.0231  p=9.4e-04
+
+====================================================================================================
+12. SPECIES SHARED BY AnAge AND Escala (2022)  (which input changes the sign?)
+====================================================================================================
+  mammals: shared species 51 (excl. Chiroptera: 49)
+    log10 ratios AnAge/Escala: T mean +0.258 sd 0.234; P mean -0.016 sd 0.153; M mean +0.016 sd 0.147
+    slope on log10 M of log(T_AnAge/T_Escala) -0.0954 +- 0.0225 (p=1.0e-04);  of log(P_AnAge/P_Escala) +0.0317 +- 0.0167 (p=0.06)
+    geometric-mean ratio T_AnAge/T_Escala x1.812;  P_AnAge/P_Escala x0.965
+    (with P and M held at one source, the difference between the two S values of that source equals
+     the slope of log(T_AnAge/T_Escala) on log M of that source: a paired test of the lifespan source)
+    T AnAge, P AnAge, M AnAge      n= 49  chi +0.7481 +- 0.0212  a +0.2095 +- 0.0225  S -0.0424 +- 0.0285
+    T Escala, P Escala, M Escala   n= 49  chi +0.7357 +- 0.0216  a +0.3118 +- 0.0111  S +0.0475 +- 0.0178
+    T AnAge, P Escala, M Escala    n= 49  chi +0.7357 +- 0.0216  a +0.2128 +- 0.0231  S -0.0515 +- 0.0312
+    T Escala, P AnAge, M AnAge     n= 49  chi +0.7481 +- 0.0212  a +0.3049 +- 0.0113  S +0.0530 +- 0.0187
+    within orders (fixed effect of the AnAge order):
+      slope of log(T_AnAge/T_Escala) on log10 M -0.1838 +- 0.0443 (p=1.9e-04; orders 11, df 37)
+      T AnAge, P AnAge, M AnAge      S_w -0.1832 +- 0.0473 (p=0.00)
+      T Escala, P Escala, M Escala   S_w -0.0083 +- 0.0337 (p=0.81)
+      T AnAge, P Escala, M Escala    S_w -0.2045 +- 0.0580 (p=0.00)
+      T Escala, P AnAge, M AnAge     S_w +0.0005 +- 0.0328 (p=0.99)
+  birds: shared species 32 (excl. Chiroptera: 32)
+    log10 ratios AnAge/Escala: T mean +0.048 sd 0.181; P mean -0.034 sd 0.066; M mean -0.003 sd 0.036
+    slope on log10 M of log(T_AnAge/T_Escala) +0.0135 +- 0.0364 (p=7.1e-01);  of log(P_AnAge/P_Escala) -0.0067 +- 0.0133 (p=0.62)
+    geometric-mean ratio T_AnAge/T_Escala x1.118;  P_AnAge/P_Escala x0.924
+    (with P and M held at one source, the difference between the two S values of that source equals
+     the slope of log(T_AnAge/T_Escala) on log M of that source: a paired test of the lifespan source)
+    T AnAge, P AnAge, M AnAge      n= 32  chi +0.6450 +- 0.0213  a +0.1905 +- 0.0369  S -0.1645 +- 0.0433
+    T Escala, P Escala, M Escala   n= 32  chi +0.6597 +- 0.0205  a +0.1790 +- 0.0223  S -0.1614 +- 0.0349
+    T AnAge, P Escala, M Escala    n= 32  chi +0.6597 +- 0.0205  a +0.1921 +- 0.0374  S -0.1482 +- 0.0435
+    T Escala, P AnAge, M AnAge     n= 32  chi +0.6450 +- 0.0213  a +0.1770 +- 0.0221  S -0.1781 +- 0.0345
+    within orders (fixed effect of the AnAge order):
+      slope of log(T_AnAge/T_Escala) on log10 M +0.1191 +- 0.0600 (p=6.4e-02; orders 15, df 16)
+      T AnAge, P AnAge, M AnAge      S_w -0.0269 +- 0.0507 (p=0.60)
+      T Escala, P Escala, M Escala   S_w -0.1216 +- 0.0315 (p=0.00)
+      T AnAge, P Escala, M Escala    S_w -0.0036 +- 0.0574 (p=0.95)
+      T Escala, P AnAge, M AnAge     S_w -0.1460 +- 0.0293 (p=0.00)
+
+====================================================================================================
+13. RATIO RESTRICTION AND THE COMPOSITION OF p_scale  (OLS; log T = c + b1 log P + b2 log M)
+====================================================================================================
+  H_ratio: b1 + b2 = 0 (mass and metabolic rate act only through P/M).
+  H_strict: b1 = -1 and b2 = +1 (lifespan inversely proportional to P/M).
+  p_scale = w * (a / beta) + (1 - w) * b1 exactly, with w = beta^2 Var(log M) / Var(log P/M).
+
+  AnAge Mammalia excl. Chiroptera (n=318):  r(log P, log M) 0.9776  VIF 22.6
+    b1 -0.2415 +- 0.0660   b2 +0.3926 +- 0.0488   b1+b2 +0.1511 +- 0.0210  p=4.2e-12   H_strict F(2,315) = 82.6, p=1.4e-29
+    p_scale -0.6561 +- 0.0348 = 0.760 x (a/beta = -0.787) + 0.240 x (b1 = -0.241);  mix -0.6561  (diff 2.2e-15)
+    Var(u)/Var(log M) = 0.0242
+    noise share of Var(u) that reconciles H_ratio (p = a/beta): 0.69;  that makes b1 = -1: 0.76
+
+  AnAge Aves (n=167):  r(log P, log M) 0.9838  VIF 31.1
+    b1 +0.0224 +- 0.1341   b2 +0.1929 +- 0.0889   b1+b2 +0.2153 +- 0.0493  p=2.2e-05   H_strict F(2,164) = 67.6, p=3.8e-22
+    p_scale -0.5321 +- 0.0457 = 0.895 x (a/beta = -0.597) + 0.105 x (b1 = +0.022);  mix -0.5321  (diff -2.2e-16)
+    Var(u)/Var(log M) = 0.0141
+    b1 has the sign opposite to a/beta (or is zero): classical noise in log P cannot reconcile H_ratio (it shrinks b1 towards zero, it does not change its sign)
+
+  Escala mammals excl. human (n=94):  r(log P, log M) 0.9851  VIF 33.8
+    b1 -0.4597 +- 0.0884   b2 +0.6446 +- 0.0674   b1+b2 +0.1849 +- 0.0248  p=5.4e-11   H_strict F(2,91) = 28.2, p=3.0e-10
+    p_scale -1.0413 +- 0.0520 = 0.782 x (a/beta = -1.203) + 0.218 x (b1 = -0.460);  mix -1.0413  (diff -4.4e-16)
+    Var(u)/Var(log M) = 0.0172
+    noise share of Var(u) that reconciles H_ratio (p = a/beta): 0.62;  that makes b1 = -1: 0.54
+
+  Escala birds (n=125):  r(log P, log M) 0.9749  VIF 20.2
+    b1 +0.1743 +- 0.0576   b2 +0.0889 +- 0.0400   b1+b2 +0.2631 +- 0.0206  p=3.3e-24   H_strict F(2,122) = 293.9, p=2.2e-47
+    p_scale -0.4884 +- 0.0378 = 0.814 x (a/beta = -0.640) + 0.186 x (b1 = +0.174);  mix -0.4884  (diff 1.7e-16)
+    Var(u)/Var(log M) = 0.0239
+    b1 has the sign opposite to a/beta (or is zero): classical noise in log P cannot reconcile H_ratio (it shrinks b1 towards zero, it does not change its sign)
+
+====================================================================================================
+14. CURVATURE  (y = c + b x + q x^2, x = log10 M centred; S is then the slope at the mean mass)
+====================================================================================================
+  Mammalia                    log P: q +0.0283 +- 0.0057 (p=0.00), slope at mean +0.7102;  log T: q +0.0081 +- 0.0081 (p=0.32), slope at mean +0.1806;  log(T*P/M): q +0.0364 +- 0.0089 (p=0.00), slope at mean -0.1092
+  Mammalia excl. Chiroptera   log P: q +0.0356 +- 0.0061 (p=0.00), slope at mean +0.7057;  log T: q -0.0095 +- 0.0077 (p=0.22), slope at mean +0.2227;  log(T*P/M): q +0.0260 +- 0.0089 (p=0.00), slope at mean -0.0716
+  Aves                        log P: q -0.0044 +- 0.0090 (p=0.63), slope at mean +0.6553;  log T: q -0.0113 +- 0.0155 (p=0.47), slope at mean +0.2152;  log(T*P/M): q -0.0157 +- 0.0180 (p=0.38), slope at mean -0.1295
+  Escala mammals excl. human  log P: q +0.0366 +- 0.0082 (p=0.00), slope at mean +0.7440;  log T: q -0.0231 +- 0.0083 (p=0.01), slope at mean +0.3038;  log(T*P/M): q +0.0136 +- 0.0089 (p=0.13), slope at mean +0.0478
+  Escala birds                log P: q -0.0130 +- 0.0107 (p=0.23), slope at mean +0.6810;  log T: q -0.0254 +- 0.0067 (p=0.00), slope at mean +0.2152;  log(T*P/M): q -0.0384 +- 0.0140 (p=0.01), slope at mean -0.1038
+
+====================================================================================================
+15. INTERNAL CONSISTENCY OF THE Escala FILE  (column PTls against P * T * 365)
+====================================================================================================
+  The file carries the product P * T (kJ) as a separate column. Rows where that column differs
+  from P * T * 365 by more than 5% flag a possible transcription error in P, T or the product.
+  Escala mammals excl. human: 5 of 94 rows inconsistent
+    Macropusrobustus           M 4.69 kg  P 693.9 kJ/day  T 11 yr  PTls/(P*T*365) 0.922
+    Neotomalepida              M 0.139 kg  P 48.24 kJ/day  T 3.5 yr  PTls/(P*T*365) 9.996
+    Peromyscusleucopus         M 0.0222 kg  P 26.77 kJ/day  T 1.5 yr  PTls/(P*T*365) 0.829
+    Sigmodonhispidus           M 0.161 kg  P 168.4 kJ/day  T 3 yr  PTls/(P*T*365) 0.868
+    Macrodermagigas            M 0.148 kg  P 67.97 kJ/day  T 19 yr  PTls/(P*T*365) 0.526
+    S all rows +0.0505 +- 0.0137 (n=94);  consistent rows only +0.0560 +- 0.0128 (n=89)
+    within orders, consistent rows only: S_w +0.0151 +- 0.0163
+  Escala birds: 4 of 125 rows inconsistent
+    Pygoscelisadeliae          M 3.97 kg  P 155.87 kJ/day  T 32 yr  PTls/(P*T*365) 6.756
+    Lagopuslagopus             M 0.524 kg  P 268.36 kJ/day  T 18 yr  PTls/(P*T*365) 1.067
+    Sturnusvulgaris            M 0.067 kg  P 75.66 kJ/day  T 26.93 yr  PTls/(P*T*365) 0.629
+    Sturnusvulgaris            M 0.075 kg  P 71.33 kJ/day  T 17.3 yr  PTls/(P*T*365) 1.084
+    S all rows -0.1165 +- 0.0186 (n=125);  consistent rows only -0.1052 +- 0.0175 (n=121)
+    within orders, consistent rows only: S_w -0.0746 +- 0.0185

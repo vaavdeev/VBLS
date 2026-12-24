@@ -104,7 +104,6 @@ body {
   color: var(--dim);
   margin-top: 5px;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 .mmin-badge {
   display: inline-block;
@@ -269,6 +268,7 @@ body {
 }
 .col-header .col-gamma {
   font-size: 0.68rem;
+  text-transform: none;
   font-family: 'Fira Code', monospace;
   display: block;
   margin-bottom: 2px;
@@ -696,7 +696,6 @@ body {
 .param-label {
   font-size: 0.60rem;
   color: var(--dim);
-  text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 3px;
   font-family: 'Fira Code', monospace;
@@ -867,7 +866,7 @@ body {
   <div class="legend-item"><div class="legend-dot" style="background:var(--c1)"></div>γ ≫ 1 · large inflow margin</div>
   <div class="legend-item"><div class="legend-dot" style="background:var(--c2)"></div>γ > 1 · small inflow margin</div>
   <div class="legend-item"><div class="legend-dot" style="background:var(--c3)"></div>γ ≈ 1 · stationary start</div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--c4)"></div>γ ~ 0.1–0.3 · host-dependent, type 2</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--c4)"></div>γ ≲ 0.3 · host-dependent, type 2</div>
   <div class="legend-item"><div class="legend-dot" style="background:var(--c5)"></div>γ ~ 0 · host-dependent, type 3</div>
   <div class="legend-item"><div class="legend-dot" style="background:var(--c6)"></div>γ = 0 · organelle</div>
   <div class="legend-item"><div class="legend-dot" style="background:var(--c7)"></div>outside (𝒮)</div>
@@ -907,7 +906,7 @@ body {
     <div class="col-header ch1"><span class="col-num">I</span><span class="col-gamma">γ ≫ 1</span><span class="col-desc">Large inflow margin</span></div>
     <div class="col-header ch2"><span class="col-num">II</span><span class="col-gamma">γ > 1</span><span class="col-desc">Small inflow margin</span></div>
     <div class="col-header ch3"><span class="col-num">III</span><span class="col-gamma">γ ≈ 1</span><span class="col-desc">★ Stationary start</span></div>
-    <div class="col-header ch4"><span class="col-num">IV</span><span class="col-gamma">γ ~ 0.1–0.3</span><span class="col-desc">Host-dependent · type 2</span></div>
+    <div class="col-header ch4"><span class="col-num">IV</span><span class="col-gamma">γ ≲ 0.3</span><span class="col-desc">Host-dependent · type 2</span></div>
     <div class="col-header ch5"><span class="col-num">V</span><span class="col-gamma">γ ~ 0–0.05</span><span class="col-desc">Host-dependent · type 3</span></div>
     <div class="col-header ch6"><span class="col-num">VI</span><span class="col-gamma">γ = 0</span><span class="col-desc">Organelle</span></div>
     <div class="col-header ch7"><span class="col-num">VII</span><span class="col-gamma">—</span><span class="col-desc">Outside (𝒮)</span></div>

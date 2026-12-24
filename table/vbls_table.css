@@ -90,7 +90,6 @@ body {
   color: var(--dim);
   margin-top: 5px;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
 }
 .mmin-badge {
   display: inline-block;
@@ -255,6 +254,7 @@ body {
 }
 .col-header .col-gamma {
   font-size: 0.68rem;
+  text-transform: none;
   font-family: 'Fira Code', monospace;
   display: block;
   margin-bottom: 2px;
@@ -682,7 +682,6 @@ body {
 .param-label {
   font-size: 0.60rem;
   color: var(--dim);
-  text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 3px;
   font-family: 'Fira Code', monospace;

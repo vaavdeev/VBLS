@@ -22,7 +22,7 @@ Cells come in four kinds:
 
 ## How the objects are placed
 
-| Memory ↓ / own inflow γ → | I: ≫ 1 | II: > 1 | III: ≈ 1 | IV: 0.1–0.3 | V: 0–0.05 | VI: 0 | VII: not applicable |
+| Memory ↓ / own inflow γ → | I: ≫ 1 | II: > 1 | III: ≈ 1 | IV: ≲ 0.3 | V: 0–0.05 | VI: 0 | VII: not applicable |
 |---|---|---|---|---|---|---|---|
 | **R1** full | 26 mammals, tardigrade (active) | *Cladosporium* (ISS) | ◈ | × | × | × | — |
 | **R2** frozen | *E. coli*, *D. radiodurans*, mutator *E. coli* ΔmutS | SAR11, *M. genitalium* | JCVI-syn3.0 ★ | | × | × | — |
