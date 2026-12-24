@@ -28,4 +28,4 @@ Rodentia                    115    +0.6890    +0.1825    -0.1286
   Mammalian orders   n=7:  a ~ +0.161*chi   r=+0.126  p=0.788   (VBLS: -1.000)
   note: with four classes the slope is not determined; read the sign only.
 
-No phylogenetic correction is applied here: trees were built for Mammalia only (Section D.6.7).
+No phylogenetic correction is applied here: trees were built for Mammalia only (Section D.5.7).

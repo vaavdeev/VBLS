@@ -9,7 +9,7 @@
 #  SPDX-License-Identifier: CC-BY-NC-ND-4.0
 # =============================================================================
 #  p4_monograph_pgls.R — PGLS for the regressions actually used in the VBLS
-#  monograph (§17.4.1, Appendix D.6.7; falsification criterion F5).
+#  monograph (§17.4.1, Appendix D.5.7; falsification criterion F5).
 #
 #  WHY THIS SCRIPT EXISTS
 #  ----------------------

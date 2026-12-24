@@ -9,7 +9,7 @@
 #  SPDX-License-Identifier: CC-BY-NC-ND-4.0
 # =============================================================================
 #  p5_two_predictor.R — T_max on metabolic power and mass as SEPARATE
-#  predictors (Appendix D.6.9).
+#  predictors (Appendix D.5.9).
 #
 #  WHY THIS SCRIPT EXISTS
 #  ----------------------
