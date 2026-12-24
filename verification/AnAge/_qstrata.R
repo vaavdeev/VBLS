@@ -1,3 +1,13 @@
+# =============================================================================
+#  VBLS — Viability Boundaries of Living Systems
+#  Author:     Vasiliy Avdeev (independent researcher)
+#  Monograph:  VBLS_THEORY
+# =============================================================================
+#
+#  Copyright (c) 2026 Vasiliy Avdeev. Licensed under CC BY-NC-ND 4.0 -- see
+#  LICENSE in the repository root, or https://creativecommons.org/licenses/by-nc-nd/4.0/
+#  SPDX-License-Identifier: CC-BY-NC-ND-4.0
+# =============================================================================
 d <- read.csv("anage_data.csv", sep = ";", fileEncoding = "UTF-8-BOM",
               check.names = TRUE, stringsAsFactors = FALSE)
 d$M <- suppressWarnings(as.numeric(d$Body.mass..g.))

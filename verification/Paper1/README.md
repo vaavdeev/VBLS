@@ -13,6 +13,6 @@ Script for the companion article (in preparation) that isolates the structural p
 
 **Parameters:** the illustrative parameter set of the monograph (Section 17.1); time in model units.
 
-**Article 1.** Section 4a of the output supports Lemma 2 and Proposition 4 of the article (revision 1_2): these two statements are not in the monograph and, by the rule of the publication strategy, are not to be carried into it before the article appears.
+**Article 1.** Section 4a of the output supports Lemma 2 and Proposition 4 of the article (revision 1_2): these two statements are not in the monograph.
 
 **Related sections of the monograph:** Section 9.5 (the structural form of the theorem), Section 12.1.2 (the kernel dichotomy), Appendix A (Corollary 3, uniformity in the environment).

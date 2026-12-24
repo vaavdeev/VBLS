@@ -1,4 +1,14 @@
 """
+=================================================================
+  VBLS — Viability Boundaries of Living Systems
+  Author:     Vasiliy Avdeev (independent researcher)
+  Monograph:  VBLS_THEORY
+=================================================================
+
+  Copyright (c) 2026 Vasiliy Avdeev. Licensed under CC BY-NC-ND 4.0 -- see
+  LICENSE in the repository root, or https://creativecommons.org/licenses/by-nc-nd/4.0/
+  SPDX-License-Identifier: CC-BY-NC-ND-4.0
+=================================================================
 VBLS — quick stability check of α* under grid resolution and horizon T_MAX.
 Isolates whether the old α*≈0.10 was a coarse-grid / short-horizon artifact.
 Terminal-events only (fast). Same calibration as alpha_sensitivity.py.

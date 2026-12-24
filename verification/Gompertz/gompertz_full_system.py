@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Vasiliy Avdeev <vaavdeev64@gmail.com>
+# SPDX-FileCopyrightText: 2026 Vasiliy Avdeev
 # SPDX-License-Identifier: CC-BY-NC-ND-4.0
 """
 =================================================================
