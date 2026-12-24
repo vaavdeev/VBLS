@@ -158,6 +158,11 @@ print(f"  Improved: median={filt['Rubner'].median():.2f}  "
       f"log-std={lrb_f.std():.4f}  2sigma=x{10**(2*lrb_f.std()):.2f}")
 print(f"  Improvement log-std: {(1-lrb_f.std()/lrb_b.std())*100:.1f}%")
 
+# The spread the product would have if T_max and P/M were independent (Section D.5.1): the
+# variances of the two logarithms add up.
+_free = np.hypot(np.log10(base['Maximum longevity (yrs)']).std(), np.log10(base['PM']).std())
+print(f"  log-std without any relation between T_max and P/M: {_free:.2f} (base sample)")
+
 print('\n=== SUMMARY ===')
 print(f"  Test 1: a_VBLS=+0.250  base={a1b:.3f}±{se1b:.3f}  filt={a1f:.3f}±{se1f:.3f}")
 print(f"  Test 2: beta_Kleiber=-0.250  base={a2b:.3f}±{se2b:.3f}  filt={a2f:.3f}±{se2f:.3f}")

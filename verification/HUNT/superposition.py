@@ -268,6 +268,16 @@ rmse_mod   = float(np.sqrt(np.mean((pred_mod   - H4_MOD)**2)))
 rmse_hi    = float(np.sqrt(np.mean((pred_hi    - H4_HI)**2)))
 
 print(f"RMSE: M1={rmse1:.4f}  M2={rmse2:.4f}")
+
+
+def aicc(rmse, n, p):
+    """AICc as in App. D.2.9: n*ln(RSS/n) + 2K + 2K(K+1)/(n-K-1), K = p + 1 (residual variance counted)."""
+    K = p + 1
+    return n * np.log(rmse**2) + 2 * K + 2 * K * (K + 1) / (n - K - 1)
+
+
+# M2 has one fitted parameter more (G2) on the same seven points.
+print(f"AICc: M1 (p=2) = {aicc(rmse1, len(H4_MEN), 2):.1f}  M2 (p=3) = {aicc(rmse2, len(H4_MEN), 3):.1f}")
 print(f"RMSE activity groups: inactive={rmse_in:.4f}  moderate={rmse_mod:.4f}  high={rmse_hi:.4f}")
 print(f"Fitted: K1={K1:.4f}, B1={B1:.4f}  |  K2={K2:.4f}, B2={B2:.4f}, G2={G2:.4f}")
 

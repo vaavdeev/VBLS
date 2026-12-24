@@ -100,9 +100,10 @@ ANOMALY_INTERP = {
     # the species texts only name known features compatible with it.
     'Myotis': (
         'sigma0_eff down + nu0_eff down (interpretation)',
-        'Long life at high metabolism needs a small fraction of dissipation '
-        'fixed as damage; M. lucifugus mitochondria release 2-3x less H2O2 per '
-        'O2 than shrew and mouse (Brunet-Rossinni 2004). Hibernates'
+        'Metabolism of M. lucifugus is about 30% below the Kleiber estimate for its '
+        'mass and does not account for the longevity; a small fraction of dissipation '
+        'fixed as damage is assumed. M. lucifugus mitochondria release 2-3x less H2O2 '
+        'per O2 than shrew and mouse (Brunet-Rossinni 2004). Hibernates'
     ),
     'Pteropus': (
         'sigma0_eff down (interpretation)',
@@ -111,7 +112,7 @@ ANOMALY_INTERP = {
     'Eptesicus': (
         'sigma0_eff down + nu0_eff down (interpretation)',
         'Hibernation: nu0_eff = nu0 (1 - f_hib); f_hib ~ 0.45 assumed '
-        '(not measured for this species), a factor ~1.8 of 3.9'
+        '(not measured for this species), a factor of at most 1.8 out of 3.9'
     ),
     'Desmodus': (
         'sigma0_eff down (interpretation)',
@@ -633,9 +634,10 @@ summary = """Parameters assigned to the deviations
 ^ ANOMALOUSLY LONG-LIVED:
 
 Myotis lucifugus (x{myotis:.1f}):
-  sigma0_eff down + nu0_eff down: long life at high
-  metabolism, 2-3x less H2O2 per O2 than shrew and
-  mouse (Brunet-Rossinni 2004); hibernation
+  sigma0_eff down + nu0_eff down: metabolism ~30%
+  below the norm for its mass, 2-3x less H2O2 per O2
+  than shrew and mouse (Brunet-Rossinni 2004);
+  hibernation
 
 Heterocephalus glaber (x{nmr:.1f}):
   nu_eff down + sigma0*F_diss down: low metabolism,

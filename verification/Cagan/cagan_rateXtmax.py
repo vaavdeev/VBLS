@@ -248,7 +248,7 @@ ax2.set_xscale('log'); ax2.set_yscale('log')
 ax2.set_xlabel('$T_{max}$ (years)', fontsize=10)
 ax2.set_ylabel('Mutation rate (mut./genome/yr)', fontsize=10)
 ax2.legend(fontsize=7.6, framealpha=0.92, loc='lower left')
-ax2.set_title('Power law: rate ~ $T_{max}^{\\varphi}$\nVBLS, uniform scaling: φ = −1',
+ax2.set_title('Power law: rate ~ $T_{max}^{\\varphi}$\nVBLS, consistent scaling: φ = −1',
               fontsize=10.5, fontweight='bold')
 
 # ── Panel 3: burden at the end of observation vs extrapolated ────────────────
@@ -296,7 +296,7 @@ ax3.text(0.98, 0.97,
 fig.suptitle(
     f'Approximate constancy of rate × lifespan  |  {len(sp_names)} mammalian species, $T_{{max}}$ from AnAge, '
     f'rate = burden/age (Cagan et al. 2022)\n'
-    f'VBLS with uniform scaling gives φ = −1, also in the sampled age windows; '
+    f'VBLS with consistent scaling gives φ = −1, also in the sampled age windows; '
     f'data give φ = −{-phi_all:.2f} ± {q95 * se_all:.2f} (95%)\n'
     f'Hatched bars (left) and diamonds (centre): {len(OUT)} species outside the ±50% band, see text',
     fontsize=10.5, fontweight='bold', y=0.99)

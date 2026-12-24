@@ -13,7 +13,7 @@ VBLS — Robustness of the Cagan estimate in Section 17.3
 =================================================================
 
 Section 17.3 reports the regression of the somatic-mutation rate on maximum
-longevity, rate ~ T_max^phi (VBLS with uniform scaling gives phi = -1), over all
+longevity, rate ~ T_max^phi (VBLS with consistent scaling gives phi = -1), over all
 15 species, with T_max from AnAge for every species and no species excluded after
 looking at the data. The rate is estimated as in Cagan et al. (2022): burden
 divided by age, mean over the crypts of an individual, then over the individuals.

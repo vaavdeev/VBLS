@@ -7,9 +7,9 @@ VBLS — E-channel longevity ceiling: figure.
 
 Panel A: t_B vs R-suppression factor f (scaling nu_0, nu) — shows the
          R->E channel switch and the ceiling, for human and plateau fluxes.
-Panel B: E-channel ceiling t_B^E vs damage-production rate sigma_0
+Panel B: E-channel ceiling t_B^E vs sigma_0, the share of dissipation fixed as damage
          (full R suppression, inflow without age-related decline) — lower sigma_0 -> higher ceiling.
-         Reference lines: real R-escaped organisms (Greenland shark, ocean quahog).
+         Reference lines: long-lived organisms (Greenland shark, ocean quahog).
 
 Parameters: §17.1 human calibration.  Model identical to human_lifespan.py.
 """
@@ -120,9 +120,9 @@ axA.set_facecolor('#f7f9fc')
 # Panel B
 axB.plot(sigs, tB_sig, '-o', color='#c0392b', ms=4, lw=1.8)
 axB.set_xscale('log'); axB.set_yscale('log')
-axB.set_xlabel("damage-production rate  σ₀")
+axB.set_xlabel("share of dissipation fixed as damage  σ₀")
 axB.set_ylabel("E-channel ceiling  t_B^E  (yr, full R suppression)")
-axB.set_title("B. Ceiling vs damage rate  (lower σ₀ → longer ceiling)", fontsize=11)
+axB.set_title("B. Ceiling vs σ₀  (lower σ₀ → longer ceiling)", fontsize=11)
 axB.axvline(sigma0_h, color='#2980b9', ls=':', lw=1.4)
 axB.annotate("human σ₀=0.0162\n(ceiling ≈246 yr)", xy=(sigma0_h, np.nanmin(tB_sig)),
              xytext=(sigma0_h*0.93, 3000),
