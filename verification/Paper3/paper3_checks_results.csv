@@ -21,8 +21,10 @@ AnAge Mammalia,order Dasyuromorphia,delta,-0.156736,0.0321891,18,
 AnAge Mammalia,order Diprotodontia,delta,-0.148751,0.0285442,19,
 AnAge Mammalia,order Primates,delta,0.0089955,0.0511514,24,
 AnAge Mammalia,order Rodentia,delta,-0.128562,0.0236974,115,
+AnAge Mammalia,"orders, equal slopes",F,1.35901,,278,p = 0.2315
 AnAge Aves,order Charadriiformes,delta,0.0478686,0.105525,13,
 AnAge Aves,order Passeriformes,delta,-0.0272315,0.038638,95,
+AnAge Aves,"orders, equal slopes",F,0.472862,,108,p = 0.4932
 AnAge Mammalia,within order,delta,-0.124326,0.0146044,350,
 AnAge Mammalia,within order,chi,0.723977,0.0105504,350,
 AnAge Mammalia,within order,a,0.151697,0.0123493,350,

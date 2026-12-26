@@ -1,0 +1,7 @@
+Paper 3 - label of the metabolic-rate field in the AnAge species entries
+species: 547; accessed: 2026-11-07 08:27
+
+  Amphibia   Resting metabolic rate     16
+  Aves       Basal metabolic rate      167
+  Mammalia   Basal metabolic rate      350
+  Reptilia   Resting metabolic rate     14

@@ -1,0 +1,38 @@
+Fig1  Mammals excl. bats: maximum recorded lifespan (AnAge)    OLS, all species (n = 318)           -0.0590 [-0.0830, -0.0351]
+Fig1  Mammals excl. bats: maximum recorded lifespan (AnAge)    Within orders (fixed effects)        -0.1246 [-0.1541, -0.0952]
+Fig1  Mammals excl. bats: maximum recorded lifespan (AnAge)    PGLS, Open Tree of Life (n = 316)    -0.1238 [-0.1528, -0.0947]
+Fig1  Mammals excl. bats: maximum recorded lifespan (AnAge)    PGLS, dated tree (n = 305)           -0.1185 [-0.1508, -0.0863]
+Fig1  Mammals excl. bats: maximum recorded lifespan (AnAge)    PGLS, Upham et al. tree (n = 312)    -0.1171 [-0.1487, -0.0855]
+Fig1  Mammals excl. bats: maximum recorded lifespan (AnAge)    PGLS, taxonomic tree                 -0.1046 [-0.1355, -0.0737]
+Fig1  Mammals excl. bats: maximum recorded lifespan (AnAge)    Nested random intercepts             -0.1168 [-0.1483, -0.0852]
+Fig1  Mammals excl. bats: maximum recorded lifespan (AnAge)    OLS with data-quality covariates     -0.1000 [-0.1256, -0.0744]
+Fig1  Mammals incl. bats (AnAge)                               OLS, all species (n = 350)           -0.0896 [-0.1140, -0.0652]
+Fig1  Mammals incl. bats (AnAge)                               Within orders                        -0.1243 [-0.1530, -0.0957]
+Fig1  Birds: maximum recorded lifespan (AnAge)                 OLS, all species (n = 167)           -0.1401 [-0.1764, -0.1038]
+Fig1  Birds: maximum recorded lifespan (AnAge)                 Within orders (fixed effects)        -0.0301 [-0.0867, +0.0265]
+Fig1  Birds: maximum recorded lifespan (AnAge)                 Within families (fixed effects)      -0.0828 [-0.1762, +0.0105]
+Fig1  Birds: maximum recorded lifespan (AnAge)                 PGLS, BirdTree (median of 1000 trees) -0.0901 [-0.1487, -0.0315]
+Fig1  Birds: maximum recorded lifespan (AnAge)                 PGLS, taxonomic tree                 -0.1125 [-0.1603, -0.0647]
+Fig1  Birds: maximum recorded lifespan (AnAge)                 Nested random intercepts             -0.0872 [-0.1406, -0.0337]
+Fig1  Birds: maximum recorded lifespan (AnAge)                 OLS with data-quality covariates     -0.1654 [-0.2034, -0.1275]
+Fig1  Mammals: compiled lifespan (Escala 2022)                 OLS, all species (n = 94)            +0.0505 [+0.0237, +0.0774]
+Fig1  Mammals: compiled lifespan (Escala 2022)                 Within orders                        +0.0169 [-0.0198, +0.0537]
+Fig1  Mammals: compiled lifespan (Escala 2022)                 PGLS, Upham et al. tree (n = 93)     +0.0052 [-0.0294, +0.0398]
+Fig1  Birds: compiled lifespan (Escala 2022)                   OLS, all records (n = 125)           -0.1165 [-0.1529, -0.0800]
+Fig1  Birds: compiled lifespan (Escala 2022)                   Within orders                        -0.0788 [-0.1241, -0.0335]
+Fig2a mammals: n=49 slope -0.0954 +- 0.0225; mean ratio +0.258
+Fig2a birds: n=32 slope +0.0135 +- 0.0364; mean ratio +0.048
+Fig2b mammals  T AnAge, P AnAge       -0.0424 +- 0.0285
+Fig2b mammals  T AnAge, P Escala      -0.0515 +- 0.0312
+Fig2b mammals  T Escala, P Escala     +0.0475 +- 0.0178
+Fig2b mammals  T Escala, P AnAge      +0.0530 +- 0.0187
+Fig2b birds    T AnAge, P AnAge       -0.1645 +- 0.0433
+Fig2b birds    T AnAge, P Escala      -0.1482 +- 0.0435
+Fig2b birds    T Escala, P Escala     -0.1614 +- 0.0349
+Fig2b birds    T Escala, P AnAge      -0.1781 +- 0.0345
+Fig3  Mammals excl. bats, AnAge  a/beta -0.787 (w 0.760)  b1 -0.241 (1-w 0.240)  b_PM -0.6561
+Fig3  Birds, AnAge               a/beta -0.597 (w 0.895)  b1 +0.022 (1-w 0.105)  b_PM -0.5321
+Fig3  Mammals, Escala 2022       a/beta -1.203 (w 0.782)  b1 -0.460 (1-w 0.218)  b_PM -1.0413
+Fig3  Birds, Escala 2022         a/beta -0.640 (w 0.814)  b1 +0.174 (1-w 0.186)  b_PM -0.4884
+FigS1 Mammalia: n=350 pooled slope -0.0896, within-order slope -0.1243; median lifetime energy 1301 MJ/kg
+FigS1 Aves: n=167 pooled slope -0.1401, within-order slope -0.0301; median lifetime energy 4855 MJ/kg

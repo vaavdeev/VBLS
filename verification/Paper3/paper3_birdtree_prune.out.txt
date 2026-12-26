@@ -1,0 +1,13 @@
+species in the sample: 167; renamed to the BirdTree taxonomy: 21
+trees read: 1000 (from AllBirdsHackett1.tre)
+  pruned 100
+  pruned 200
+  pruned 300
+  pruned 400
+  pruned 500
+  pruned 600
+  pruned 700
+  pruned 800
+  pruned 900
+  pruned 1000
+pruned trees: 1000; tips per tree: 167; ultrametric: TRUE; root age of tree 1: 101.5 Myr

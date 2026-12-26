@@ -1,4 +1,4 @@
-Paper 3 — taxonomic phylogenetic control (AnAge Build 14; quality != low)
+Paper 3 — taxonomic phylogenetic control (AnAge Build 15; quality != low)
 R 4.6.1; ape 5.8.1; nlme 3.1.169; seed 20261011; 25 random resolutions per set
 
 ==================== Aves  n=167 ====================

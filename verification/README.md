@@ -25,7 +25,7 @@ Calibrated VBLS human parameters: σ₀ = 0.0162, α = 0.030 yr⁻¹ (April 2026
 | [Alpha_optimum/](Alpha_optimum/) | The memory-sensitivity optimum α\* and its relation to the switch of the dominant death channel from R to E (exact when both lifetime branches are monotone); monotonicity of the branches; the sufficient threshold α &lt; α_guar; counterexamples without saturated restoration; stability and residual checks | Calibrated (S) parameters for *Homo sapiens* (§17.1) | Appendix G, §8.2.1 |
 | [Dormancy/](Dormancy/) | Maximal dormancy time in anabiosis by formula (12.11), with the temperature corrections of Section 12.2 (activation energy 1.0–1.35 eV) | Values of Table E.1 | Appendix E.4 |
 | [Paper1/](Paper1/) | Numbers and figures for the article on the permanent-trace principle: illustrative trajectory and explicit bound; memory-sensitivity scan; permanent versus decaying memory kernels | Illustrative parameter set (§17.1) | §9.5, §12.1.2, Appendix A |
-| [Paper3/](Paper3/) | Scaling of longevity and metabolic rate in mammals and birds: exact standard error of the exponent sum a + χ − 1, estimates within orders and families, a second compilation, the ratio restriction and the decomposition of p_scale; phylogenetic control on a taxonomic proxy tree | AnAge Build 14; Escala (2022) Sci. Rep. 12:2407 | Appendix D.5.8, D.5.9 |
+| [Paper3/](Paper3/) | Scripts, results and figures of the article on lifetime energy expenditure per gram in birds and mammals: the defect a + χ − 1 across species, within orders and families and on published phylogenies, for two compilations of lifespans; the ratio restriction and the decomposition of p_scale (MIT License) | AnAge Build 15; Escala (2022) Sci. Rep. 12:2407; Upham et al. (2019) PLoS Biol. 17:e3000494 | Appendix D.5.8, D.5.9 |
 
 Each folder has its own `README.md` with the exact script→figure mapping and run instructions.
 
@@ -44,4 +44,4 @@ Avdeev, V. (2026). *Boundaries: A Phenomenological Theory of the Viability Bound
 
 ## License
 
-CC BY-NC-ND 4.0 — see [../LICENSE](../LICENSE). Matches the `SPDX-License-Identifier: CC-BY-NC-ND-4.0` header in every script.
+CC BY-NC-ND 4.0 — see [../LICENSE](../LICENSE). Matches the `SPDX-License-Identifier: CC-BY-NC-ND-4.0` header in every script. The scripts in [Paper3/](Paper3/) are the exception: they are under the MIT License, see the LICENSE file in that folder.

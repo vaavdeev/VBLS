@@ -4,9 +4,9 @@
   Author:     Vasiliy Avdeev (independent researcher)
 =================================================================
 
-  Copyright (c) 2026 Vasiliy Avdeev. Licensed under CC BY-NC-ND 4.0 -- see
-  LICENSE in the repository root, or https://creativecommons.org/licenses/by-nc-nd/4.0/
-  SPDX-License-Identifier: CC-BY-NC-ND-4.0
+  Copyright (c) 2026 Vasiliy Avdeev. Licensed under the MIT License -- see
+  LICENSE in this folder.
+  SPDX-License-Identifier: MIT
 =================================================================
 Paper 3 — complementarity of the scaling exponents of longevity and metabolic
 rate. Ordinary least squares, fixed effects, measurement-error analysis and the
@@ -25,7 +25,8 @@ Sections of the output:
   1. data: records per class, data-quality fields;
   2. exponents per class: chi, a, the sum S = a + chi - 1 with its exact
      standard error, the quadrature error, residual correlation;
-  3. orders: S per order with its exact standard error;
+  3. orders: S per order with its exact standard error, and the F test of
+     equal slopes across the orders;
   4. within-order and within-family estimates (taxon fixed effects);
   5. covariance of a with chi across mammalian orders: slope, its standard
      error, tests against 0 and against -1, reliability of the spread of chi;
@@ -44,7 +45,7 @@ Sections of the output:
  15. internal consistency of the Escala file and the sums without the
      inconsistent rows.
 
-Data: ../AnAge/anage_data.csv (AnAge Build 14, semicolon-delimited);
+Data: ../AnAge/anage_data.csv (AnAge Build 15, semicolon-delimited);
       ../Escala/escala_data.csv (Escala 2022, Sci. Rep. 12:2407).
 Run:  python paper3_checks.py
 Out:  paper3_checks.out.txt and paper3_checks_results.csv (next to this script)
@@ -150,6 +151,20 @@ def fe_slope(g, by):
     return res
 
 
+def equal_slopes(g, by):
+    """F test of one common slope of log10(T P / M) on log10 M against a separate slope per group (group intercepts in both)."""
+    lM, lP, lT = logs(g)
+    y = lT + lP - lM
+    levels, idx = np.unique(g[by].astype(str).values, return_inverse=True)
+    D = np.zeros((len(g), len(levels)))
+    D[np.arange(len(g)), idx] = 1.0
+    _, _, df0, r0 = ols(y, np.column_stack([D, lM]))
+    _, _, df1, r1 = ols(y, np.column_stack([D, D * lM[:, None]]))
+    q = df0 - df1
+    F = (r0 @ r0 - r1 @ r1) / q / (r1 @ r1 / df1)
+    return F, q, df1, stats.f.sf(F, q, df1)
+
+
 def fmt(v, se):
     return f"{v:+.4f} +- {se:.4f}"
 
@@ -172,7 +187,7 @@ def load_anage():
 
 def section1(full, base, n_low):
     say('=' * 100)
-    say('1. DATA (AnAge Build 14)')
+    say('1. DATA (AnAge Build 15)')
     say('=' * 100)
     say(f"records in file: {len(full)}; data-quality 'low' in file: {int((full['Data quality'] == 'low').sum())}")
     say(f"records with body mass, maximum longevity and metabolic rate: {len(base) + n_low}; "
@@ -253,6 +268,10 @@ def section3(mam, aves):
         neg = sum(1 for _, e, _ in rows if e['S'] < 0)
         sig = sum(1 for _, e, p in rows if e['S'] < 0 and p < 0.05)
         say(f"  -> S < 0 in {neg} of {len(rows)} orders; significantly (p < 0.05) in {sig}")
+        if len(rows) > 1:
+            F, q, df, p = equal_slopes(g0[g0['Order'].isin([r[0] for r in rows])], 'Order')
+            record('AnAge ' + label, 'orders, equal slopes', 'F', F, np.nan, sum(e['n'] for _, e, _ in rows), f'p = {p:.4g}')
+            say(f"  -> equal S in these orders: F({q},{df}) = {F:.2f}, p = {p:.2f}")
         out[label] = rows
     return out
 

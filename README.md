@@ -25,4 +25,4 @@ Avdeev, V. (2026). *Boundaries: A Phenomenological Theory of the Viability Bound
 
 ## License
 
-CC BY-NC-ND 4.0 — see [LICENSE](LICENSE).
+CC BY-NC-ND 4.0 — see [LICENSE](LICENSE). The scripts in [verification/Paper3/](verification/Paper3/) are under the MIT License (LICENSE file in that folder).

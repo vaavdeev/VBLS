@@ -1,0 +1,32 @@
+Paper 3 — PGLS for mammals on the DNA-only MCC tree of Upham et al. (2019)
+R 4.6.1; ape 5.8.1; nlme 3.1.169
+pruned tree: 344 species, root age 179.2 Myr
+AnAge, mammals without bats: 318 species, 10 renamed (Taurotragus oryx -> Tragelaphus oryx; Puma yagouaroundi -> Herpailurus yagouaroundi; Galerella sanguinea -> Herpestes sanguineus; Zaglossus bruijni -> Zaglossus bruijnii; Equus asinus -> Equus africanus; Galagoides demidoff -> Galagoides demidovii; Carlito syrichta -> Tarsius syrichta; Cryptomys damarensis -> Fukomys damarensis; Erethizon dorsatus -> Erethizon dorsatum; Micaelamys namaquensis -> Aethomys namaquensis)
+  not in the tree (6): Microgale dobsoni; Tamandua mexicana; Reithrodon auritus; Proechimys semispinosus; Funisciurus anerythrus; Heliosciurus rufobrachium
+second compilation, mammals: 94 species, 22 matched through the name table
+  not in the tree (1): Microtusmexicanus
+shared species without bats: 49
+
+==================== AnAge, mammals without bats  n=312 ====================
+                               OLS                                  PGLS
+delta                          -0.0584 +- 0.0123 (p=3.2e-06)   -0.1171 +- 0.0161 (p=3.2e-12) lambda=0.829
+a                              +0.2180 +- 0.0106 (p=4.7e-60)   +0.1387 +- 0.0133 (p=6.2e-22) lambda=0.955
+chi                            +0.7236 +- 0.0088 (p=7.1e-212)   +0.7341 +- 0.0117 (p=4.2e-178) lambda=0.861
+b_PM                           -0.6581 +- 0.0352 (p=8.4e-53)   -0.3542 +- 0.0409 (p=2.5e-16) lambda=0.937
+  OLS  b1 -0.2467 +- 0.0665   b2 +0.3965 +- 0.0492   b1+b2 +0.1498 +- 0.0211 (p=8.7e-12)   H_strict F(2,309) = 80.0 (p=1e-28)
+  PGLS b1 -0.0811 +- 0.0600   b2 +0.1995 +- 0.0465   b1+b2 +0.1183 +- 0.0204 (p=1.6e-08)   H_strict F(2,309) = 157.2 (p=8.1e-48)   lambda=0.950
+
+==================== second compilation, mammals  n=93 ====================
+                               OLS                                  PGLS
+delta                          +0.0493 +- 0.0138 (p=5.9e-04)   +0.0052 +- 0.0177 (p=7.7e-01) lambda=0.903
+a                              +0.2973 +- 0.0132 (p=6.1e-39)   +0.2458 +- 0.0138 (p=2.5e-31) lambda=1.002
+chi                            +0.7519 +- 0.0139 (p=4.1e-71)   +0.7406 +- 0.0193 (p=6.5e-58) lambda=0.838
+b_PM                           -1.0344 +- 0.0524 (p=1.2e-34)   -0.7399 +- 0.0503 (p=8.4e-26) lambda=0.964
+  OLS  b1 -0.4560 +- 0.0883   b2 +0.6402 +- 0.0674   b1+b2 +0.1842 +- 0.0248 (p=6.4e-11)   H_strict F(2,90) = 27.9 (p=3.8e-10)
+  PGLS b1 -0.2655 +- 0.0457   b2 +0.4458 +- 0.0365   b1+b2 +0.1804 +- 0.0163 (p=1.9e-18)   H_strict F(2,90) = 129.2 (p=3.5e-27)   lambda=1.002
+
+==================== shared species without bats  n=49 ====================
+                               OLS                                  PGLS
+delta(T AnAge)-delta(T second) -0.0954 +- 0.0225 (p=1.0e-04)   -0.1147 +- 0.0318 (p=7.5e-04) lambda=0.816
+delta, T of AnAge              -0.0424 +- 0.0285 (p=1.4e-01)   -0.1004 +- 0.0352 (p=6.5e-03) lambda=0.752
+delta, T of the second         +0.0530 +- 0.0187 (p=6.8e-03)   +0.0101 +- 0.0238 (p=6.7e-01) lambda=0.834

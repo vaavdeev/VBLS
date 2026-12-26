@@ -3,9 +3,9 @@
 #  Author:     Vasiliy Avdeev (independent researcher)
 # =============================================================================
 #
-#  Copyright (c) 2026 Vasiliy Avdeev. Licensed under CC BY-NC-ND 4.0 -- see
-#  LICENSE in the repository root, or https://creativecommons.org/licenses/by-nc-nd/4.0/
-#  SPDX-License-Identifier: CC-BY-NC-ND-4.0
+#  Copyright (c) 2026 Vasiliy Avdeev. Licensed under the MIT License -- see
+#  LICENSE in this folder.
+#  SPDX-License-Identifier: MIT
 # =============================================================================
 #  paper3_tax_pgls.R — Paper 3: phylogenetic control without an external tree.
 #
@@ -178,7 +178,7 @@ run_set <- function(label, d) {
   }
 }
 
-cat("Paper 3 — taxonomic phylogenetic control (AnAge Build 14; quality != low)\n")
+cat("Paper 3 — taxonomic phylogenetic control (AnAge Build 15; quality != low)\n")
 cat(sprintf("R %s; ape %s; nlme %s; seed 20261011; %d random resolutions per set\n",
             paste(R.version$major, R.version$minor, sep = "."),
             as.character(packageVersion("ape")), as.character(packageVersion("nlme")), NREP))

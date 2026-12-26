@@ -1,0 +1,28 @@
+Carey and Judge (2000), Table 1: 1520 records, 928 species
+matching: binomials exactly, otherwise by string similarity (difflib, cutoff 0.86); a compiled value equals a record when it lies within 0.05 yr or 2% of it
+compiled mammals without the human: 94
+  fuzzy match: antechinomuslaniger          -> antechinomyslaniger            0.947
+  fuzzy match: antechinusmacdonnellensis    -> pseudoantechinusmacdonnellensis 0.893
+  fuzzy match: antilopaamericana            -> antilocapraamericana           0.919
+  fuzzy match: chinchillalaniger            -> chinchillalanigera             0.971
+  fuzzy match: elephasmaximum               -> elephasmaximus                 0.929
+  fuzzy match: equuscabalus                 -> equuscaballus                  0.960
+  fuzzy match: hylobaterlar                 -> hylobateslar                   0.917
+  fuzzy match: isodonmacroourus             -> isoodonmacrourus               0.938
+  fuzzy match: microtusminutus              -> micromysminutus                0.867
+  fuzzy match: sacrophilusharrisii          -> sarcophilusharrisii            0.947
+  fuzzy match: tachiglossusaculeatus        -> tachyglossusaculeatus          0.952
+
+compiled values by class (n, median body mass kg, median ratio maximum record / compiled):
+  equals the maximum record     3      3.004  1.00
+  equals another record         5     10.000  1.25
+  between records              10     12.600  1.46
+  below every record           37      1.300  1.78
+  above every record           11      2.300  0.72
+  not in the records           28      0.187  -
+below every record: corr(log10(maximum record / compiled), log10 M) = -0.532 (n=37)
+
+species shared with AnAge (without bats): 49
+  all shared species                                         n=49  slope of log(T_AnAge/T_compiled) on log10 M -0.0954 +- 0.0225 (p=1.0e-04)
+  compiled value below every record                          n=26  slope of log(T_AnAge/T_compiled) on log10 M -0.0862 +- 0.0216 (p=5.5e-04)
+  without species whose compiled value equals or exceeds a record n=37  slope of log(T_AnAge/T_compiled) on log10 M -0.0955 +- 0.0242 (p=3.6e-04)

@@ -1,0 +1,49 @@
+Paper 3 — PGLS for birds over the BirdTree distribution (Jetz et al. 2012; full trees, Hackett backbone)
+R 4.6.1; ape 5.8.1; nlme 3.1.169
+species with data: 167; trees used: 1000 (subsets: first 100)
+  time for tree 1: 1.0 s
+  all species: 100 trees, 101 s
+  all species: 200 trees, 202 s
+  all species: 300 trees, 304 s
+  all species: 400 trees, 402 s
+  all species: 500 trees, 495 s
+  all species: 600 trees, 591 s
+  all species: 700 trees, 691 s
+  all species: 800 trees, 790 s
+  all species: 900 trees, 887 s
+  all species: 1000 trees, 981 s
+  acceptable & medium/large sample: 100 trees, 1030 s
+  records from the wild: 100 trees, 1085 s
+
+OLS on the same species (no tree):
+  all species                        n=167  delta -0.1401 +- 0.0185   b1+b2 +0.2153 +- 0.0493 (p=2.2e-05)
+  acceptable & medium/large sample   n=127  delta -0.1307 +- 0.0204   b1+b2 +0.2276 +- 0.0587 (p=0.00017)
+  records from the wild              n=124  delta -0.1047 +- 0.0211   b1+b2 +0.2256 +- 0.0557 (p=9.1e-05)
+
+PGLS over trees: median estimate [2.5%, 97.5% over trees]; pooled SE (Rubin); median lambda; share p<0.05
+  all species                        delta     -0.0901 [-0.0945, -0.0860]  pooled SE 0.0299  lambda 0.633  p<0.05 in 1.000 of 1000 trees
+  all species                        a         +0.2102 [+0.2065, +0.2129]  pooled SE 0.0253  lambda 0.525  p<0.05 in 1.000 of 1000 trees
+  all species                        chi       +0.7062 [+0.7029, +0.7091]  pooled SE 0.0152  lambda 0.816  p<0.05 in 1.000 of 1000 trees
+  all species                        b_PM      -0.5334 [-0.5414, -0.5244]  pooled SE 0.0777  lambda 0.577  p<0.05 in 1.000 of 1000 trees
+  all species                        b1        -0.0382 [-0.0488, -0.0270]  pooled SE 0.1491  lambda 0.527  p<0.05 in - of 1000 trees
+  all species                        b2        +0.2363 [+0.2276, +0.2453]  pooled SE 0.1068  lambda 0.527  p<0.05 in - of 1000 trees
+  all species                        b1+b2     +0.1985 [+0.1941, +0.2029]  pooled SE 0.0520  lambda 0.527  p<0.05 in 1.000 of 1000 trees
+  all species                        F_strict  +27.7924 [+26.7840, +28.8557]  pooled SE    -    lambda 0.527  p<0.05 in 1.000 of 1000 trees
+  acceptable & medium/large sample   delta     -0.0838 [-0.0892, -0.0783]  pooled SE 0.0329  lambda 0.696  p<0.05 in 1.000 of 100 trees
+  acceptable & medium/large sample   a         +0.2201 [+0.2169, +0.2235]  pooled SE 0.0282  lambda 0.609  p<0.05 in 1.000 of 100 trees
+  acceptable & medium/large sample   chi       +0.6960 [+0.6929, +0.6979]  pooled SE 0.0166  lambda 0.731  p<0.05 in 1.000 of 100 trees
+  acceptable & medium/large sample   b_PM      -0.5577 [-0.5655, -0.5501]  pooled SE 0.0840  lambda 0.645  p<0.05 in 1.000 of 100 trees
+  acceptable & medium/large sample   b1        -0.0809 [-0.0937, -0.0707]  pooled SE 0.1605  lambda 0.616  p<0.05 in - of 100 trees
+  acceptable & medium/large sample   b2        +0.2758 [+0.2672, +0.2864]  pooled SE 0.1145  lambda 0.616  p<0.05 in - of 100 trees
+  acceptable & medium/large sample   b1+b2     +0.1954 [+0.1911, +0.1997]  pooled SE 0.0571  lambda 0.616  p<0.05 in 1.000 of 100 trees
+  acceptable & medium/large sample   F_strict  +21.3694 [+20.5569, +22.1809]  pooled SE    -    lambda 0.616  p<0.05 in 1.000 of 100 trees
+  records from the wild              delta     -0.1015 [-0.1058, -0.0956]  pooled SE 0.0362  lambda 0.767  p<0.05 in 1.000 of 100 trees
+  records from the wild              a         +0.1697 [+0.1660, +0.1732]  pooled SE 0.0317  lambda 0.775  p<0.05 in 1.000 of 100 trees
+  records from the wild              chi       +0.7262 [+0.7232, +0.7288]  pooled SE 0.0172  lambda 0.714  p<0.05 in 1.000 of 100 trees
+  records from the wild              b_PM      -0.3953 [-0.4089, -0.3795]  pooled SE 0.1009  lambda 0.823  p<0.05 in 1.000 of 100 trees
+  records from the wild              b1        +0.0044 [-0.0184, +0.0208]  pooled SE 0.1623  lambda 0.775  p<0.05 in - of 100 trees
+  records from the wild              b2        +0.1666 [+0.1525, +0.1842]  pooled SE 0.1225  lambda 0.775  p<0.05 in - of 100 trees
+  records from the wild              b1+b2     +0.1707 [+0.1641, +0.1767]  pooled SE 0.0543  lambda 0.775  p<0.05 in 1.000 of 100 trees
+  records from the wild              F_strict  +24.2951 [+23.3444, +25.1021]  pooled SE    -    lambda 0.775  p<0.05 in 1.000 of 100 trees
+
+total time: 1086 s

@@ -11,6 +11,10 @@ _AUDIT_REPORT_*.md
 *.bak
 *.bak_*
 
+# Third-party data without a licence for redistribution (see verification/Paper3/README.md)
+verification/AnAge/p3_birdtree_hackett1000.tre
+verification/Paper3/paper3_carey_judge_mammals.csv
+
 # Python / Jupyter junk
 __pycache__/
 *.pyc

@@ -1,0 +1,50 @@
+Paper 3 — PGLS for mammals (excluding Chiroptera) on two phylogenies
+R 4.6.1; ape 5.8.1; nlme 3.1.169
+species with data: 318
+renamed to the tree taxonomy (10): Taurotragus oryx -> Tragelaphus oryx; Herpestes javanicus -> Urva javanica; Macropus eugenii -> Notamacropus eugenii; Macropus robustus -> Osphranter robustus; Macropus rufus -> Osphranter rufus; Elephantulus rozeti -> Petrosaltator rozeti; Cebuella pygmaea -> Callithrix pygmaea; Cryptomys damarensis -> Fukomys damarensis; Spalax ehrenbergi -> Nannospalax ehrenbergi; Cryptotis parva -> Cryptotis parvus
+
+==================== Open Tree of Life  n=316 ====================
+                                      OLS                                       PGLS
+delta    -0.0588 +- 0.0123 (p=2.5e-06)   -0.1238 +- 0.0148 (p=2.2e-15) lambda=0.740
+a        +0.2167 +- 0.0105 (p=1.3e-60)   +0.1493 +- 0.0121 (p=6.9e-29) lambda=0.882
+chi      +0.7245 +- 0.0088 (p=2.4e-215)   +0.7208 +- 0.0114 (p=6.4e-181) lambda=0.881
+b_PM     -0.6534 +- 0.0351 (p=1.3e-52)   -0.3924 +- 0.0365 (p=3.8e-23) lambda=0.863
+  OLS  b1 -0.2335 +- 0.0663   b2 +0.3858 +- 0.0491   b1+b2 +0.1524 +- 0.0210 (p=3e-12)   H_strict F(2,313) = 83.1 (p=1.1e-29)
+  PGLS b1 -0.1041 +- 0.0596   b2 +0.2253 +- 0.0446   b1+b2 +0.1212 +- 0.0205 (p=9e-09)   H_strict F(2,313) = 171.2 (p=5.8e-51)   lambda=0.869
+
+==================== dated  n=305 ====================
+  root age 166.2 Myr
+                                      OLS                                       PGLS
+delta    -0.0565 +- 0.0127 (p=1.1e-05)   -0.1185 +- 0.0164 (p=4.4e-12) lambda=0.822
+a        +0.2173 +- 0.0108 (p=1.1e-57)   +0.1337 +- 0.0136 (p=7.1e-20) lambda=0.970
+chi      +0.7263 +- 0.0090 (p=7.4e-207)   +0.7320 +- 0.0120 (p=1.8e-172) lambda=0.829
+b_PM     -0.6554 +- 0.0364 (p=7.7e-50)   -0.3467 +- 0.0410 (p=1.2e-15) lambda=0.946
+  OLS  b1 -0.2336 +- 0.0678   b2 +0.3869 +- 0.0504   b1+b2 +0.1533 +- 0.0214 (p=5.8e-12)   H_strict F(2,302) = 78.0 (p=4.8e-28)
+  PGLS b1 -0.0949 +- 0.0594   b2 +0.2054 +- 0.0462   b1+b2 +0.1106 +- 0.0204 (p=1.3e-07)   H_strict F(2,302) = 156.7 (p=2e-47)   lambda=0.961
+
+==================== dated, acceptable & medium/large sample  n=106 ====================
+                                      OLS                                       PGLS
+delta    -0.0711 +- 0.0192 (p=3.3e-04)   -0.1181 +- 0.0236 (p=2.3e-06) lambda=0.601
+a        +0.2055 +- 0.0167 (p=6.0e-22)   +0.1351 +- 0.0190 (p=1.5e-10) lambda=0.956
+chi      +0.7233 +- 0.0160 (p=3.6e-70)   +0.7242 +- 0.0194 (p=4.6e-62) lambda=0.579
+b_PM     -0.6365 +- 0.0525 (p=1.3e-21)   -0.3561 +- 0.0553 (p=3.9e-09) lambda=0.918
+  OLS  b1 -0.3310 +- 0.0977   b2 +0.4450 +- 0.0725   b1+b2 +0.1139 +- 0.0314 (p=0.00045)   H_strict F(2,103) = 33.4 (p=6.8e-12)
+  PGLS b1 -0.1293 +- 0.0809   b2 +0.2303 +- 0.0619   b1+b2 +0.1010 +- 0.0289 (p=0.0007)   H_strict F(2,103) = 83.9 (p=2.4e-22)   lambda=0.943
+
+==================== dated, high quality  n=34 ====================
+                                      OLS                                       PGLS
+delta    -0.0682 +- 0.0305 (p=3.2e-02)   -0.0593 +- 0.0339 (p=9.0e-02) lambda=1.011
+a        +0.1245 +- 0.0272 (p=6.6e-05)   +0.0955 +- 0.0299 (p=3.2e-03) lambda=1.023
+chi      +0.8073 +- 0.0227 (p=2.6e-27)   +0.8174 +- 0.0277 (p=8.6e-25) lambda=0.772
+b_PM     -0.5439 +- 0.1164 (p=5.1e-05)   -0.4754 +- 0.1297 (p=8.9e-04) lambda=1.023
+  OLS  b1 -0.3134 +- 0.2075   b2 +0.3775 +- 0.1697   b1+b2 +0.0641 +- 0.0481 (p=0.19)   H_strict F(2,31) = 8.7 (p=0.00097)
+  PGLS b1 -0.3448 +- 0.1817   b2 +0.3874 +- 0.1560   b1+b2 +0.0426 +- 0.0405 (p=0.3)   H_strict F(2,31) = 8.6 (p=0.001)   lambda=1.019
+
+==================== dated, both quality subsets  n=140 ====================
+                                      OLS                                       PGLS
+delta    -0.0619 +- 0.0161 (p=1.8e-04)   -0.1006 +- 0.0205 (p=2.6e-06) lambda=0.693
+a        +0.1860 +- 0.0142 (p=7.3e-26)   +0.1256 +- 0.0163 (p=2.1e-12) lambda=0.977
+chi      +0.7521 +- 0.0133 (p=1.9e-97)   +0.7575 +- 0.0167 (p=9.9e-85) lambda=0.680
+b_PM     -0.6352 +- 0.0486 (p=7.0e-26)   -0.3422 +- 0.0524 (p=1.2e-09) lambda=0.955
+  OLS  b1 -0.3445 +- 0.0868   b2 +0.4450 +- 0.0667   b1+b2 +0.1006 +- 0.0254 (p=0.00012)   H_strict F(2,137) = 38.9 (p=4.1e-14)
+  PGLS b1 -0.1182 +- 0.0696   b2 +0.2168 +- 0.0559   b1+b2 +0.0986 +- 0.0227 (p=2.8e-05)   H_strict F(2,137) = 101.4 (p=9.6e-28)   lambda=0.973
