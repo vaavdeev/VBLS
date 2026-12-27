@@ -1,0 +1,24 @@
+"quantity","tree","n","method","estimate","se","p","lambda"
+"delta, AnAge mammals without bats","Open Tree of Life",316,"OLS, order intercepts",-0.124689920666593,0.015074299158927,4.73419781883672e-15,NA
+"delta, AnAge mammals without bats","Open Tree of Life",316,"PGLS, order intercepts, REML",-0.143564498739919,0.0167113406953726,5.28046760318622e-16,0.589495426417183
+"delta, AnAge mammals without bats","Open Tree of Life",316,"PGLS, order intercepts, ML",-0.124689920666593,0.015074299158927,4.73419781883672e-15,0
+"delta, AnAge mammals without bats","dated tree",305,"OLS, order intercepts",-0.128852651331662,0.0156522690704449,6.97340221646205e-15,NA
+"delta, AnAge mammals without bats","dated tree",305,"PGLS, order intercepts, REML",-0.148379064872654,0.0180610953977759,7.80755330844529e-15,0.702994790509071
+"delta, AnAge mammals without bats","dated tree",305,"PGLS, order intercepts, ML",-0.142537721231257,0.0166231990486131,6.7782207019876e-16,0.204546847617529
+"delta, AnAge mammals without bats","Upham et al. (2019)",312,"OLS, order intercepts",-0.122679475587911,0.0150547380847069,1.13208685420693e-14,NA
+"delta, AnAge mammals without bats","Upham et al. (2019)",312,"PGLS, order intercepts, REML",-0.141411953314829,0.0174348074599927,1.46079107803134e-14,0.72060509976209
+"delta, AnAge mammals without bats","Upham et al. (2019)",312,"PGLS, order intercepts, ML",-0.122679475587911,0.0150547380847069,1.13208685420693e-14,0
+"delta, second compilation","Upham et al. (2019)",93,"OLS, order intercepts",0.0154030924913776,0.018920470993797,0.418100112510471,NA
+"delta, second compilation","Upham et al. (2019)",93,"PGLS, order intercepts, REML",-0.00112069781436187,0.020638499111857,0.956835738740157,0.775593019041407
+"delta, second compilation","Upham et al. (2019)",93,"PGLS, order intercepts, ML",0.0154030924913776,0.018920470993797,0.418100112510471,0
+"difference of defects, shared","Upham et al. (2019)",49,"OLS, order intercepts",-0.183770293039621,0.0442633044764944,0.000186079093300922,NA
+"difference of defects, shared","Upham et al. (2019)",49,"PGLS, order intercepts, REML",-0.171674649487852,0.0533308063991406,0.00267693001706516,0.866010407979769
+"difference of defects, shared","Upham et al. (2019)",49,"PGLS, order intercepts, ML",-0.183770293039621,0.0442633044764944,0.000186079093300922,0
+"delta, AnAge birds","1,000 trees of Jetz et al. (2012)",167,"OLS, order intercepts",-0.03010274040559,0.0288712374341165,0.298843362456862,NA
+"delta, AnAge birds","1,000 trees of Jetz et al. (2012)",167,"PGLS, order intercepts, REML",-0.0338273619749993,0.0340462036209049,0.322086329663687,0.401435299824816
+"delta, highest quality grade","dated tree",34,"PGLS, lambda = 1",-0.059012611489499,0.0340790727626569,0.092969773005427,1
+"a, second compilation","Upham et al. (2019)",93,"PGLS, lambda = 1",0.246958109426992,0.0138587174299667,1.99412573691844e-31,1
+"delta, AnAge birds","none",167,"OLS, one intercept",-0.140102793590688,0.018505508905242,2.49286087810979e-12,NA
+"delta, AnAge birds","none",167,"OLS, two intercepts",-0.102485777791791,0.0246131530922332,5.0442419128902e-05,NA
+"delta, AnAge birds","none",167,"OLS, an intercept for each order",-0.0301027404062942,0.028871237434156,0.298843362446258,NA
+"delta, AnAge birds","none",72,"OLS, other birds, an intercept for each order",-0.0339760156149107,0.0435194665404496,0.438582800550887,NA

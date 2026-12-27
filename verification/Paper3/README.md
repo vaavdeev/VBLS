@@ -15,6 +15,7 @@ The rate-of-living theory needs the exponents of T_max ~ M^a and P ~ M^χ to add
 | `paper3_upham.R` | Mammals of both compilations and the species they share: PGLS on the maximum clade credibility tree of the DNA-only phylogenies of Upham et al. (2019). | `paper3_upham.out.txt`, `…_results.csv` | half a minute |
 | `paper3_tax_pgls.R` | Both classes: PGLS on a tree built from the AnAge taxonomy (25 random resolutions of the polytomies) and nested random intercepts. | `paper3_tax_pgls.out.txt`, `…_results.csv` | 2 minutes |
 | `paper3_birdtree_prune.R`, then `paper3_birdtree.R` | Birds: PGLS on the first 1,000 trees of Jetz et al. (2012). The first script prunes the downloaded trees to the sample, the second fits the models on every tree. | `paper3_birdtree_prune.out.txt`; `paper3_birdtree.out.txt`, `…_results.csv` (every tree), `…_summary.csv` | 20 minutes |
+| `paper3_within_order.R` | Within-order estimates that take account of the relatedness of species inside an order: PGLS with an intercept for each order on the trees listed above. Also two fits with Pagel's λ fixed at 1, the mean and the median over the bird trees, and the contrast of passerines with other birds. | `paper3_within_order.out.txt`, `…_results.csv` | a minute |
 | `paper3_provenance.py` | Compares the mammal lifespans of the second compilation with the records of Carey and Judge (2000), online edition. | `paper3_provenance.out.txt` | a few seconds, after the page has been downloaded |
 | `paper3_labels.py` | Reads which metabolic rate (basal or resting) the online AnAge entries report for the species of the sample. Without arguments it only summarises the saved file. | `paper3_labels.csv`, `paper3_labels.out.txt` | seconds; ten minutes with `--refresh` |
 | `paper3_figures.py` | Figures 1–3 and S1, drawn from the tables of results above. | `paper3_fig1.png` … `paper3_figS1.png`, `paper3_figures.out.txt` | seconds |
@@ -28,10 +29,11 @@ python paper3_checks.py
 Rscript paper3_pgls_trees.R
 Rscript paper3_upham.R
 Rscript paper3_tax_pgls.R
+Rscript paper3_within_order.R
 python paper3_figures.py
 ```
 
-These five commands need no downloads and reproduce the saved output; the random seeds are fixed. Each script writes its results next to itself.
+These six commands need no downloads and reproduce the saved output; the random seeds are fixed. Each script writes its results next to itself. One line of `paper3_within_order.R`, the birds on 1,000 trees, needs the bird phylogenies (see Data): without them the script prints the other lines and leaves its saved files as they are.
 
 ## Data
 
@@ -44,7 +46,7 @@ These five commands need no downloads and reproduce the saved output; the random
 
 Two sources are not redistributed here, because we found no licence that allows it:
 
-- **Bird phylogenies.** Download `HackettStage2_0001_1000.zip` ("full trees, Hackett backbone") from https://birdtree.org/downloads/, unpack it and pass the full path of `AllBirdsHackett1.tre` to `paper3_birdtree_prune.R`. The results for every tree are in `paper3_birdtree_results.csv`.
+- **Bird phylogenies.** Download `HackettStage2_0001_1000.zip` ("full trees, Hackett backbone") from https://birdtree.org/downloads/, unpack it and pass the full path of `AllBirdsHackett1.tre` to `paper3_birdtree_prune.R`. `paper3_birdtree.R` and `paper3_within_order.R` read the pruned trees. The results for every tree are in `paper3_birdtree_results.csv`.
 - **Longevity records of Carey and Judge (2000).** `paper3_provenance.py` downloads the table page itself. If the download fails, save the page in a browser and give the path of the file as the first argument.
 
 ## Licence

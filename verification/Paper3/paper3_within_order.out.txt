@@ -1,0 +1,47 @@
+Paper 3 — within-order estimates with the phylogenetic covariance of species, and notes to the fits on trees
+R 4.6.1; ape 5.8.1; nlme 3.1.169
+
+1. An intercept for each order: without a tree (OLS) and with Pagel's lambda in [0, 1]
+quantity                           tree                         n orders   OLS                        PGLS, REML                         PGLS, ML
+delta, AnAge mammals without bats  Open Tree of Life          316     23   -0.1247 +- 0.0151 (p=4.7e-15) -0.1436 +- 0.0167 (p=5.3e-16) l=0.589  -0.1247 +- 0.0151 l=0.000
+delta, AnAge mammals without bats  dated tree                 305     23   -0.1289 +- 0.0157 (p=7.0e-15) -0.1484 +- 0.0181 (p=7.8e-15) l=0.703  -0.1425 +- 0.0166 l=0.205
+delta, AnAge mammals without bats  Upham et al. (2019)        312     23   -0.1227 +- 0.0151 (p=1.1e-14) -0.1414 +- 0.0174 (p=1.5e-14) l=0.721  -0.1227 +- 0.0151 l=0.000
+delta, second compilation          Upham et al. (2019)         93     15   +0.0154 +- 0.0189 (p=4.2e-01) -0.0011 +- 0.0206 (p=9.6e-01) l=0.776  +0.0154 +- 0.0189 l=0.000
+difference of defects, shared      Upham et al. (2019)         49     11   -0.1838 +- 0.0443 (p=1.9e-04) -0.1717 +- 0.0533 (p=2.7e-03) l=0.866  -0.1838 +- 0.0443 l=0.000
+  the REML fits agree with nlme::gls to 0.001 in the slope and in its standard error
+delta, AnAge birds                 1000 trees, Jetz et al.    167     21   -0.0301 +- 0.0289 (p=0.30)    -0.0338 +- 0.0340 (p=0.32) l=0.401  (mean over trees, pooled SE; estimates -0.0379 to -0.0297)
+
+2. Fits whose lambda slightly exceeds 1, repeated with lambda fixed at 1 (ML)
+  highest quality grade, dated tree, n=34: delta -0.0590 +- 0.0341; b1+b2 +0.0451 +- 0.0412; F for the strict form 8.5
+  second compilation, Upham et al. (2019), n=93: a +0.2470 +- 0.0139; b1 -0.2781 +- 0.0478; b1+b2 +0.1788 +- 0.0167; F 113.9
+
+3. Birds, slopes over the trees of paper3_birdtree_results.csv: median, mean, range
+  all species                        delta   1000 trees  median -0.0901  mean -0.0901  from -0.0983 to -0.0835
+  all species                        a       1000 trees  median +0.2102  mean +0.2100  from +0.2045 to +0.2146
+  all species                        chi     1000 trees  median +0.7062  mean +0.7061  from +0.7007 to +0.7109
+  all species                        b_PM    1000 trees  median -0.5334  mean -0.5333  from -0.5471 to -0.5188
+  all species                        b1      1000 trees  median -0.0382  mean -0.0379  from -0.0602 to -0.0210
+  all species                        b2      1000 trees  median +0.2363  mean +0.2364  from +0.2241 to +0.2505
+  all species                        b1+b2   1000 trees  median +0.1985  mean +0.1985  from +0.1903 to +0.2053
+  acceptable & medium/large sample   delta    100 trees  median -0.0838  mean -0.0839  from -0.0919 to -0.0778
+  acceptable & medium/large sample   a        100 trees  median +0.2201  mean +0.2202  from +0.2151 to +0.2237
+  acceptable & medium/large sample   chi      100 trees  median +0.6960  mean +0.6958  from +0.6921 to +0.6997
+  acceptable & medium/large sample   b_PM     100 trees  median -0.5577  mean -0.5581  from -0.5663 to -0.5473
+  acceptable & medium/large sample   b1       100 trees  median -0.0809  mean -0.0810  from -0.1004 to -0.0627
+  acceptable & medium/large sample   b2       100 trees  median +0.2758  mean +0.2763  from +0.2645 to +0.2903
+  acceptable & medium/large sample   b1+b2    100 trees  median +0.1954  mean +0.1953  from +0.1900 to +0.2017
+  records from the wild              delta    100 trees  median -0.1015  mean -0.1013  from -0.1075 to -0.0942
+  records from the wild              a        100 trees  median +0.1697  mean +0.1697  from +0.1648 to +0.1750
+  records from the wild              chi      100 trees  median +0.7262  mean +0.7263  from +0.7231 to +0.7303
+  records from the wild              b_PM     100 trees  median -0.3953  mean -0.3951  from -0.4145 to -0.3769
+  records from the wild              b1       100 trees  median +0.0044  mean +0.0035  from -0.0239 to +0.0273
+  records from the wild              b2       100 trees  median +0.1666  mean +0.1671  from +0.1491 to +0.1924
+  records from the wild              b1+b2    100 trees  median +0.1707  mean +0.1706  from +0.1630 to +0.1778
+  largest difference between mean and median: 0.00082
+
+4. Birds, OLS: the defect with one intercept, with two (passerines, other birds) and with one for each order
+  one intercept                                  -0.1401 +- 0.0185
+  two intercepts                                 -0.1025 +- 0.0246
+  an intercept for each order                    -0.0301 +- 0.0289
+  share of the difference between the first and the third given by the contrast of passerines: 0.34
+  other birds, an intercept for each order       -0.0340 +- 0.0435
