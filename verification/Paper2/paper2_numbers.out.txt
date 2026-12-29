@@ -1,0 +1,53 @@
+== 1. Illustrative parameter set: exact values (rational arithmetic)
+rho (1 - R*) - nu0 R* = 1/1250 = 0.0008
+Sigma_crit = 8/107 = 0.07477
+R_bal(0) = 1/4; R_bal(0.01) = 3/13 = 0.23077
+F(E*) = 9/625 = 0.0144; F(E0) = 9/200 = 0.045
+sigma0 F(E0) = 729/1000000 = 0.000729; sigma0 F(E*) = 729/3125000 = 0.00023328
+stationary inflow at eta0 = 24/25: Phi_in = F(E0)/eta0 = 3/64 = 0.046875
+non-ageing threshold of Example 1: Phi_cap >= sigma0 F(E0)/R_bal(0) = 729/250000 = 0.002916
+
+== 2. Resource thresholds (Proposition 2), eta_crit = 1/2, delta/kappa = Phi_in/24
+delta/kappa = 0.001953125; Phi_mem = 0.001953; Phi_attr = 0.016142; Phi_life_min = 0.028800; Phi_res = 0.016142
+residual eta0(Phi_attr) Phi_attr - F(E*) = 0.0e+00
+eta0 at Phi_in = 0.046875: 0.9600
+
+== 3. Example 1: stationary start, Sigma0 = 0, eta0 = 0.96, R0 = 0.99, Phi_in = 0.046875
+(a) Phi_cap = 0.003: t_E = none, t_R = none, onset of damage = none; max Sigma = 0.0e+00; E in [0.100000, 0.100000]; R(T) = 0.250000
+(b) Phi_cap = 0.0025: r_w = 0.291600; t_w by formula = 359.819; onset of damage by integration = 359.819
+    t_B = 893.96 via R (t_B^E on the continuation = 1233.24)
+
+== 4. Violated conditions (Table 2): stationary environment,
+   Sigma0 = 0.01, R0 = 0.99, eta0 = 0.96, Phi_in = 0.046875, Phi_cap = 0.003 unless stated
+all four conditions hold             -                          t_B =  1137.76 via R   
+   moving attractor reaches R* at t = 1026.8; onset of damage growth at t = 625.8; Sigma(t_B) = 0.0202
+Barrier II violated                  Phi_cap = 0.0005           t_B =   263.94 via R   
+Barrier I violated                   rho = 0.0008               t_B =   376.62 via R   bound (10) = 409.27
+Barrier III violated                 eta0 = 0.40, Phi_in = 0.1  t_B =   891.76 via R   
+Barriers I and II violated, R0 next to R* rho = 0.0008, R0 = 0.16    t_B =    25.66 via R   bound (10) = 28.37
+inflow condition violated            Phi_in = 0.01, eta0 = 0.8366 t_B =     3.72 via E   bound = 9.94
+
+== 5. Separation tau* of Proposition 1(i): Sigma0 = 0.074 < Sigma_crit, eta0 = 0.96, Phi_max = 0.046875
+R_bal(Sigma0) - R* = 0.000667; tau* = 0.00687
+configuration of Table 1, Sigma0 = 0.01: R_bal(Sigma0) - R* = 0.080769; tau* = 0.64948 (E_low there = 0.07560, g = 0.5934)
+without the E_low term the bound at t_A is Sigma0 + sigma0 E0 = 0.07562 > Sigma_crit; R_bal there = 0.14926 < R*
+
+== 6. Proposition 5(c): stationary start, Sigma0 = 0, eta0 = 0.40 (kappa Phi_in/delta = 2/3), Phi_cap = 0.003
+Phi_in = 0.1125; t_E = none, t_R = none, onset of damage = none; max Sigma = 0.0e+00; E(T) = 0.100000; R(T) = 0.250000
+Barrier III: eta0 = 0.40 < eta_crit = 0.5 (violated); inflow: eta0 Phi_in = 0.0450 > F(E*) = 0.0144
+
+== 7. Supplementary Material: characteristic times and the applicability criterion (values of Table 1)
+tau_R^cyc = 1/[rho (1 - Sigma0)] = 505.05; tau_repair = 1/(R0 Phi_cap) = 336.70; tau_memory = sqrt(2/(alpha sigma0 F(E*))) = 534.58
+N_memory^crit = sqrt(alpha/(2 sigma0 F(E*))) = 8.019
+provisioning: eta0 = x/(1+x) is 1/10 at x = 1/9 and 9/10 at x = 9 (ratio of x: 81)
+
+== 8. Discussion: the inflow condition against the persistence of the reserve (Sigma0 = 0, R0 = 0.99, Phi_cap = 0.003)
+all four conditions hold above Phi_in = 0.016142; the equilibrium of the potential keeps R_bal(0, E) above R* only above Phi_in = 0.031092 (g = 0.5294, E = 0.07176 there)
+production at the equilibrium of the potential stays below the export at R* up to Phi_in = 0.029610
+Phi_in = 0.0200: eta0 = 0.9110; t_E = 895.25, t_R = 351.43, onset of damage = none before the exit; Sigma at the exit = 0.0e+00
+Phi_in = 0.0296: eta0 = 0.9381; t_E = 1598.14, t_R = 614.16, onset of damage = none before the exit; Sigma at the exit = 0.0e+00
+Phi_in = 0.0297: eta0 = 0.9383; t_E = 1608.72, t_R = 623.61, onset of damage = 617.45; Sigma at the exit = 4.5e-06
+Phi_in = 0.0310: eta0 = 0.9407; t_E = 1762.99, t_R = 848.46, onset of damage = 656.56; Sigma at the exit = 2.2e-03
+Phi_in = 0.0400: eta0 = 0.9534; t_E = none, t_R = none, onset of damage = none before the exit; Sigma at the exit = 0.0e+00
+
+Figures written: paper2_fig1.png, paper2_fig2.png
