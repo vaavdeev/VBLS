@@ -3,7 +3,7 @@
 **Monograph section:** Appendix D.3 (§D.3.1–D.3.6)
 **What is shown:** full lifecycle trajectories E(t), R(t) for 11 mammalian species under a consistent time rescaling of the human calibration, by T_max and by T_ls; the initial dip in E(t) at t≈0, whose timing is proportional to lifespan; sensitivity of the dip to the initial external flux Φ_in(0). In this scheme t_B = T by construction, so the figures illustrate the shape of the life cycle and do not test it.
 
-**Data source:** AnAge Build 14 (Tacutu et al., 2018); physiological literature for species lacking metabolic data in AnAge.
+**Data source:** AnAge Build 15 (de Magalhães et al., 2024); physiological literature for species lacking metabolic data in AnAge.
 
 ---
 

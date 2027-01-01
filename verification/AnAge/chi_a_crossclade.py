@@ -28,7 +28,7 @@ proportionally higher a, and the slope of a on chi across clades must be -1.
 The test needs only M, T_max and Phi -- no species-specific nu_0 -- and is
 therefore runnable on the whole AnAge database, not only on Mammalia.
 
-Data: anage_data.csv (AnAge Build 14, semicolon-delimited)
+Data: anage_data.csv (AnAge Build 15, semicolon-delimited)
 Run:  python chi_a_crossclade.py
 """
 import numpy as np

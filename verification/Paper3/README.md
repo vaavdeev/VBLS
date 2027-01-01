@@ -39,7 +39,7 @@ These six commands need no downloads and reproduce the saved output; the random 
 
 | Data | File | Source and licence |
 |---|---|---|
-| AnAge, Build 15 | `../AnAge/anage_data.csv` | de Magalhães et al. (2024), *Nucleic Acids Research* 52(D1), D900–D908, https://doi.org/10.1093/nar/gkad927; CC BY 3.0. Other folders of this repository and version 2.0.0 of the monograph call the same file Build 14. |
+| AnAge, Build 15 | `../AnAge/anage_data.csv` | de Magalhães et al. (2024), *Nucleic Acids Research* 52(D1), D900–D908, https://doi.org/10.1093/nar/gkad927; CC BY 3.0. Earlier releases of this repository and the first files of version 2.0.0 of the monograph call the same file Build 14. |
 | Second compilation | `../Escala/escala_data.csv` | Escala (2022), *Scientific Reports* 12, 2407, https://doi.org/10.1038/s41598-022-06390-6; CC BY 4.0. The values were compiled by Atanasov (2012). |
 | Open Tree of Life topology and the dated tree | `../AnAge/p4_pgls_cache.RData`, `../AnAge/p4_datelife_tree.RData` | Hinchliff et al. (2015), through the R package rotl; node ages through DateLife (Sánchez Reyes et al., 2024). |
 | Tree of Upham et al. (2019) | `p3_upham_dna_mcc_pruned.tre` | Pruned to the 344 species used here. Data archive https://doi.org/10.5061/dryad.tb03d03, CC0. |

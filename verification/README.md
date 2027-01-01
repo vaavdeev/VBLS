@@ -19,9 +19,9 @@ Calibrated VBLS human parameters: σ₀ = 0.0162, α = 0.030 yr⁻¹ (April 2026
 | [Cagan/](Cagan/) | Somatic mutation accumulation as one component of the Σ index; rate × T_max invariant across 15 species | Cagan et al. (2022) Nature 604:517 | §17.3 |
 | [Escala/](Escala/) | Four allometric scaling tests (Kleiber, longevity, Rubner invariant) on 94 non-human mammal species; human exceptionalism anomaly | Escala (2022) Sci. Rep. 12:2407 | Appendix D.1 |
 | [HUNT/](HUNT/) | VO₂max decline in humans (HUNT3/HUNT4 cohorts): two descriptions, through η_abs and through Σ(t) | Loe et al. (2013); Stensvold et al. (2020) | Appendix D.2 |
-| [InterspeciesAllometry/](InterspeciesAllometry/) | Full lifecycle curves E(t), R(t) for 11 species under two scaling conventions; initial-dip analysis | AnAge Build 14 + physiological literature | Appendix D.3 |
+| [InterspeciesAllometry/](InterspeciesAllometry/) | Full lifecycle curves E(t), R(t) for 11 species under two scaling conventions; initial-dip analysis | AnAge Build 15 + physiological literature | Appendix D.3 |
 | [Bertalanffy/](Bertalanffy/) | Mass-based fish growth: VBLS vs. classical von Bertalanffy growth function, Atlantic cod | ICES DATRAS NS-IBTS | Appendix D.4 |
-| [AnAge/](AnAge/) | Cross-species T_max allometry on 318/111 Mammalia (AnAge Build 14); allometric anomalies; attenuation-bias Monte Carlo | Tacutu et al. (2018) AnAge Build 14 | §17.4, Appendix D.5 |
+| [AnAge/](AnAge/) | Cross-species T_max allometry on 318/111 Mammalia (AnAge Build 15); allometric anomalies; attenuation-bias Monte Carlo | de Magalhães et al. (2024) AnAge Build 15 | §17.4, Appendix D.5 |
 | [Alpha_optimum/](Alpha_optimum/) | The memory-sensitivity optimum α\* and its relation to the switch of the dominant death channel from R to E (exact when both lifetime branches are monotone); monotonicity of the branches; the sufficient threshold α &lt; α_guar; counterexamples without saturated restoration; stability and residual checks | Calibrated (S) parameters for *Homo sapiens* (§17.1) | Appendix G, §8.2.1 |
 | [Dormancy/](Dormancy/) | Maximal dormancy time in anabiosis by formula (12.11), with the temperature corrections of Section 12.2 (activation energy 1.0–1.35 eV) | Values of Table E.1 | Appendix E.4 |
 | [Paper1/](Paper1/) | Numbers and figures for the article on the permanent-trace principle: illustrative trajectory and explicit bound; memory-sensitivity scan; permanent versus decaying memory kernels | Illustrative parameter set (§17.1) | §9.5, §12.1.2, Appendix A |
@@ -34,7 +34,7 @@ Each folder has its own `README.md` with the exact script→figure mapping and r
 
 | File | Description |
 |---|---|
-| `anage_data.csv` | AnAge Build 14 (semicolon-delimited) — input for `lifetime_near_Mmin.py`. |
+| `anage_data.csv` | AnAge Build 15 (semicolon-delimited) — input for `lifetime_near_Mmin.py`. |
 | `lifetime_near_Mmin.py` / `.png` | Numerical verification of t_B vs. repair capacity ρ near the viability boundary ℳ_min (§15.2.2, Appendix A remark). |
 
 ## Citation

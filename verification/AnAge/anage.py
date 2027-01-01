@@ -13,7 +13,7 @@ VBLS — Cross-species verification against the AnAge database
 =================================================================
 Version: final (with improved filtering + Rubner by order)
 
-Database: AnAge Build 14 (Tacutu et al. 2018, Nucleic Acids Res.)
+Database: AnAge Build 15 (de Magalhães et al. 2024, Nucleic Acids Res.)
 File:     anage_data.csv (semicolon-delimited)
 
 Two samples:

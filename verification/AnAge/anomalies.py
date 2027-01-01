@@ -46,7 +46,7 @@ Scope — one class per baseline:
   the cross-class block below.
 
 Sources:
-  AnAge Build 14: Tacutu et al. (2018), Nucleic Acids Research
+  AnAge Build 15: de Magalhães et al. (2024), Nucleic Acids Research
   Bats: Wilkinson & South (2002), Aging Cell; Brunet-Rossinni (2004),
     Mech. Ageing Dev.
   Naked mole-rat: MacRae et al. (2015), Aging
@@ -86,7 +86,7 @@ EXTRA_SPECIES = [
     ('Geochelone',     'sulcata',       'Sulcata tortoise',
      'Testudines',     'Reptilia',
      90.0, 54.0,
-     'AnAge Build 14',
+     'AnAge Build 15',
      ''),
 ]
 
@@ -168,7 +168,7 @@ ANOMALY_INTERP = {
 # 1. LOAD DATA
 # ══════════════════════════════════════════════════════════════════════
 
-print("Loading AnAge Build 14...")
+print("Loading AnAge Build 15...")
 df = pd.read_csv('anage_data.csv', sep=';', encoding='utf-8-sig',
                  on_bad_lines='skip')
 

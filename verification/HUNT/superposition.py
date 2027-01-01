@@ -16,8 +16,8 @@ Part 2: Calibration analysis: Tls=75 vs Tls=82 vs T_max=122
 
 Data: HUNT4 male trajectory (Letnes et al. 2020, Prog.Cardiovasc.Dis. 63(6):730-737;
       decade values from Fig. 3 of Letnes, Nes & Wisloff 2023). The activity-group
-      levels -15/-9/-5 %/decade are assumed inputs whose source in the published
-      HUNT results has not been established (App. D.2.11).
+      levels -15/-9/-5 %/decade are assumed inputs, close to the published ten-year
+      declines (Letnes et al. 2020, Supplemental Table 2; App. D.2.11).
 """
 
 import numpy as np

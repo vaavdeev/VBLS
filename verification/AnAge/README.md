@@ -1,9 +1,9 @@
 # AnAge — Cross-species allometry on Mammalia
 
 **Monograph section:** §17.4 (summary), Appendix D.5 (§D.5.1–D.5.9)
-**VBLS predictions tested:** four scaling laws on 318 species (base sample) and 111 species (quality-filtered sample) from AnAge Build 14, with exponents that were not fitted to these data (the Rubner constant is one fitted parameter) — T_max ~ M^0.25 (observed 0.218), Kleiber's law (an input assumption), T_max ~ (P/M)^(−1.0), Rubner invariant; allometric anomalies — departures from the empirical fit, checked for non-contradiction with system (S) (§D.5.6); Monte Carlo test of attenuation bias in the P/M measurement (§D.5.4, reviewer point).
+**VBLS predictions tested:** four scaling laws on 318 species (base sample) and 111 species (quality-filtered sample) from AnAge Build 15, with exponents that were not fitted to these data (the Rubner constant is one fitted parameter) — T_max ~ M^0.25 (observed 0.218), Kleiber's law (an input assumption), T_max ~ (P/M)^(−1.0), Rubner invariant; allometric anomalies — departures from the empirical fit, checked for non-contradiction with system (S) (§D.5.6); Monte Carlo test of attenuation bias in the P/M measurement (§D.5.4, reviewer point).
 
-**Data source:** Tacutu et al. (2018) AnAge Build 14, Nucleic Acids Research 46:D1083–D1090.
+**Data source:** de Magalhães et al. (2024) AnAge Build 15, Nucleic Acids Research 52(D1):D900–D908, https://doi.org/10.1093/nar/gkad927.
 
 ---
 
@@ -23,7 +23,7 @@
 
 | File | Description |
 |---|---|
-| `anage_data.csv` | AnAge Build 14 (semicolon-delimited): species, class, order, body mass (g), metabolic rate (W), T_max (yr), data quality flag, sample size. |
+| `anage_data.csv` | AnAge Build 15 (semicolon-delimited): species, class, order, body mass (g), metabolic rate (W), T_max (yr), data quality flag, sample size. |
 | `anomalies_table.csv` | Output of `anomalies.py`: anomalous species with predicted and observed T_max, anomaly magnitude and, for the genera examined, the assigned parameter (interpretation). |
 | `anomalies_focal.csv` | Subset: species with anomaly magnitude above threshold (focal cases discussed in the monograph). |
 

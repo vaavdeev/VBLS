@@ -20,7 +20,7 @@ calibration in its own time scale, so t_B = T (to 0.1%) in both variants by
 construction; the figure shows that the shape of the life cycle is carried over.
 
 Sources for T_max / T_ls:
-  AnAge Build 14: Mouse, Rat, Rabbit, Pig, Elephant, Human
+  AnAge Build 15: Mouse, Rat, Rabbit, Pig, Elephant, Human
   Literature: Dog, Cat, NMR, Horse, Chimpanzee
 """
 
@@ -57,7 +57,7 @@ Y0 = [0.10, 0.01, 0.96, 0.99]
 
 # ── Species: (name, T_max, T_ls, source) ─────────────────────────────────────
 # T_ls  — mean lifespan under controlled captive conditions
-# T_max — adopted maximum of the species (AnAge Build 14 gives other values for the dog,
+# T_max — adopted maximum of the species (AnAge Build 15 gives other values for the dog,
 #         chimpanzee and elephant: 27.0, 68.0 and 79.6 yr)
 SPECIES = [
     ("Mouse",       4.0,   2.0,  "AnAge / lab"),
