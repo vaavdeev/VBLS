@@ -77,6 +77,16 @@ Neither takes priority by itself: death is whichever of the two thresholds is re
 
 Within the domain of the theory, the living is separated from the non-living by the boundary $\mathcal{M}_{min}$, a surface in the space of the system's parameters and initial conditions. It is computed from the equations, through the position of the repair-reserve attractor relative to the threshold of loss of control (Barrier I). A living system repairs itself. It restores its repair capacity from its own metabolism, and near the critical threshold faster than the capacity wears out. Life is impossible below the boundary. Above it is the domain of life, finite by the theorem for every system of class $(\mathcal{S})$ that has accumulated damage at least once. $\mathcal{M}_{min}$ is one of the components of the complete viability boundary. In a stationary environment, a living start requires four conditions, that is, the three barriers and the inflow condition, and together they mean that at the moment $t_A$ the system is in a self-sustaining state. "Life" in the sense of the theory is a discrete category, not a point on a continuous scale of complexity. The borderland, that is, the systems and states that are neither an actively living system nor non-living matter, the theory calls the metaxy. The metaxy contains skiabionts, viruses, living systems in anabiosis, and prebiological structures. A skiabiont is a system whose start lies below the boundary. Organelles and obligate symbionts with a metabolism of their own exist in this way. As autonomous systems they are not viable and exist only because the effective attractor of their reserve, computed with the host's resource fluxes taken into account, lies above the threshold. Without a host the reserve crosses the threshold in finite time. Viruses are not skiabionts. They do not satisfy the architectural conditions (C1)–(C4) and lie outside the theory's domain of applicability. The criterion pertains to the chosen dynamics of $(\mathcal{S})$. Its correspondence to actual biology is justified by the physical motivation of the equations and by comparison with data, not derived from first principles (Sections 11.4.5, 11.9, 11.10, 12.1.3, 15.5, 20.9).
 
+**What is a skiabiont? Is it the same as a symbiont?**
+
+No, these are different concepts. A skiabiont is a system that begins its existence below the viability boundary $\mathcal{M}_{min}$. It does not hold its repair reserve, that is, its repair capacity, on its own. The word comes from Greek σκιά, "shadow". In Homer the shades of the dead lack a life force of their own and regain their voice only after drinking sacrificial blood. The theory calls this mode of existence skiabiosis (Section 11.9).
+
+The word "symbiont" says with whom an organism lives. The word "skiabiont" says whether a system holds its reserve on its own. An obligate symbiont that has its own metabolism but cannot do this without a host is a skiabiont. The theory also counts organelles, such as mitochondria, among the skiabionts. A symbiont that holds its reserve on its own is not a skiabiont.
+
+Such skiabionts exist at the expense of a host. The host supplies what the system lacks, and its reserve stays above the threshold. Without a host the reserve reaches the threshold in finite time, whatever its initial value (Section 12.1.3). A skiabiont is therefore not a living system in its own right. What lives is the whole to which it belongs, for example a cell with its mitochondria.
+
+A virus is not a skiabiont. It has neither a metabolism nor repair of its own, and the equations of the theory do not apply to the virus itself. Skiabionts and viruses, together with living systems in anabiosis and prebiological structures, belong to a region that the theory calls the metaxy. How evolution passes through the boundary is described in Section 20.6.
+
 **The theory claims a sharp boundary between viable and non-viable configurations, while comparative biology shows a continuous spectrum of transitional forms (viruses, organelles, reduced symbionts). Isn't there a contradiction here?**
 
 There is no contradiction, for two reasons. First, none of the objects listed sits on the boundary itself. Viruses fall outside the theory's domain altogether: they have neither repair of their own nor a resource flux of their own, and the relevant system is the infected host cell. Organelles and reduced symbionts, which do have a metabolism of their own, are described by the theory but lie below the boundary: as standalone systems they are not viable and exist at the host's expense. Second, the boundary is sharp only with respect to one specific system with a fixed architecture; the exact point where the boundary sits depends continuously on the system's parameters — and the continuity observed in comparative biology is precisely the continuity of evolutionary drift in that parameter space, not a blurring of the threshold for a given system.
@@ -135,6 +145,18 @@ A deeper question remains — about identity, the analogue of the Ship of Theseu
 
 No. Replacement does two different things, and the theory distinguishes them. If replacement removes damage from the structure, it is repair: the level of irreversible damage stops growing but does not fall. If, instead, the carriers of the trace themselves are replaced — the part of the structure on which assimilation efficiency depends — past damage loses its connection with the current state. That is no longer repair but forgetting: the memory of damage fades, and such a system is described by the base model's generalization, for which finiteness is not guaranteed (see the question about hydra). What would refute the theory is something else: a stable recovery of the irreversible component of assimilation efficiency in an adult organism of advanced age after current damage has been removed, without replacement of the carriers and without a change in the accumulated history (criterion F1, Section 17.0). Systems with continuous renewal of structure do not count as a refutation if the renewal is established independently. Transplantation of a tissue or organ is an intervention from outside, and the system's own dynamics does not describe it.
 
+**The Yamanaka factors rejuvenate cells. Doesn't this contradict the theory?**
+
+No. In the theory the repair reserve wears out and can be replenished, so a partial recovery of the ability to repair does not contradict it. Experiments do show such a recovery. After short cycles of the Yamanaka factors, the muscles of older mice recovered better from injury. Three of these factors restored fiber growth in an injured optic nerve in mice.
+
+What matters is what exactly comes back. The tissues really do work better afterwards, and part of the repair is genuinely done. But the factors change epigenetic marks. These are chemical tags on DNA and its proteins that control how genes work. The factors do not repair the DNA sequence itself. Mutations that a cell has accumulated stay in it even after full reprogramming. Such a cell becomes a stem cell, and its descendants are new living systems, each with its own beginning. After partial reprogramming it is still the same cell. In the optic nerve experiment the nerve cells did not divide, and the fibers grew from the original cells.
+
+The difference between marks and damage can be seen in an experiment by Wakayama's group. For twenty years, mice were cloned from clone to clone. Each time, the nucleus of an adult cell returned to an embryonic state. The clones looked normal and had normal lifespans, but mutations accumulated in their DNA from generation to generation. The pups of the fifty-eighth generation died the day after birth, and the line ended there. This is a succession of generations, not a single organism, but the experiment shows clearly that resetting the marks does not yet remove the damage.
+
+The theory builds this distinction into a definition. Structural entropy counts only what has been irreversibly lost, so whatever has been restored is not part of it. Damage leaves a permanent trace in the efficiency of resource assimilation. The lifetime therefore remains finite even when the ability to repair has been partly restored.
+
+There is also an argument on the other side. In 2023 Yang and coauthors induced age-related changes in mice without a rise in the number of mutations. They then reversed these changes with three of the factors. In their words, this is consistent with the view that a loss of epigenetic information is a reversible cause of aging. A stronger argument would be an experiment in which several independent measures of damage declined together. It would point to a decline in structural entropy itself. The author knows of no such experiment (Section 19.2.1).
+
 ---
 
 ## 4. Structural entropy and cumulative (non-decaying) memory
@@ -183,6 +205,38 @@ There are consistent observations: the decline of mitochondrial efficiency and o
 
 ## 5. Parameters and empirical testing
 
+**Is this an applied theory? Can it be used to calculate how long an organism will live?**
+
+No, the theory is a fundamental one. It explains why the life of a system that has accumulated damage at least once is finite, and it determines where the viability boundary lies (Sections 9.4 and 11.3). The lifespan of a particular organism does not follow from its equations alone.
+
+The Carnot limit and a particular heat engine are related in much the same way. The limit holds for all heat engines, but the efficiency of any one of them cannot be found without its parameters (Section 19.1.3). To calculate a lifespan, one must first determine the parameters from data on that species or on a related class. This is already a task of the applied level (Section 19.1.1).
+
+Neither the finiteness of life nor the existence of two death channels depends on the values of the parameters. Which channel acts first is determined by these values, the initial state and the external fluxes (Section 19.1.1). This does not keep the theory from being tested. The memory of damage and the form of the boundary can be tested without calculating a lifespan (Sections 17.0 and 11.10).
+
+**The variables and parameters of the theory cannot be measured directly. Doesn't that make the theory untestable?**
+
+No, the theory can be tested. It states how its quantities are related and deliberately leaves open which instrument should measure them. Thermodynamics works the same way. No instrument displays entropy. It is recovered from measurements of other quantities (Section 3.4).
+
+The variables are recovered from observable indicators, known as proxies. The parameters are determined from experiment, like the viscosity of a liquid or the rate constant of a reaction (Sections 3.4 and 8.3). For humans they have already been calibrated (Section 17.1). Another living system will have other indicators and other numbers, because it is built differently. The equations stay the same. Water and oil are a familiar example. Their viscosities differ, yet one equation describes the flow of both.
+
+Some tests need no parameter values at all. Take the memory of damage. Suppose a nonzero level of damage is held constant. The irreversible part of the assimilation efficiency should then keep declining, and the longer the experiment lasts, the further it should fall. Systems that continuously renew their structure are an exception. This and the other criteria are collected in Section 17.0, and the decisive experiments are still to come.
+
+**How is the theory applied to a particular organism, and what exactly should be measured in it?**
+
+There are millions of living systems in the world, and each calls for its own set of measurements. The variables of the theory are inferred from observable indicators, known as proxies. Structural entropy requires traces that only accumulate. In organisms with DNA, somatic mutations are an example. Assimilation efficiency requires an indicator of how fully a resource is turned into work, and only the irreversible part of that indicator counts. In organisms that breathe oxygen, the P/O ratio, that is, the yield of ATP per oxygen atom, can serve as an example (Section 5.5). In mammals and birds, telomere length is an observable analogue of the repair reserve (Section 17.2). In biochemical systems the integrity potential corresponds to the store of Gibbs free energy (Section 6.1).
+
+A single indicator usually depends on several variables at once. What is needed, therefore, is a set in which the contribution of each indicator is known. Section 19.2.1 outlines how to build one. The parameters are then calibrated against the course of the organism's life and are no longer changed when the consequences are tested. For humans this is done in Section 17.1.
+
+For a bacterium, a tree, or a synthetic cell the set will be different. Compiling it is a task for separate applied work and lies outside the theory itself (Section 3.4).
+
+**If every living system has its own parameters, what does the theory say about all of them at once?**
+
+What they share is the equations and those consequences that hold whatever the numbers are. Any system of this class that has ever accumulated irreversible damage has a finite lifetime. This is true for any admissible parameters and any bounded external resource flow (Section 9.4). Such a system has two death channels. And the viability boundary has the same form for all such systems once it is written in dimensionless numbers (Section 11.10).
+
+A dimensionless number here is a ratio in which the units cancel. The ratio of the rate at which the reserve is restored to the rate at which it wears is an example. Such numbers make it possible to compare systems that live at different paces and are made of different materials. If all processes are sped up by the same factor, the boundary does not move. It moves when the balance of restoration and wear changes.
+
+This gives a test that makes no reference to chemistry. The critical ratios measured in different systems should fall on one surface (Section 11.10). The law of corresponding states in physics follows the same pattern. When their states are written in reduced variables, different gases approximately obey one equation.
+
 **Aren't seven calibrated parameters simply overfitting to the data?**
 
 The key difference from overfitting is that this is not repeated testing on the same sample but qualitatively different comparisons with one and the same fixed set of parameters: two independent regularities in two datasets on different species, and four more with caveats (section 17.1.3). Their status is not uniform, and the work distinguishes it: some are consistency checks, some are retrospective comparisons, and the theory's own distinctive consequences are stated as falsification criteria that await data. Nor were the parameters tuned comparison by comparison: two of them have a biological anchor (the rate of spontaneous reserve wear is fixed before calibration and agrees with the rate of telomere shortening, while for the rate of damage production the rate of mutation accumulation sets only the order of magnitude), and the rest are calibrated once — on human lifespan — and then held fixed. The comparisons themselves are interspecific and rest on assumptions about transferring parameters from species to species, so they test the theory together with those assumptions.
@@ -230,6 +284,30 @@ No, this is an expected transient. At the very first moment, the incoming resour
 ---
 
 ## 6. Phenomenological foundations
+
+**What is new in the VBLS theory?**
+
+Two answers above all are new. The first is why life is finite. The theorem states that the life of a system that has accumulated damage at least once is finite under any bounded external fluxes. It is finite even when repair has stopped the growth of damage. The reason is that damage leaves a trace in the system's ability to assimilate its resource, and this trace is never erased (Section 9.4). The logical chain of the proof has been machine-checked in Lean 4 (Appendix A).
+
+The second answer is where the boundary of the living lies. Bauer already wrote about a threshold of viability but gave no mathematical definition of it. In the theory the boundary $\mathcal{M}_{min}$ is computed from the equations. On it the repair machinery, at its threshold, is restored exactly as fast as it wears out. The form of this boundary is written in dimensionless numbers and is the same for all systems the theory describes, whatever they are built of (Sections 11.3, 11.10 and 20.1).
+
+The condition on the resource is new as well. The inflow has to suffice not only for metabolism and repair but also for making the carriers of the memory itself before life begins (Section 11.4.3). For the borderland the theory introduces the concepts of the metaxy, the skiabiont, and metaxic evolution (Sections 11.9 and 20.6).
+
+The mathematical tools are well known. They are ordinary differential equations and the usual ways of analysing them. What is new is what they describe here and what follows from them. The theory has predecessors, from Bauer and Prigogine to contemporary authors, and Section 18 tells about them. Its main consequences still await a test against data, and the criteria for such a test are collected in Section 17.0.
+
+**What does it mean that the theory is substrate-independent?**
+
+Substrate here means what a living system is made of, its material and its molecular design. The theory describes not the substrate but four quantities that every system of its class has. These are the integrity potential, the structural entropy, the assimilation efficiency, and the repair reserve. They are defined through balances of production and export, and none of the equations requires DNA, telomeres, or carbon chemistry (Section 17).
+
+The precise meaning is as follows. The class is defined by four conditions and by the equations. Any system that meets them belongs to it, whatever it is made of (Section 9.6). The material and design of a system determine the numerical values of its parameters, while the role of each parameter in the equations stays the same (Section 8.3).
+
+This also shows how far testing can go today. Only one realization of life is known, the carbon-based one, so the book compares the theory with organisms on Earth. That is a limitation of the available data, not of the theory itself (Section 17).
+
+**Why isn't the repair reserve $R$ identified with a particular molecule, such as DNA or ATP?**
+
+Tying it to one molecule would destroy the very point of the theory. The repair reserve sums up all the repair channels a system has. In an organism with DNA these include DNA repair, the work of chaperones, and the renewal of cells. In a minimal structure they are the few processes available to it (Section 4.1). If the reserve were equated with one molecule, the theory would describe only the systems that contain that molecule.
+
+The mechanisms of repair are not discarded. They enter the equation through numbers, that is, through the rates at which the reserve wears and is restored and through its threshold. The form of the equation does not depend on them (Section 4.1). In multicellular organisms the wear of the reserve shows up, for example, in the shortening of telomeres as cells divide. In systems without telomeres the same wear goes on through other processes (Section 4.2). In the equation both take the same place. Systems that keep replacing their parts are a special case, discussed in the question about hydra.
 
 **Where does the specific quadratic form of the dissipation function come from? Is it a rigorous derivation from Onsager thermodynamics?**
 
